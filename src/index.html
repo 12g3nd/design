@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="A personal collection of thoughtful websites, useful design tools, UI references, and resources for building better things.">
+  <title>Design directory · Jarabana</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>try{if(localStorage.getItem('design-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <script src="data/catalogue.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the collection</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Directory navigation">
+      <a class="wordmark" href="#" aria-label="Design directory home"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>design<span class="wordmark-dot">.</span><small>jarabana</small></span></a>
+      <p class="sidebar-label">Browse</p>
+      <nav id="category-nav" aria-label="Resource categories"></nav>
+      <div class="sidebar-bottom">
+        <button class="sidebar-utility" id="agent-help"><span data-icon="layers"></span>Use with an agent</button>
+        <button class="sidebar-utility" id="about-button"><span data-icon="info"></span>About the directory</button>
+        <div class="sidebar-credit"><span>Collected by SJ</span><button id="theme-toggle" class="icon-button" aria-label="Switch to dark appearance" title="Switch to dark appearance"><span data-icon="moon"></span></button></div>
+      </div>
+    </aside>
+    <div class="mobile-scrim" id="mobile-scrim" hidden></div>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumb"><button class="icon-button mobile-menu" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button><span class="breadcrumb-root">The directory</span><span class="breadcrumb-slash" aria-hidden="true">/</span><span id="breadcrumb-current">Everything</span></div>
+        <button class="pack-trigger" id="pack-open"><span data-icon="layers"></span><span>Reference pack</span><span class="pack-count" id="pack-count">0</span></button>
+      </header>
+      <main id="main" tabindex="-1">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow" id="page-eyebrow">Jarabana / Reference library</p>
+            <h1 id="page-title">Design<br><em>directory.</em></h1>
+            <p class="page-description" id="page-description">Websites worth studying, tools worth keeping, and references to build with AI.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </div>
+        <form class="search-form" id="search-form" role="search"><label class="sr-only" for="search">Search the collection</label><span data-icon="search"></span><input id="search" type="search" autocomplete="off" placeholder="Search references, tools, ideas…"><button type="button" class="search-clear" id="clear-search" hidden aria-label="Clear search"><span data-icon="close"></span></button><kbd id="search-shortcut">Ctrl K</kbd></form>
+        <nav id="quick-categories" aria-label="Browse categories"></nav>
+        <div class="browse-toolbar"><div class="result-summary" id="result-summary" aria-live="polite"></div><div class="toolbar-controls"><button type="button" class="free-filter" id="free-filter" aria-pressed="false">Free only</button><label class="sort-control"><span class="sr-only">Sort resources</span><select id="sort"><option value="curated">Collection order</option><option value="az">A–Z</option><option value="recent">Recently added</option></select><span data-icon="chevron-down"></span></label><div class="view-switch" role="group" aria-label="Resource layout"><button class="icon-button active" id="view-grid" aria-label="Visual view" aria-pressed="true" title="Visual view"><span data-icon="grid"></span></button><button class="icon-button" id="view-list" aria-label="List view" aria-pressed="false" title="List view"><span data-icon="list"></span></button></div></div></div>
+        <div class="filter-bar" id="filter-bar" aria-label="Filter resources"></div>
+        <div id="results" class="results"></div>
+        <footer class="main-footer"><a href="llms.txt">AI index</a><a href="resources.md" download>Download the index</a></footer>
+      </main>
+    </div>
+  </div>
+  <div class="selection-bar" id="selection-bar" hidden><span class="selection-symbol" data-icon="layers"></span><div><strong id="selection-label">1 reference selected</strong><span>Ready for your next project</span></div><button class="button button-dark" id="copy-selection"><span data-icon="copy"></span>Copy for an agent</button><button class="icon-button" id="clear-selection" aria-label="Clear selected references" title="Clear selection"><span data-icon="close"></span></button></div>
+  <dialog id="entry-dialog" class="entry-dialog" aria-labelledby="entry-title"><div id="entry-content"></div></dialog>
+  <dialog id="pack-dialog" class="pack-dialog" aria-labelledby="pack-title"><div class="dialog-top"><p class="eyebrow">Take a few good references with you</p><button class="icon-button" data-close="pack-dialog" aria-label="Close reference pack"><span data-icon="close"></span></button></div><h2 id="pack-title">Your reference pack</h2><p class="dialog-description">Choose a few references, then copy their links and notes into Claude Code, Codex, or a project brief.</p><div id="pack-items"></div><div class="pack-actions" id="pack-actions"><button class="button button-dark" id="pack-copy"><span data-icon="copy"></span>Copy as Markdown</button><button class="button button-light" id="pack-download"><span data-icon="download"></span>Download pack</button></div><p class="dialog-footnote">Selections stay in this browser. The collection itself is maintained in GitHub.</p></dialog>
+  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><div class="dialog-top"><p class="eyebrow">From reference to project</p><button class="icon-button" data-close="help-dialog" aria-label="Close agent guide"><span data-icon="close"></span></button></div><h2 id="help-title">A little context goes a long way.</h2><p class="dialog-description">Use this collection with Claude Code, Codex, or whichever agent you build with.</p><div class="help-steps"><section><span class="help-icon" data-icon="search"></span><div><h3>Find a useful starting point</h3><p>Browse by category, or search for the thing you’re working on: onboarding, typography, tables, motion.</p></div></section><section><span class="help-icon" data-icon="plus"></span><div><h3>Collect a few references</h3><p>Use the small plus on any entry. Open the reference pack to review your choices and copy their notes.</p></div></section><section><span class="help-icon" data-icon="copy"></span><div><h3>Tell the agent what to learn</h3><p>Explain which qualities matter—spacing, hierarchy, a particular interaction—and what your own project needs.</p></div></section></div><div class="agent-example"><p class="eyebrow">A useful starting prompt</p><p>“Use these references to propose a direction for my project. Explain which ideas fit, then design something suited to my content and users.”</p><button class="text-button" id="copy-prompt"><span data-icon="copy"></span>Copy prompt</button></div><div class="export-links"><a href="agent-context.md">Agent guide</a><a href="resources.md">Markdown catalogue</a><a href="data/resources.json">JSON catalogue</a></div></dialog>
+  <dialog id="about-dialog" class="help-dialog" aria-labelledby="about-title"><div class="dialog-top"><p class="eyebrow">Design · Jarabana</p><button class="icon-button" data-close="about-dialog" aria-label="Close about this collection"><span data-icon="close"></span></button></div><h2 id="about-title">For the next thing<br>you want to make.</h2><p class="dialog-description">A personal shelf of websites, interfaces, tools, and ideas to return to. Collected for curiosity, usefulness, and the care in the details.</p><div class="about-copy"><p>Some entries are places to find inspiration. Others help turn a good idea into a working interface. The notes point to what is worth studying.</p><p>This is an open, evolving directory maintained by SJ through its repository. The short notes explain what each reference can help with. Screenshots are dated references; the original sites may have changed.</p><p>Most resources have something available for free. Where access is mixed or paid, the entry says so. Follow the original source for current terms and availability.</p></div><div class="export-links"><a href="resources.md">Browse the plain-text index</a><a href="agent-context.md">Use with an agent</a></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><div class="noscript-message">This interactive directory uses JavaScript. You can still read the complete <a href="resources.md">plain-text catalogue</a>.</div></noscript>
+</body>
+</html>

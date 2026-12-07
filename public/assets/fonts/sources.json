@@ -1,0 +1,27 @@
+[
+  {
+    "file": "newsreader-roman.woff2",
+    "bytes": 58084,
+    "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9VfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBAbNJYQ.woff2"
+  },
+  {
+    "file": "newsreader-italic.woff2",
+    "bytes": 64520,
+    "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9XfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLFYYzbA.woff2"
+  },
+  {
+    "file": "public-sans.woff2",
+    "bytes": 26832,
+    "url": "https://fonts.gstatic.com/s/publicsans/v21/ijwRs572Xtc6ZYQws9YVwnNGfJ4.woff2"
+  },
+  {
+    "file": "Newsreader-OFL.txt",
+    "bytes": 4394,
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/newsreader/OFL.txt"
+  },
+  {
+    "file": "PublicSans-OFL.txt",
+    "bytes": 4390,
+    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/publicsans/OFL.txt"
+  }
+]

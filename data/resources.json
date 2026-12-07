@@ -1,0 +1,1868 @@
+[
+  {
+    "id": "a1-mcp",
+    "title": "A1 Gallery MCP",
+    "url": "https://www.a1.gallery/mcp",
+    "category": "mcp",
+    "subcategory": "Reference search",
+    "description": "A website-inspiration gallery with an MCP connection for coding agents.",
+    "note": "Use a small selection of references with a specific design question; some collection and export features are paid.",
+    "tags": [
+      "Inspiration",
+      "Claude Code",
+      "Codex"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.a1.gallery/mcp",
+    "cost": "Freemium",
+    "origin": "research",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "emil-skills",
+    "title": "Emil Kowalski's UI skills",
+    "url": "https://aiforui.dev/skills",
+    "category": "skills",
+    "subcategory": "Interface craft",
+    "description": "Specialist skills for motion, interaction details, and interface polish.",
+    "note": "Pick the skill that matches the current problem, then inspect the rendered result.",
+    "tags": [
+      "Motion",
+      "Polish",
+      "Interaction"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://github.com/emilkowalski/skills",
+    "cost": "Free",
+    "origin": "research",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ],
+    "featured": true
+  },
+  {
+    "id": "impeccable",
+    "title": "Impeccable",
+    "url": "https://impeccable.style/",
+    "category": "skills",
+    "subcategory": "Visual refinement",
+    "description": "Design guidance and focused commands for refining typography, layout, and visual consistency.",
+    "note": "Useful after a first working version: audit the actual interface, choose the important fixes, and refine deliberately.",
+    "tags": [
+      "Typography",
+      "Spacing",
+      "Critique"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://impeccable.style/faq/",
+    "cost": "Free",
+    "origin": "research",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ],
+    "featured": true
+  },
+  {
+    "id": "playwright",
+    "title": "Playwright CLI and skills",
+    "url": "https://github.com/microsoft/playwright-cli",
+    "category": "tools",
+    "subcategory": "Browser testing",
+    "description": "A browser CLI and skills for inspecting and exercising a working interface.",
+    "note": "Ask for screenshot review alongside interaction checks. A structurally correct page can still look unfinished.",
+    "tags": [
+      "Testing",
+      "Responsive",
+      "Automation"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://github.com/microsoft/playwright-cli",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "aceternity",
+    "title": "Aceternity UI",
+    "url": "https://ui.aceternity.com/",
+    "category": "tools",
+    "subcategory": "Component libraries",
+    "description": "React components for animation, visual effects, and interactive sections.",
+    "note": "Choose an effect because it serves the page. Check the component’s dependencies and license before using it.",
+    "tags": [
+      "React",
+      "Motion",
+      "Components"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://ui.aceternity.com/",
+    "cost": "Mixed",
+    "origin": "research"
+  },
+  {
+    "id": "agentation",
+    "title": "Agentation",
+    "url": "https://www.agentation.com/",
+    "category": "mcp",
+    "subcategory": "Visual feedback",
+    "description": "An annotation tool that connects feedback on a rendered UI to coding agents.",
+    "note": "Useful when describing the exact element or spacing problem takes longer than pointing at it.",
+    "tags": [
+      "React",
+      "Feedback",
+      "Annotations"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://www.agentation.com/install",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "dialkit",
+    "title": "DialKit",
+    "url": "https://github.com/joshpuckett/dialkit",
+    "category": "tools",
+    "subcategory": "Visual tuning",
+    "description": "Live controls for adjusting design and motion parameters in a running interface.",
+    "note": "Expose a few meaningful variables, compare changes by eye, then preserve the chosen values in source.",
+    "tags": [
+      "Motion",
+      "Typography",
+      "Prototyping"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://github.com/joshpuckett/dialkit",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "figma-education",
+    "title": "Figma for Education",
+    "url": "https://www.figma.com/education/",
+    "category": "tools",
+    "subcategory": "Design & prototyping",
+    "description": "Figma’s education offering for eligible students and educators.",
+    "note": "Useful for inspecting shared design files or making a visual board; eligibility and plan allowances apply.",
+    "tags": [
+      "Figma",
+      "Student",
+      "Prototyping"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/",
+    "cost": "Freemium",
+    "origin": "research"
+  },
+  {
+    "id": "hallmark",
+    "title": "Hallmark",
+    "url": "https://www.usehallmark.com/",
+    "category": "skills",
+    "subcategory": "Art direction",
+    "description": "A design skill for exploring a visual direction and applying it in code.",
+    "note": "Custom direction is useful when a preset does not fit the subject. Keep accepted design decisions consistent.",
+    "tags": [
+      "Concept",
+      "Layout",
+      "Claude Code"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://github.com/nutlope/hallmark",
+    "cost": "Free",
+    "origin": "research",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "penpot",
+    "title": "Penpot MCP",
+    "url": "https://penpot.app/ai/ai-workflows",
+    "category": "mcp",
+    "subcategory": "Design canvas",
+    "description": "An MCP connection for working with editable Penpot designs through an agent.",
+    "note": "Useful when the editable canvas itself matters. Keep the canvas and implementation aligned.",
+    "tags": [
+      "Penpot",
+      "Design systems",
+      "Prototyping"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://penpot.app/pricing",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "react-grab",
+    "title": "React Grab",
+    "url": "https://www.react-grab.com/",
+    "category": "mcp",
+    "subcategory": "Source context",
+    "description": "A browser tool that copies a React element’s component and source context.",
+    "note": "Helps an agent target the right code when a visual issue is hard to locate in the component tree.",
+    "tags": [
+      "React",
+      "Feedback",
+      "Code context"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://github.com/aidenybai/react-grab",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "arena",
+    "title": "Are.na",
+    "url": "https://www.are.na/",
+    "category": "tools",
+    "subcategory": "Collecting",
+    "description": "A place to collect images, text, links, and connections in human-curated channels.",
+    "note": "Follow the paths between collections to discover references beyond the usual UI galleries.",
+    "tags": [
+      "Moodboards",
+      "Curation",
+      "Research"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://www.are.na/about",
+    "cost": "Freemium",
+    "origin": "bookmark"
+  },
+  {
+    "id": "brutalist-websites",
+    "title": "Brutalist Websites",
+    "url": "https://brutalistwebsites.com/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "An archive of unconventional websites and conversations with their makers.",
+    "note": "Useful for questioning familiar layouts and navigation; evaluate each idea against the task people need to complete.",
+    "tags": [
+      "Experimental",
+      "Websites",
+      "Interviews"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://brutalistwebsites.com/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "hoverstates",
+    "title": "HOVERSTAT.ES",
+    "url": "https://www.hoverstat.es/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "An editorial archive of alternative web design and unusual interactions.",
+    "note": "Follow the maker credits as well as the featured site to find a broader body of work.",
+    "tags": [
+      "Experimental",
+      "Motion",
+      "Independent"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://www.hoverstat.es/",
+    "cost": "Free",
+    "origin": "bookmark",
+    "featured": true
+  },
+  {
+    "id": "httpster",
+    "title": "Httpster",
+    "url": "https://httpster.net/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "A curated gallery of websites with distinctive typography and visual direction.",
+    "note": "Look for a specific decision to study: pacing, navigation, image treatment, or the relationship between type and content.",
+    "tags": [
+      "Websites",
+      "Typography",
+      "Editorial"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://httpster.net/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "reddit-web-design",
+    "title": "r/web_design feedback threads",
+    "url": "https://www.reddit.com/r/web_design/",
+    "category": "learning",
+    "subcategory": "Community",
+    "description": "Design discussions, critique, and reference sharing from the web_design community.",
+    "note": "Read the reasoning in feedback threads. A useful critique explains which task or audience a decision helps.",
+    "tags": [
+      "Critique",
+      "Community",
+      "Discussion"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://www.reddit.com/r/web_design/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "siteinspire",
+    "title": "Siteinspire",
+    "url": "https://www.siteinspire.com/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "A website gallery covering varied industries, formats, and visual approaches.",
+    "note": "Use it to compare how different sites solve the same content problem. Follow credited designers for deeper references.",
+    "tags": [
+      "Websites",
+      "Editorial",
+      "Layout"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://www.siteinspire.com/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "web-design-museum",
+    "title": "Web Design Museum",
+    "url": "https://www.webdesignmuseum.org/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "An archive of historical websites and software interfaces.",
+    "note": "Study the reasons behind older conventions and reinterpret the useful parts for a current project.",
+    "tags": [
+      "History",
+      "Retro",
+      "Software"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://www.webdesignmuseum.org/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "ecal-pixel-perfect",
+    "title": "ECAL Pixel Perfect 2025",
+    "url": "https://ecal.ch/en/feed/projects/8502/pixel-perfect-2025/",
+    "category": "learning",
+    "subcategory": "Student work",
+    "description": "ECAL student projects translating museum identities into digital experiences.",
+    "note": "Compare the concept statements with the typography, geometry, colour, and motion chosen for each institution.",
+    "tags": [
+      "ECAL",
+      "Student",
+      "Art direction"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://ecal.ch/en/feed/projects/8502/pixel-perfect-2025/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "ecal-projects",
+    "title": "ECAL project archive",
+    "url": "https://ecal.ch/en/feed/projects/",
+    "category": "learning",
+    "subcategory": "Student work",
+    "description": "ECAL’s public archive of student design projects and diploma work.",
+    "note": "Browse beyond interface design; graphic design and physical interaction projects can suggest more distinctive concepts.",
+    "tags": [
+      "ECAL",
+      "Student",
+      "Experimental"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://ecal.ch/en/feed/projects/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "ecal-screen-design",
+    "title": "ECAL Screen Design 2025",
+    "url": "https://ecal.ch/en/feed/projects/8527/screen-design-2025/",
+    "category": "learning",
+    "subcategory": "Student work",
+    "description": "ECAL screen-design projects adapting literary material for the web.",
+    "note": "Notice how revealing, layering, and making choices can express a story rather than decorate it.",
+    "tags": [
+      "ECAL",
+      "Student",
+      "Storytelling"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://ecal.ch/en/feed/projects/8527/screen-design-2025/",
+    "cost": "Free",
+    "origin": "research",
+    "featured": true
+  },
+  {
+    "id": "librarynth",
+    "title": "Librarynth — Emilie Müller",
+    "url": "https://ecal.ch/en/feed/projects/8418/librarynth/",
+    "category": "learning",
+    "subcategory": "Student work",
+    "description": "Emilie Müller’s diploma project exploring a spatial library interface.",
+    "note": "Study the room metaphor for discovery, then consider where a straightforward search or list would help.",
+    "tags": [
+      "ECAL",
+      "Student",
+      "Spatial UI"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://ecal.ch/en/feed/projects/8418/librarynth/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "magnetic-fragments",
+    "title": "Magnetic Fragments — Elena Biasi",
+    "url": "https://ecal.ch/en/feed/projects/8258/magnetic-fragments/",
+    "category": "learning",
+    "subcategory": "Student work",
+    "description": "Elena Biasi’s diploma project exploring memories through VHS material.",
+    "note": "A useful case study in letting the source material shape the interface’s organising idea.",
+    "tags": [
+      "ECAL",
+      "Student",
+      "Memory"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://ecal.ch/en/feed/projects/8258/magnetic-fragments/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "ocad-gradex",
+    "title": "OCAD U GradEx 111",
+    "url": "https://www.ocadu.ca/gradex111",
+    "category": "learning",
+    "subcategory": "Student work",
+    "description": "The public archive and project links for OCAD U’s 2026 graduate exhibition.",
+    "note": "Follow individual makers and their portfolios. This entry is an archive of the past exhibition.",
+    "tags": [
+      "OCAD U",
+      "Student",
+      "Toronto"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://www.ocadu.ca/gradex111",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "parsons-links",
+    "title": "Parsons Project 4: Links",
+    "url": "https://typography-interaction-2425.github.io/project/4/",
+    "category": "learning",
+    "subcategory": "Design process",
+    "description": "A Parsons assignment for designing a collection of links with real content.",
+    "note": "The staged brief connects curation, sketches, data, and interaction—a useful process for personal directories.",
+    "tags": [
+      "Parsons",
+      "Student",
+      "Curation"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://typography-interaction-2425.github.io/project/4/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "parsons-type-interaction",
+    "title": "Parsons Typography & Interaction",
+    "url": "https://typography-interaction-2425.github.io/",
+    "category": "learning",
+    "subcategory": "Typography",
+    "description": "A public course connecting typography, responsive layout, and interaction.",
+    "note": "Use individual assignments and critique questions when a project needs a fresh design exercise.",
+    "tags": [
+      "Parsons",
+      "Student",
+      "Typography"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://typography-interaction-2425.github.io/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "risd-grad-show",
+    "title": "RISD Grad Show process archive",
+    "url": "https://gabrieldrozdov.github.io/grad-show/",
+    "category": "learning",
+    "subcategory": "Student work",
+    "description": "A process archive of visual directions for a RISD graduate exhibition.",
+    "note": "Compare multiple concepts for the same brief to see which decisions survive refinement.",
+    "tags": [
+      "RISD",
+      "Student",
+      "Iteration"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://thisisforyou.gabrieldrozdov.com/making/during/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "this-is-for-you",
+    "title": "This Is For You — Gabriel Drozdov",
+    "url": "https://thisisforyou.gabrieldrozdov.com/",
+    "category": "learning",
+    "subcategory": "Design process",
+    "description": "Gabriel Drozdov’s online handbook about design, experimentation, and teaching.",
+    "note": "Useful for seeing how uncertain experiments and revisions become a coherent body of work.",
+    "tags": [
+      "Process",
+      "Experimentation",
+      "Teaching"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://thisisforyou.gabrieldrozdov.com/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "very-interactive",
+    "title": "Very Interactive teaching archive",
+    "url": "https://veryinteractive.net/classes-workshops/",
+    "category": "learning",
+    "subcategory": "Design process",
+    "description": "A teaching archive of web-design classes, workshops, briefs, and readings.",
+    "note": "Explore a prompt outside your usual website format; some older outbound student links may have moved.",
+    "tags": [
+      "Teaching",
+      "Experimental",
+      "Websites"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://veryinteractive.net/classes-workshops/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "practical-typography",
+    "title": "Butterick's Practical Typography",
+    "url": "https://practicaltypography.com/",
+    "category": "learning",
+    "subcategory": "Typography",
+    "description": "Matthew Butterick’s practical guide to readable, considered typography.",
+    "note": "A useful reference for line length, paragraph spacing, hierarchy, and the details that make text feel settled.",
+    "tags": [
+      "Typography",
+      "Spacing",
+      "Readability"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://practicaltypography.com/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "collletttivo",
+    "title": "Collletttivo",
+    "url": "https://www.collletttivo.it/",
+    "category": "assets",
+    "subcategory": "Fonts",
+    "description": "An independent type collective publishing open-source typefaces.",
+    "note": "Keep the supplied font license with a project and test distinctive faces with the actual text you need to set.",
+    "tags": [
+      "Typography",
+      "Fonts",
+      "Open source"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://www.collletttivo.it/licensing",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "fonts-in-use",
+    "title": "Fonts In Use",
+    "url": "https://fontsinuse.com/",
+    "category": "learning",
+    "subcategory": "Typography",
+    "description": "An archive of typography in books, signs, posters, websites, and everyday objects.",
+    "note": "Look beyond font pairings: study scale, spacing, line breaks, and the surrounding image or material.",
+    "tags": [
+      "Typography",
+      "Editorial",
+      "History"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://fontsinuse.com/",
+    "cost": "Free",
+    "origin": "research",
+    "featured": true
+  },
+  {
+    "id": "typewolf",
+    "title": "Typewolf",
+    "url": "https://www.typewolf.com/",
+    "category": "learning",
+    "subcategory": "Typography",
+    "description": "Real-site typography examples, typeface identification, and pairing references.",
+    "note": "Useful for identifying the role each typeface plays. Featured fonts and premium guides may be paid.",
+    "tags": [
+      "Typography",
+      "Fonts",
+      "Pairing"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://www.typewolf.com/",
+    "cost": "Mixed",
+    "origin": "research"
+  },
+  {
+    "id": "utopia",
+    "title": "Utopia",
+    "url": "https://utopia.fyi/",
+    "category": "tools",
+    "subcategory": "Layout & colour",
+    "description": "Calculators for fluid type, spacing, and grid scales.",
+    "note": "Start with a coherent scale, then make optical adjustments for real text, controls, and screen sizes.",
+    "tags": [
+      "Responsive",
+      "Spacing",
+      "Typography"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://utopia.fyi/",
+    "cost": "Free",
+    "origin": "bookmark",
+    "featured": true
+  },
+  {
+    "id": "refcat",
+    "title": "Refcat",
+    "url": "https://refcat.app/en",
+    "category": "ui",
+    "subcategory": "Screen libraries",
+    "description": "A library of product screens and flows with an agent-access option.",
+    "note": "Useful for studying a sequence of actions. Free access is limited; check the current plan before relying on a collection.",
+    "tags": [
+      "Flows",
+      "Screens",
+      "Product"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://refcat.app/en",
+    "cost": "Freemium",
+    "origin": "research"
+  },
+  {
+    "id": "apple-hig",
+    "title": "Apple Human Interface Guidelines",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/",
+    "category": "learning",
+    "subcategory": "Platform guidance",
+    "description": "Apple’s guidance for interface design across its platforms.",
+    "note": "Consult the conventions for the device you are building for, especially navigation, input, and motion.",
+    "tags": [
+      "iOS",
+      "macOS",
+      "Interaction"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://developer.apple.com/design/human-interface-guidelines/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "design-spells",
+    "title": "Design Spells",
+    "url": "https://designspells.com/",
+    "category": "ui",
+    "subcategory": "Motion & details",
+    "description": "A collection of small interactions and interface details from real products.",
+    "note": "Isolate the purpose of an effect—feedback, orientation, or delight—before adapting its timing and motion.",
+    "tags": [
+      "Motion",
+      "Microinteractions",
+      "Polish"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://designspells.com/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "emil-great-animations",
+    "title": "Great Animations — Emil Kowalski",
+    "url": "https://emilkowal.ski/ui/great-animations",
+    "category": "learning",
+    "subcategory": "Motion",
+    "description": "An illustrated article on making interface animation feel responsive and intentional.",
+    "note": "Focus on interruptibility, feedback, reduced motion, and the small timing decisions users can feel.",
+    "tags": [
+      "Motion",
+      "Interaction",
+      "Performance"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://emilkowal.ski/ui/great-animations",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "rauno-interaction",
+    "title": "Invisible Details of Interaction Design — Rauno Freiberg",
+    "url": "https://rauno.me/craft/interaction-design",
+    "category": "learning",
+    "subcategory": "Interaction",
+    "description": "Rauno Freiberg’s illustrated essay on subtle interaction-design decisions.",
+    "note": "Useful for gestures, continuity, feedback, and the details that make an interface respond naturally.",
+    "tags": [
+      "Interaction",
+      "Motion",
+      "Polish"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://rauno.me/craft/interaction-design",
+    "cost": "Free",
+    "origin": "bookmark",
+    "featured": true
+  },
+  {
+    "id": "nng-heuristics",
+    "title": "Nielsen Norman Group: Ten Usability Heuristics",
+    "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+    "category": "learning",
+    "subcategory": "Usability",
+    "description": "Ten established heuristics for evaluating how an interface behaves.",
+    "note": "Use these questions when reviewing visibility, consistency, recovery, and unnecessary memory demands.",
+    "tags": [
+      "Usability",
+      "Critique",
+      "Error states"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://www.nngroup.com/articles/ten-usability-heuristics/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "component-gallery",
+    "title": "The Component Gallery",
+    "url": "https://component.gallery/",
+    "category": "ui",
+    "subcategory": "Component libraries",
+    "description": "Examples of common interface components from established design systems.",
+    "note": "Compare implementations of the same component, then follow the original usage and accessibility guidance.",
+    "tags": [
+      "Components",
+      "Design systems",
+      "Patterns"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://component.gallery/",
+    "cost": "Free",
+    "origin": "research",
+    "featured": true
+  },
+  {
+    "id": "vercel-guidelines",
+    "title": "Vercel Web Interface Guidelines",
+    "url": "https://vercel.com/design/guidelines",
+    "category": "learning",
+    "subcategory": "Interface craft",
+    "description": "A practical checklist for interactions, forms, motion, layout, and performance.",
+    "note": "Useful for a focused final pass through a working interface with real content and keyboard input.",
+    "tags": [
+      "Polish",
+      "Accessibility",
+      "Performance"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://vercel.com/design/guidelines",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "wai-patterns",
+    "title": "WAI-ARIA Authoring Practices: Patterns",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+    "category": "learning",
+    "subcategory": "Accessibility",
+    "description": "W3C guidance for keyboard interaction, semantics, and states in common UI patterns.",
+    "note": "Start with semantic HTML and use the relevant pattern when a custom interaction needs explicit keyboard and focus behaviour.",
+    "tags": [
+      "Accessibility",
+      "Keyboard",
+      "Components"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "windows-design",
+    "title": "Windows app design guidance",
+    "url": "https://learn.microsoft.com/en-us/windows/apps/design/basics/",
+    "category": "learning",
+    "subcategory": "Platform guidance",
+    "description": "Microsoft’s guidance for designing Windows applications.",
+    "note": "Useful for desktop conventions, window behaviour, layout, and input. Adapt framework-specific examples to the project.",
+    "tags": [
+      "Windows",
+      "Desktop",
+      "Interaction"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://learn.microsoft.com/en-us/windows/apps/design/basics/",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "obsidian",
+    "title": "Obsidian",
+    "url": "https://obsidian.md/",
+    "category": "tools",
+    "subcategory": "Collecting",
+    "description": "A local Markdown workspace for keeping connected notes and reference material.",
+    "note": "Small project-specific notes can carry the source, what to study, and the decisions already accepted.",
+    "tags": [
+      "Markdown",
+      "Notes",
+      "Research"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://obsidian.md/pricing",
+    "cost": "Freemium",
+    "origin": "research"
+  },
+  {
+    "id": "firefox-screenshots",
+    "title": "Firefox Screenshots",
+    "url": "https://support.mozilla.org/en-US/kb/take-screenshots-firefox",
+    "category": "tools",
+    "subcategory": "Capture",
+    "description": "Firefox’s built-in tool for capturing a page or a selected region.",
+    "note": "Save a focused crop for the detail worth studying, and keep the original URL beside it.",
+    "tags": [
+      "Screenshots",
+      "Firefox",
+      "Capture"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://support.mozilla.org/en-US/kb/take-screenshots-firefox",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "obsidian-clipper",
+    "title": "Obsidian Web Clipper",
+    "url": "https://obsidian.md/help/web-clipper",
+    "category": "mcp",
+    "subcategory": "Browser extensions",
+    "description": "An open-source browser extension for saving web content into Obsidian.",
+    "note": "Capture the source and a short note alongside clipped text. Save a screenshot separately when the layout matters.",
+    "tags": [
+      "Firefox",
+      "Obsidian",
+      "Capture"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://obsidian.md/help/web-clipper",
+    "cost": "Free",
+    "origin": "research"
+  },
+  {
+    "id": "raindrop",
+    "title": "Raindrop.io",
+    "url": "https://raindrop.io/",
+    "category": "tools",
+    "subcategory": "Collecting",
+    "description": "A cross-device bookmark manager with collections, tags, and highlights.",
+    "note": "A useful alternative for collecting links; advanced archive, full-text, and agent features may require a paid plan.",
+    "tags": [
+      "Bookmarks",
+      "Curation",
+      "Capture"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-02",
+    "sourceUrl": "https://raindrop.io/pro/buy",
+    "cost": "Freemium",
+    "origin": "research"
+  },
+  {
+    "id": "rauno",
+    "title": "Rauno Freiberg",
+    "url": "https://rauno.me/",
+    "category": "websites",
+    "subcategory": "Personal",
+    "description": "An interaction designer’s personal site, projects, and notes on craft.",
+    "note": "Follow the projects and interaction essays for a closer look at the decisions behind the work.",
+    "tags": [
+      "Portfolio",
+      "Interaction",
+      "Typography"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://rauno.me/",
+    "origin": "research",
+    "featured": true
+  },
+  {
+    "id": "pudding",
+    "title": "The Pudding",
+    "url": "https://pudding.cool/",
+    "category": "websites",
+    "subcategory": "Editorial",
+    "description": "A digital publication telling stories through data and visual explanation.",
+    "note": "Study how a story’s subject determines the chart, interaction, and pace of the reading experience.",
+    "tags": [
+      "Data visualization",
+      "Storytelling",
+      "Editorial"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://pudding.cool/",
+    "origin": "bookmark",
+    "featured": true
+  },
+  {
+    "id": "neal-fun",
+    "title": "Neal.fun",
+    "url": "https://neal.fun/",
+    "category": "websites",
+    "subcategory": "Experimental",
+    "description": "A collection of playful web experiments and interactive curiosities.",
+    "note": "Useful for projects with one strong premise and an interaction people can understand by trying it.",
+    "tags": [
+      "Play",
+      "Interaction",
+      "Creative coding"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://neal.fun/",
+    "origin": "bookmark",
+    "featured": true
+  },
+  {
+    "id": "anshika-photobooth",
+    "title": "Anshika Vijay — Photobooth",
+    "url": "https://www.anshikavijay.com/photobooth",
+    "category": "websites",
+    "subcategory": "Portfolio",
+    "description": "A product designer’s playful portfolio and photobooth experiment.",
+    "note": "Study how a notebook metaphor, hand-drawn details, and typography establish a personal visual voice.",
+    "tags": [
+      "Play",
+      "Personal",
+      "Art direction"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.anshikavijay.com/photobooth",
+    "origin": "bookmark",
+    "featured": true
+  },
+  {
+    "id": "duarte-santos",
+    "title": "Duarte Santos",
+    "url": "https://duarte-santos.ch/projects",
+    "category": "websites",
+    "subcategory": "Personal",
+    "description": "A personal project index with substantial explanations and software previews.",
+    "note": "Study the project filtering, grid-paper backdrop, and the balance between screenshots, text, and technology labels.",
+    "tags": [
+      "Projects",
+      "Independent",
+      "Portfolio"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://duarte-santos.ch/projects",
+    "origin": "bookmark"
+  },
+  {
+    "id": "ethan-yang",
+    "title": "Ethan Yang",
+    "url": "https://www.ethanyang.dev/",
+    "category": "websites",
+    "subcategory": "Personal",
+    "description": "A personal website with a desktop-focused presentation.",
+    "tags": [
+      "Personal",
+      "Portfolio",
+      "Projects"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.ethanyang.dev/",
+    "origin": "bookmark"
+  },
+  {
+    "id": "srijit-iyer",
+    "title": "Srijit Iyer",
+    "url": "https://www.srijitiyer.com/",
+    "category": "websites",
+    "subcategory": "Personal",
+    "description": "A personal site bringing together research, projects, and a concise biography.",
+    "note": "Study the prioritisation of personal context, work, and direct contact links on a compact page.",
+    "tags": [
+      "Personal",
+      "Research",
+      "Portfolio"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.srijitiyer.com/",
+    "origin": "bookmark"
+  },
+  {
+    "id": "oldto",
+    "title": "OldTO",
+    "url": "https://www.oldto.org/index.html",
+    "category": "websites",
+    "subcategory": "Maps & archives",
+    "description": "An interactive map of historic photographs from the City of Toronto Archives.",
+    "note": "A useful reference for connecting a map, time range, search, and archival details without losing geographic context.",
+    "tags": [
+      "Maps",
+      "Toronto",
+      "Archives"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.oldto.org/index.html",
+    "origin": "bookmark",
+    "featured": true
+  },
+  {
+    "id": "crawler-zoo",
+    "title": "The Crawler Zoo",
+    "url": "https://crawlerzoo.com/",
+    "category": "websites",
+    "subcategory": "Experimental",
+    "description": "A live web-crawler collection presented as a fictional zoo.",
+    "note": "The same metaphor shapes names, navigation, data displays, and small pieces of copy. Study that consistency.",
+    "tags": [
+      "Data visualization",
+      "Worldbuilding",
+      "Editorial"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://crawlerzoo.com/",
+    "origin": "bookmark"
+  },
+  {
+    "id": "radio-garden",
+    "title": "Radio Garden",
+    "url": "https://radio.garden/",
+    "category": "websites",
+    "subcategory": "Maps & archives",
+    "description": "A globe-based interface for exploring live radio stations around the world.",
+    "note": "A reference for spatial discovery where moving through a place is the main way to choose content.",
+    "tags": [
+      "Maps",
+      "Audio",
+      "Discovery"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://radio.garden/",
+    "origin": "bookmark"
+  },
+  {
+    "id": "library-of-babel",
+    "title": "Library of Babel",
+    "url": "https://libraryofbabel.info/",
+    "category": "websites",
+    "subcategory": "Experimental",
+    "description": "A literary web experiment built around a searchable, generated library.",
+    "note": "Study how a clear conceptual constraint can give a simple interface a distinctive identity.",
+    "tags": [
+      "Literature",
+      "Generative",
+      "Discovery"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://libraryofbabel.info/",
+    "origin": "bookmark"
+  },
+  {
+    "id": "linear",
+    "title": "Linear",
+    "url": "https://linear.app/",
+    "category": "websites",
+    "subcategory": "SaaS",
+    "description": "A product-development website with detailed previews of its application.",
+    "note": "Compare the marketing page’s explanation with the hierarchy in the product screens it presents.",
+    "tags": [
+      "SaaS",
+      "Product",
+      "Dense UI"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://linear.app/",
+    "origin": "research",
+    "featured": true
+  },
+  {
+    "id": "stripe",
+    "title": "Stripe",
+    "url": "https://stripe.com/",
+    "category": "websites",
+    "subcategory": "SaaS",
+    "description": "A financial-software website explaining a broad product family.",
+    "note": "Useful for studying product navigation, diagrams, and the presentation of technical offerings.",
+    "tags": [
+      "SaaS",
+      "Navigation",
+      "Product"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://stripe.com/",
+    "origin": "research"
+  },
+  {
+    "id": "carbon-data-table",
+    "title": "Carbon — Data tables",
+    "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
+    "category": "ui",
+    "subcategory": "Tables & data",
+    "description": "IBM Carbon’s guidance and examples for tables, selection, sorting, and row actions.",
+    "note": "Study how density, a table toolbar, and progressive disclosure work together before adding more controls.",
+    "tags": [
+      "Tables",
+      "Filtering",
+      "Selection",
+      "Dashboards"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
+    "origin": "research",
+    "cost": "Free",
+    "featured": true,
+    "aliases": [
+      "Data grid",
+      "Datatable"
+    ]
+  },
+  {
+    "id": "carbon-empty-states",
+    "title": "Carbon — Empty states",
+    "url": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states",
+    "category": "ui",
+    "subcategory": "States & feedback",
+    "description": "Patterns for first use, no data, errors, and other empty-interface situations.",
+    "note": "The useful question is what happened and what the person can do next; the answer changes with the cause.",
+    "tags": [
+      "Empty states",
+      "Errors",
+      "Onboarding"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states",
+    "origin": "research",
+    "cost": "Free",
+    "featured": true
+  },
+  {
+    "id": "govuk-error-summary",
+    "title": "GOV.UK — Error summary",
+    "url": "https://design-system.service.gov.uk/components/error-summary/",
+    "category": "ui",
+    "subcategory": "Forms",
+    "description": "A form-error summary that links directly to the fields needing attention.",
+    "note": "Pair the summary with clear inline errors and preserve the person’s entered information.",
+    "tags": [
+      "Validation",
+      "Forms",
+      "Accessibility"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://design-system.service.gov.uk/components/error-summary/",
+    "origin": "research",
+    "cost": "Free",
+    "featured": true
+  },
+  {
+    "id": "govuk-check-answers",
+    "title": "GOV.UK — Check answers",
+    "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+    "category": "ui",
+    "subcategory": "Flows",
+    "description": "A review step that lets people check and change answers before submitting.",
+    "note": "Study the grouping of information and the direct route back to edit a specific answer.",
+    "tags": [
+      "Review",
+      "Forms",
+      "Confirmation"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://design-system.service.gov.uk/patterns/check-answers/",
+    "origin": "research",
+    "cost": "Free",
+    "featured": true
+  },
+  {
+    "id": "govuk-task-list",
+    "title": "GOV.UK — Task list",
+    "url": "https://design-system.service.gov.uk/components/task-list/",
+    "category": "ui",
+    "subcategory": "Flows",
+    "description": "A task list showing the work needed to complete a multi-part service.",
+    "note": "Useful when a task spans several steps and people need a clear view of what remains.",
+    "tags": [
+      "Progress",
+      "Onboarding",
+      "Checklist"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://design-system.service.gov.uk/components/task-list/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "primer-dialog",
+    "title": "Primer — Dialog",
+    "url": "https://primer.style/product/components/dialog/",
+    "category": "ui",
+    "subcategory": "Overlays",
+    "description": "GitHub Primer’s dialog examples, usage guidance, and accessibility information.",
+    "note": "Compare a simple dialog with subtitle and footer variants, including how focus returns to the opener.",
+    "tags": [
+      "Modal",
+      "Dialog",
+      "Focus"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://primer.style/product/components/dialog/",
+    "origin": "research",
+    "cost": "Free",
+    "aliases": [
+      "Modal window",
+      "Popup"
+    ]
+  },
+  {
+    "id": "primer-onboarding",
+    "title": "Primer — Feature onboarding",
+    "url": "https://primer.style/product/ui-patterns/feature-onboarding/",
+    "category": "ui",
+    "subcategory": "Flows",
+    "description": "GitHub’s patterns for introducing a feature and guiding people through it.",
+    "note": "Keep guidance near the feature, allow dismissal, and make the beginning and end of the task clear.",
+    "tags": [
+      "Onboarding",
+      "Teaching",
+      "Product"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://primer.style/product/ui-patterns/feature-onboarding/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "radix-dialog",
+    "title": "Radix — Dialog",
+    "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
+    "category": "ui",
+    "subcategory": "Overlays",
+    "description": "An interactive dialog example with implementation and keyboard behaviour.",
+    "note": "Useful for separating accessible behaviour from the visual style you want to design.",
+    "tags": [
+      "React",
+      "Modal",
+      "Keyboard"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.radix-ui.com/primitives/docs/components/dialog",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "wai-combobox",
+    "title": "WAI — Combobox",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+    "category": "ui",
+    "subcategory": "Search & selection",
+    "description": "W3C examples and keyboard guidance for editable and select-only comboboxes.",
+    "note": "Decide whether the field accepts free text, suggestions, or only predefined values before choosing the pattern.",
+    "tags": [
+      "Search",
+      "Autocomplete",
+      "Keyboard"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+    "origin": "research",
+    "cost": "Free",
+    "aliases": [
+      "Typeahead",
+      "Autosuggest"
+    ]
+  },
+  {
+    "id": "material-navigation",
+    "title": "Material — Navigation drawer",
+    "url": "https://m3.material.io/components/navigation-drawer/overview",
+    "category": "ui",
+    "subcategory": "Navigation",
+    "description": "Material Design’s reference for navigation drawers and their variants.",
+    "note": "Compare the navigation pattern with the size of the product and the available screen space.",
+    "tags": [
+      "Navigation",
+      "Mobile",
+      "Sidebar"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://m3.material.io/components/navigation-drawer/overview",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "toools",
+    "title": "TOOOLS.design",
+    "url": "https://www.toools.design/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "A curated directory of design software, assets, and learning resources.",
+    "note": "Start with the task you need to do, then use category and pricing filters to narrow the options.",
+    "tags": [
+      "Directories",
+      "Discovery",
+      "Design tools"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.toools.design/",
+    "origin": "research",
+    "cost": "Free",
+    "featured": true
+  },
+  {
+    "id": "curated",
+    "title": "Curated",
+    "url": "https://curated.design/inspiration/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "A screenshot gallery organized by website industry, style, and subject.",
+    "note": "Useful for finding several different approaches to the same kind of website.",
+    "tags": [
+      "Websites",
+      "Screenshots",
+      "Discovery"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://curated.design/inspiration/",
+    "origin": "research",
+    "cost": "Freemium"
+  },
+  {
+    "id": "lapa-ninja",
+    "title": "Lapa Ninja",
+    "url": "https://www.lapa.ninja/post/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "A reference library separating websites, pages, sections, and motion.",
+    "note": "Move from a whole-site reference to the specific page or section you need to build.",
+    "tags": [
+      "Websites",
+      "Sections",
+      "Landing pages"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.lapa.ninja/post/",
+    "origin": "research",
+    "cost": "Freemium"
+  },
+  {
+    "id": "design-resources",
+    "title": "Design Resources",
+    "url": "https://designresourc.es/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "A curated index of design tools, assets, and useful resources.",
+    "note": "Useful for discovering alternatives when the current design workflow has a specific gap.",
+    "tags": [
+      "Directories",
+      "Design tools",
+      "Discovery"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://designresourc.es/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "fmhy",
+    "title": "FMHY",
+    "url": "https://fmhy.net/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "A broad, community-maintained directory of web resources.",
+    "note": "A reference for organising a large collection into readable categories and short, useful entries.",
+    "tags": [
+      "Directories",
+      "Information architecture",
+      "Discovery"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://fmhy.net/",
+    "origin": "bookmark",
+    "cost": "Free"
+  },
+  {
+    "id": "google-fonts",
+    "title": "Google Fonts",
+    "url": "https://fonts.google.com/",
+    "category": "assets",
+    "subcategory": "Fonts",
+    "description": "A catalogue of open-source fonts for web and other design work.",
+    "note": "Test the real copy, punctuation, numerals, and weights before committing to a family.",
+    "tags": [
+      "Fonts",
+      "Typography",
+      "Open source"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://fonts.google.com/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "fontshare",
+    "title": "Fontshare",
+    "url": "https://www.fontshare.com/",
+    "category": "assets",
+    "subcategory": "Fonts",
+    "description": "Indian Type Foundry’s collection of free typefaces.",
+    "note": "Check the license supplied with each family and compare its small-text performance with its display character.",
+    "tags": [
+      "Fonts",
+      "Typography",
+      "Foundries"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.fontshare.com/",
+    "origin": "research",
+    "cost": "Free",
+    "links": [
+      {
+        "label": "Licensing",
+        "url": "https://www.fontshare.com/licenses"
+      }
+    ]
+  },
+  {
+    "id": "lucide",
+    "title": "Lucide",
+    "url": "https://lucide.dev/",
+    "category": "assets",
+    "subcategory": "Icons",
+    "description": "A consistent SVG icon library with adjustable stroke width and framework packages.",
+    "note": "Use one coherent icon family and tune its size and stroke to the surrounding text.",
+    "tags": [
+      "Icons",
+      "SVG",
+      "Open source"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://lucide.dev/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "phosphor",
+    "title": "Phosphor Icons",
+    "url": "https://phosphoricons.com/",
+    "category": "assets",
+    "subcategory": "Icons",
+    "description": "A flexible icon family with several weights and a duotone style.",
+    "note": "Different weights can match different text sizes and tones while keeping the icon language consistent.",
+    "tags": [
+      "Icons",
+      "SVG",
+      "Weights"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://github.com/phosphor-icons/core",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "svg-repo",
+    "title": "SVG Repo",
+    "url": "https://www.svgrepo.com/",
+    "category": "assets",
+    "subcategory": "Icons",
+    "description": "A searchable collection of SVG icons and vector illustrations.",
+    "note": "Prefer a consistent collection for a project and check the license attached to the selected assets.",
+    "tags": [
+      "Icons",
+      "SVG",
+      "Illustration"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.svgrepo.com/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "radix-colors",
+    "title": "Radix Colors",
+    "url": "https://www.radix-ui.com/colors",
+    "category": "assets",
+    "subcategory": "Colour",
+    "description": "A colour system with scales designed for backgrounds, controls, borders, and text.",
+    "note": "Map colours to interface roles, then verify the actual foreground and background combinations you use.",
+    "tags": [
+      "Colour",
+      "Design tokens",
+      "Dark mode"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.radix-ui.com/colors",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "openmoji",
+    "title": "OpenMoji",
+    "url": "https://openmoji.org/",
+    "category": "assets",
+    "subcategory": "Icons",
+    "description": "An open-source emoji collection created by designers, students, and contributors.",
+    "note": "Useful when expressive symbols need a coherent visual style; preserve the project’s license and attribution.",
+    "tags": [
+      "Emoji",
+      "Illustration",
+      "Student"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://github.com/hfg-gmuend/openmoji",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "undraw",
+    "title": "unDraw",
+    "url": "https://undraw.co/",
+    "category": "assets",
+    "subcategory": "Illustration",
+    "description": "A collection of downloadable illustrations with adjustable colours.",
+    "note": "Choose an illustration that explains the actual content, and check the current license when reusing it.",
+    "tags": [
+      "Illustration",
+      "SVG",
+      "Colour"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://undraw.co/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "squoosh",
+    "title": "Squoosh",
+    "url": "https://squoosh.app/",
+    "category": "tools",
+    "subcategory": "Images & assets",
+    "description": "A browser-based image compressor with side-by-side quality comparison.",
+    "note": "Compare visual quality at the size the image will actually appear before choosing compression settings.",
+    "tags": [
+      "Images",
+      "Performance",
+      "Compression"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://squoosh.app/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "oklch",
+    "title": "OKLCH Color Picker",
+    "url": "https://oklch.com/",
+    "category": "tools",
+    "subcategory": "Layout & colour",
+    "description": "A picker and converter for working with OKLCH and wide-gamut colours.",
+    "note": "Explore lightness and chroma independently, and inspect an sRGB fallback for colours outside that gamut.",
+    "tags": [
+      "Colour",
+      "CSS",
+      "Design tokens"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://oklch.com/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "can-i-use",
+    "title": "Can I use",
+    "url": "https://caniuse.com/",
+    "category": "tools",
+    "subcategory": "Browser testing",
+    "description": "Browser-support tables for web-platform features.",
+    "note": "Check the browsers the project needs to support before relying on a new layout or interaction feature.",
+    "tags": [
+      "Compatibility",
+      "CSS",
+      "HTML"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://caniuse.com/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "motion",
+    "title": "Motion",
+    "url": "https://motion.dev/",
+    "category": "tools",
+    "subcategory": "Component libraries",
+    "description": "An animation library for JavaScript, React, and Vue.",
+    "note": "Useful for gestures and coordinated layout changes; simpler transitions may only need CSS.",
+    "tags": [
+      "Motion",
+      "JavaScript",
+      "React"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://motion.dev/",
+    "origin": "research",
+    "cost": "Mixed"
+  },
+  {
+    "id": "react-aria",
+    "title": "React Aria",
+    "url": "https://react-aria.adobe.com/",
+    "category": "tools",
+    "subcategory": "Component libraries",
+    "description": "Unstyled React components with interaction and accessibility behaviour.",
+    "note": "Start with reliable controls, then apply a visual system specific to the product.",
+    "tags": [
+      "React",
+      "Accessibility",
+      "Components"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://react-aria.adobe.com/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "toools-mcp",
+    "title": "TOOOLS.design MCP",
+    "url": "https://www.toools.design/mcp",
+    "category": "mcp",
+    "subcategory": "Reference search",
+    "description": "An MCP interface for querying the curated TOOOLS.design catalogue.",
+    "note": "Use a concrete task and constraint so the agent can retrieve a short, relevant set of tools.",
+    "tags": [
+      "MCP",
+      "Discovery",
+      "Design tools"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.toools.design/mcp",
+    "origin": "research",
+    "cost": "Free",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "playwright-mcp",
+    "title": "Playwright MCP",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "category": "mcp",
+    "subcategory": "Browser testing",
+    "description": "Microsoft’s MCP server for browser automation and interface inspection.",
+    "note": "Use one browser automation route for a project and review visual output as well as interaction results.",
+    "tags": [
+      "MCP",
+      "Browser",
+      "Testing"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://github.com/microsoft/playwright-mcp",
+    "origin": "research",
+    "cost": "Free",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "chrome-devtools-mcp",
+    "title": "Chrome DevTools MCP",
+    "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "category": "mcp",
+    "subcategory": "Browser testing",
+    "description": "Chrome DevTools access for coding agents working on a live website.",
+    "note": "Useful when a visual issue also needs console, network, or performance investigation.",
+    "tags": [
+      "MCP",
+      "Performance",
+      "Debugging"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+    "origin": "research",
+    "cost": "Free",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "frontend-design",
+    "title": "Frontend Design — Anthropic",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
+    "category": "skills",
+    "subcategory": "Art direction",
+    "description": "A skill for developing intentional typography, layout, and visual direction.",
+    "note": "Ground the decisions in the subject and real content, then review the rendered interface.",
+    "tags": [
+      "Concept",
+      "Typography",
+      "Layout"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md",
+    "origin": "research",
+    "cost": "Free",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "grilling",
+    "title": "Grilling — Matt Pocock",
+    "url": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling",
+    "category": "skills",
+    "subcategory": "Planning",
+    "description": "A structured interview skill for resolving the decisions behind a plan.",
+    "note": "Use it before implementation when the purpose, scope, or trade-offs still need a shared understanding.",
+    "tags": [
+      "Planning",
+      "Questions",
+      "Scope"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://raw.githubusercontent.com/mattpocock/skills/main/skills/productivity/grilling/SKILL.md",
+    "origin": "research",
+    "cost": "Free",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "opengym-flows",
+    "title": "openGym — App screens",
+    "url": "https://opengym.ch/",
+    "category": "ui",
+    "subcategory": "Flows",
+    "description": "Public screenshots and a live demo of a small workout-tracking application.",
+    "note": "Compare the home, active task, statistics, planning, and library screens as parts of one coherent product.",
+    "tags": [
+      "Mobile",
+      "Dashboards",
+      "Forms",
+      "Flows"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://opengym.ch/",
+    "origin": "research",
+    "cost": "Free"
+  }
+]

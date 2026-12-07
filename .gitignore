@@ -1,0 +1,7 @@
+dist/
+.dist-build/
+node_modules/
+.DS_Store
+.openai/
+.sites/
+*.log

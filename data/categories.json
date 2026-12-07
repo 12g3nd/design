@@ -1,0 +1,37 @@
+[
+  {
+    "id": "websites",
+    "label": "Websites",
+    "description": "Individual sites worth looking closely at, from personal corners to working products."
+  },
+  {
+    "id": "ui",
+    "label": "UI references",
+    "description": "Screens, components, flows, and small interactions to study while building."
+  },
+  {
+    "id": "skills",
+    "label": "Skills",
+    "description": "Focused guidance for design, critique, planning, and refinement with an agent."
+  },
+  {
+    "id": "mcp",
+    "label": "MCPs & plugins",
+    "description": "Connections that help agents inspect interfaces, find references, and use context."
+  },
+  {
+    "id": "tools",
+    "label": "Tools & libraries",
+    "description": "Useful software, code, and directories for the work around an interface."
+  },
+  {
+    "id": "assets",
+    "label": "Assets",
+    "description": "Typefaces, icons, illustrations, and colour foundations with room for a distinct identity."
+  },
+  {
+    "id": "learning",
+    "label": "Learning",
+    "description": "Design craft, student work, process, and practical guidance to return to."
+  }
+]

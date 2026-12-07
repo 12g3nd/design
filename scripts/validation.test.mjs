@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import { CATEGORY_IDS, serializeCatalogue, validateCatalogue, validatePreviewPath, validateUrl } from './catalogue.mjs';
+
+const categories = CATEGORY_IDS.map(id => ({ id, label: id, description: `Resources for ${id}.` }));
+const reference = { id: 'example', title: 'A reference', category: 'websites', subcategory: 'Personal', url: 'https://example.com/', sourceUrl: 'https://example.com/', description: 'A useful design reference.', tags: ['Typography'], added: '2026-12-07' };
+
+test('untrusted links cannot become executable or credential-bearing destinations', () => {
+  for (const url of ['javascript:alert(1)', 'data:text/html,test', 'https://user:secret@example.com/', 'https://example.com/\n', 'https://localhost/private', 'https://192.168.1.1/']) {
+    assert.throws(() => validateUrl(url));
+  }
+  assert.equal(validateUrl('https://example.com/docs?a=1#table').hostname, 'example.com');
+});
+
+test('duplicated IDs and canonical URLs cannot silently overwrite reference entries', () => {
+  assert.throws(() => validateCatalogue([reference, { ...reference, url: 'https://other.example/' }], categories), /Duplicate resource id/);
+  assert.throws(() => validateCatalogue([reference, { ...reference, id: 'another', url: 'https://example.com' }], categories), /Duplicate URL/);
+});
+
+test('preview paths stay within the public preview directory', () => {
+  for (const name of ['../secret.png', 'assets/previews/../../secret.png', '/etc/passwd', 'https://example.com/test.png', 'assets/previews/payload.svg']) assert.throws(() => validatePreviewPath(name));
+  assert.equal(validatePreviewPath('assets/previews/example.webp'), 'assets/previews/example.webp');
+});
+
+test('generated catalogue preserves hostile-looking strings as data', () => {
+  const catalogue = { resources: [{ ...reference, title: '</script><script>window.executed=true</script>\u2028' }], categories, updated: '2026-12-07' };
+  const source = serializeCatalogue(catalogue);
+  assert.equal(source.includes('</script>'), false);
+  const context = { window: {} };
+  vm.runInNewContext(source, context);
+  assert.equal(context.window.executed, undefined);
+  assert.equal(context.window.DIRECTORY.resources[0].title, catalogue.resources[0].title);
+});

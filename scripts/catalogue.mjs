@@ -1,0 +1,152 @@
+import { readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const CATEGORY_IDS = ['websites', 'ui', 'skills', 'mcp', 'tools', 'assets', 'learning'];
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const COSTS = new Set(['Free', 'Freemium', 'Mixed', 'Paid']);
+
+function fail(message) { throw new Error(message); }
+function text(value, label) {
+  if (typeof value !== 'string' || !value.trim()) fail(`${label} must be nonempty text.`);
+  if (/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value)) fail(`${label} contains control characters.`);
+}
+function date(value, label) {
+  if (typeof value !== 'string' || !DATE.test(value) || Number.isNaN(Date.parse(value)) || new Date(value).toISOString().slice(0, 10) !== value) {
+    fail(`${label} must be a real date in YYYY-MM-DD format.`);
+  }
+}
+function stringArray(value, label) {
+  if (!Array.isArray(value)) fail(`${label} must be an array.`);
+  value.forEach((item, i) => text(item, `${label}[${i}]`));
+  if (new Set(value.map(item => item.toLowerCase())).size !== value.length) fail(`${label} contains duplicate values.`);
+}
+
+export function validateUrl(value, label = 'URL') {
+  text(value, label);
+  if (/\s|[<>"\\]/.test(value)) fail(`${label} contains unsafe URL characters.`);
+  let url;
+  try { url = new URL(value); } catch { fail(`${label} is not a valid URL.`); }
+  if (url.protocol !== 'https:' || url.username || url.password) fail(`${label} must use HTTPS without embedded credentials.`);
+  if (!url.hostname.includes('.') || /^(localhost|127\.|0\.|10\.|192\.168\.|169\.254\.)/i.test(url.hostname) || /^172\.(1[6-9]|2\d|3[01])\./.test(url.hostname) || url.hostname.endsWith('.local')) {
+    fail(`${label} must point to a public website.`);
+  }
+  return url;
+}
+
+export function validatePreviewPath(value) {
+  if (typeof value !== 'string' || !/^assets\/previews\/[a-zA-Z0-9][a-zA-Z0-9._-]*\.(webp|png|jpe?g|avif)$/.test(value)) {
+    fail('Preview must be a local raster file in assets/previews/.');
+  }
+  return value;
+}
+
+export function validateCatalogue(resources, categories, previews = {}) {
+  if (!Array.isArray(resources) || !resources.length) fail('resources.json must contain a nonempty array.');
+  if (!Array.isArray(categories)) fail('categories.json must be an array.');
+  const categoryIds = new Set();
+  for (const category of categories) {
+    if (!category || typeof category !== 'object' || !CATEGORY_IDS.includes(category.id)) fail('Unrecognized category.');
+    if (categoryIds.has(category.id)) fail(`Duplicate category: ${category.id}.`);
+    categoryIds.add(category.id);
+    text(category.label, `${category.id}.label`);
+    text(category.description, `${category.id}.description`);
+  }
+  if (categoryIds.size !== CATEGORY_IDS.length) fail('All seven directory categories must be defined.');
+  const ids = new Set();
+  const urls = new Map();
+  for (const resource of resources) {
+    if (!resource || typeof resource !== 'object' || Array.isArray(resource)) fail('Each resource must be an object.');
+    if (typeof resource.id !== 'string' || !ID.test(resource.id)) fail(`Invalid resource id: ${resource.id}.`);
+    const id = resource.id;
+    if (ids.has(id)) fail(`Duplicate resource id: ${id}.`);
+    ids.add(id);
+    for (const field of ['title', 'subcategory', 'description']) text(resource[field], `${id}.${field}`);
+    if (!categoryIds.has(resource.category)) fail(`${id} has an unknown category.`);
+    const url = validateUrl(resource.url, `${id}.url`);
+    const canonical = `${url.origin}${url.pathname.replace(/\/+$/, '')}${url.search}${url.hash}`;
+    if (urls.has(canonical)) fail(`Duplicate URL: ${id} and ${urls.get(canonical)}.`);
+    urls.set(canonical, id);
+    validateUrl(resource.sourceUrl, `${id}.sourceUrl`);
+    stringArray(resource.tags, `${id}.tags`);
+    date(resource.added, `${id}.added`);
+    if (resource.verified !== undefined) date(resource.verified, `${id}.verified`);
+    for (const field of ['note', 'previewAlt', 'previewCredit']) {
+      if (resource[field] !== undefined) text(resource[field], `${id}.${field}`);
+    }
+    for (const field of ['aliases', 'compatibility']) {
+      if (resource[field] !== undefined) stringArray(resource[field], `${id}.${field}`);
+    }
+    if (resource.cost !== undefined && !COSTS.has(resource.cost)) fail(`${id}.cost is not a recognized cost label.`);
+    if (resource.featured !== undefined && typeof resource.featured !== 'boolean') fail(`${id}.featured must be boolean.`);
+    if (resource.origin !== undefined && !['bookmark', 'research'].includes(resource.origin)) fail(`${id}.origin must be bookmark or research.`);
+    if (resource.preview !== undefined) validatePreviewPath(resource.preview);
+    if (resource.links !== undefined) {
+      if (!Array.isArray(resource.links)) fail(`${id}.links must be an array.`);
+      for (const [i, link] of resource.links.entries()) {
+        if (!link || typeof link !== 'object') fail(`${id}.links[${i}] must be an object.`);
+        text(link.label, `${id}.links[${i}].label`);
+        validateUrl(link.url, `${id}.links[${i}].url`);
+      }
+    }
+  }
+  if (!previews || typeof previews !== 'object' || Array.isArray(previews)) fail('preview-manifest.json must be an object keyed by resource id.');
+  for (const [id, preview] of Object.entries(previews)) {
+    if (!ids.has(id)) fail(`Preview has no matching resource: ${id}.`);
+    if (!preview || typeof preview !== 'object') fail(`${id} preview must be an object.`);
+    validatePreviewPath(preview.preview);
+    text(preview.previewAlt, `${id}.previewAlt`);
+    text(preview.previewCredit, `${id}.previewCredit`);
+    validateUrl(preview.sourceUrl, `${id}.preview sourceUrl`);
+    date(preview.captured, `${id}.captured`);
+  }
+  return resources.map(resource => {
+    const preview = previews[resource.id];
+    return preview ? { ...resource, preview: preview.preview, previewAlt: preview.previewAlt, previewCredit: preview.previewCredit, previewSourceUrl: preview.sourceUrl, previewCaptured: preview.captured } : { ...resource };
+  });
+}
+
+export async function readCatalogue(root = ROOT) {
+  const readJson = async name => JSON.parse(await readFile(path.join(root, 'data', name), 'utf8'));
+  const [resources, categories] = await Promise.all([readJson('resources.json'), readJson('categories.json')]);
+  let previews = {};
+  try { previews = await readJson('preview-manifest.json'); } catch (error) { if (error.code !== 'ENOENT') throw error; }
+  const merged = validateCatalogue(resources, categories, previews);
+  for (const resource of merged) {
+    if (!resource.preview) continue;
+    const file = path.join(root, 'public', resource.preview);
+    let info;
+    try { info = await stat(file); } catch { fail(`Missing preview file for ${resource.id}: ${resource.preview}.`); }
+    if (!info.isFile() || !info.size) fail(`Empty or invalid preview for ${resource.id}.`);
+  }
+  const dates = merged.flatMap(resource => [resource.added, resource.verified, resource.previewCaptured].filter(Boolean));
+  return { resources: merged, categories, updated: dates.sort().at(-1) };
+}
+
+export function serializeCatalogue(catalogue) {
+  return `window.DIRECTORY = ${JSON.stringify(catalogue).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029')};\n`;
+}
+
+const md = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/([\\`*_[\]])/g, '\\$1');
+export function resourcesMarkdown(catalogue) {
+  const lines = ['# Design directory', '', 'A personal collection of websites, UI references, skills, MCPs, tools, assets, and learning material.', '', `Catalogue updated: ${catalogue.updated}. Descriptions are discovery notes; check the original source for current details.`, ''];
+  for (const category of catalogue.categories) {
+    lines.push(`## ${md(category.label)}`, '', md(category.description), '');
+    for (const resource of catalogue.resources.filter(item => item.category === category.id)) {
+      lines.push(`### ${md(resource.title)}`, '', `- URL: <${resource.url}>`, `- Type: ${md(resource.subcategory)}`, `- Purpose: ${md(resource.description)}`);
+      if (resource.note) lines.push(`- Reference note: ${md(resource.note)}`);
+      if (resource.tags.length) lines.push(`- Topics: ${resource.tags.map(md).join(', ')}`);
+      if (resource.compatibility?.length) lines.push(`- Compatibility: ${resource.compatibility.map(md).join(', ')}`);
+      if (resource.cost) lines.push(`- Access: ${md(resource.cost)} (verify at the source)`);
+      lines.push(`- Source: <${resource.sourceUrl}>`, `- Added: ${resource.added}`);
+      if (resource.verified) lines.push(`- Research date: ${resource.verified}`);
+      if (resource.preview) lines.push(`- Preview: ${resource.preview}`, `- Preview credit: ${md(resource.previewCredit || resource.title)}`);
+      if (resource.previewSourceUrl) lines.push(`- Preview source: <${resource.previewSourceUrl}>`, `- Preview captured: ${resource.previewCaptured}`);
+      for (const link of resource.links || []) lines.push(`- ${md(link.label)}: <${link.url}>`);
+      lines.push('');
+    }
+  }
+  return `${lines.join('\n')}\n`;
+}

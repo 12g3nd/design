@@ -1,0 +1,13 @@
+{
+  "name": "design-directory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SJ's personal collection of useful design references and tools.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs && node --test scripts/validation.test.mjs",
+    "dev": "node scripts/serve.mjs"
+  }
+}

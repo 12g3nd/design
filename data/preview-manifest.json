@@ -1,0 +1,121 @@
+{
+  "rauno": {
+    "preview": "assets/previews/rauno.webp",
+    "previewAlt": "Rauno Freiberg’s portfolio with oversized black type and a yellow circle.",
+    "previewCredit": "Rauno Freiberg",
+    "sourceUrl": "https://rauno.me/",
+    "captured": "2026-12-07"
+  },
+  "pudding": {
+    "preview": "assets/previews/pudding.webp",
+    "previewAlt": "The Pudding’s illustrated editorial homepage with visual essay previews.",
+    "previewCredit": "The Pudding",
+    "sourceUrl": "https://pudding.cool/",
+    "captured": "2026-12-07"
+  },
+  "neal-fun": {
+    "preview": "assets/previews/neal-fun.webp",
+    "previewAlt": "Neal.fun’s colorful grid of interactive web experiments.",
+    "previewCredit": "Neal Agarwal",
+    "sourceUrl": "https://neal.fun/",
+    "captured": "2026-12-07"
+  },
+  "anshika-photobooth": {
+    "preview": "assets/previews/anshika-photobooth.webp",
+    "previewAlt": "Anshika Vijay’s retro photo booth before entering a session.",
+    "previewCredit": "Anshika Vijay",
+    "sourceUrl": "https://www.anshikavijay.com/photobooth",
+    "captured": "2026-12-07"
+  },
+  "linear": {
+    "preview": "assets/previews/linear.webp",
+    "previewAlt": "Linear’s dark product homepage with a preview of its issue interface.",
+    "previewCredit": "Linear",
+    "sourceUrl": "https://linear.app/",
+    "captured": "2026-12-07"
+  },
+  "oldto": {
+    "preview": "assets/previews/oldto.webp",
+    "previewAlt": "OldTO’s Toronto map with historical photograph markers and a date filter.",
+    "previewCredit": "OldTO / Back Lane Studios; map data © Google",
+    "sourceUrl": "https://www.oldto.org/index.html",
+    "captured": "2026-12-07"
+  },
+  "duarte-santos": {
+    "preview": "assets/previews/duarte-santos.webp",
+    "previewAlt": "Duarte Santos’s projects page with openGym app previews and project details.",
+    "previewCredit": "Duarte Santos",
+    "sourceUrl": "https://duarte-santos.ch/projects",
+    "captured": "2026-12-07"
+  },
+  "srijit-iyer": {
+    "preview": "assets/previews/srijit-iyer.webp",
+    "previewAlt": "Srijit Iyer’s restrained, text-led personal homepage.",
+    "previewCredit": "Srijit Iyer",
+    "sourceUrl": "https://www.srijitiyer.com/",
+    "captured": "2026-12-07"
+  },
+  "crawler-zoo": {
+    "preview": "assets/previews/crawler-zoo.webp",
+    "previewAlt": "The Crawler Zoo’s newspaper-inspired live crawler dashboard.",
+    "previewCredit": "The Crawler Zoo",
+    "sourceUrl": "https://crawlerzoo.com/",
+    "captured": "2026-12-07"
+  },
+  "stripe": {
+    "preview": "assets/previews/stripe.webp",
+    "previewAlt": "Stripe’s Canadian homepage with large typography and a colorful animated background.",
+    "previewCredit": "Stripe",
+    "sourceUrl": "https://stripe.com/en-ca",
+    "captured": "2026-12-07"
+  },
+  "library-of-babel": {
+    "preview": "assets/previews/library-of-babel.webp",
+    "previewAlt": "The Library of Babel’s sparse navigation and nested hexagon emblems.",
+    "previewCredit": "Jonathan Basile / Library of Babel",
+    "sourceUrl": "https://libraryofbabel.info/",
+    "captured": "2026-12-07"
+  },
+  "govuk-error-summary": {
+    "preview": "assets/previews/govuk-error-summary.webp",
+    "previewAlt": "A GOV.UK example form with an error summary and inline date validation.",
+    "previewCredit": "GOV.UK Design System · Crown copyright · Open Government Licence v3.0",
+    "sourceUrl": "https://design-system.service.gov.uk/components/error-summary/full-page-example/index.html",
+    "captured": "2026-12-07"
+  },
+  "govuk-check-answers": {
+    "preview": "assets/previews/govuk-check-answers.webp",
+    "previewAlt": "A GOV.UK example review page showing answers and change links.",
+    "previewCredit": "GOV.UK Design System · Crown copyright · Open Government Licence v3.0",
+    "sourceUrl": "https://design-system.service.gov.uk/patterns/check-answers/default/index.html",
+    "captured": "2026-12-07"
+  },
+  "govuk-task-list": {
+    "preview": "assets/previews/govuk-task-list.webp",
+    "previewAlt": "A GOV.UK task list example with completed and incomplete states.",
+    "previewCredit": "GOV.UK Design System · Crown copyright · Open Government Licence v3.0",
+    "sourceUrl": "https://design-system.service.gov.uk/components/task-list/default/index.html",
+    "captured": "2026-12-07"
+  },
+  "carbon-data-table": {
+    "preview": "assets/previews/carbon-data-table.webp",
+    "previewAlt": "Carbon’s basic data table example with five columns and seven data rows.",
+    "previewCredit": "IBM / Carbon Design System",
+    "sourceUrl": "https://react.carbondesignsystem.com/iframe.html?id=components-datatable-basic--default&globals=theme%3Awhite&viewMode=story",
+    "captured": "2026-12-07"
+  },
+  "primer-dialog": {
+    "preview": "assets/previews/primer-dialog.webp",
+    "previewAlt": "An open Primer dialog overlay on its component documentation.",
+    "previewCredit": "GitHub / Primer",
+    "sourceUrl": "https://primer.style/product/components/dialog/",
+    "captured": "2026-12-07"
+  },
+  "radix-dialog": {
+    "preview": "assets/previews/radix-dialog.webp",
+    "previewAlt": "Radix’s open edit-profile dialog with name and username fields.",
+    "previewCredit": "WorkOS / Radix UI",
+    "sourceUrl": "https://www.radix-ui.com/primitives/docs/components/dialog",
+    "captured": "2026-12-07"
+  }
+}
