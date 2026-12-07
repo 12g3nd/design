@@ -26,7 +26,7 @@ The output is `dist/`. Any static host can serve that directory. All app asset p
 | Source | Purpose |
 | --- | --- |
 | `data/resources.json` | Resource entries and research notes |
-| `data/categories.json` | Seven navigation categories |
+| `data/categories.json` | Navigation categories, including Visual Library |
 | `data/preview-manifest.json` | Optional screenshot paths and attribution |
 | `public/assets/previews/` | Locally stored reference previews |
 | `src/` | The interface, styles, and browser interactions |

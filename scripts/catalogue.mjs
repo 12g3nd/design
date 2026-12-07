@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const CATEGORY_IDS = ['websites', 'ui', 'skills', 'mcp', 'tools', 'assets', 'learning'];
+export const CATEGORY_IDS = ['playbooks', 'principles', 'visual-library', 'free-tools', 'provenance', 'websites', 'ui', 'skills', 'mcp', 'tools', 'assets', 'learning'];
+const LOCAL_CATEGORIES = new Set(['playbooks', 'principles']);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const COSTS = new Set(['Free', 'Freemium', 'Mixed', 'Paid']);
@@ -54,7 +55,7 @@ export function validateCatalogue(resources, categories, previews = {}) {
     text(category.label, `${category.id}.label`);
     text(category.description, `${category.id}.description`);
   }
-  if (categoryIds.size !== CATEGORY_IDS.length) fail('All seven directory categories must be defined.');
+  if (categoryIds.size !== CATEGORY_IDS.length) fail('All directory categories must be defined.');
   const ids = new Set();
   const urls = new Map();
   for (const resource of resources) {
@@ -65,11 +66,15 @@ export function validateCatalogue(resources, categories, previews = {}) {
     ids.add(id);
     for (const field of ['title', 'subcategory', 'description']) text(resource[field], `${id}.${field}`);
     if (!categoryIds.has(resource.category)) fail(`${id} has an unknown category.`);
-    const url = validateUrl(resource.url, `${id}.url`);
-    const canonical = `${url.origin}${url.pathname.replace(/\/+$/, '')}${url.search}${url.hash}`;
-    if (urls.has(canonical)) fail(`Duplicate URL: ${id} and ${urls.get(canonical)}.`);
-    urls.set(canonical, id);
-    validateUrl(resource.sourceUrl, `${id}.sourceUrl`);
+    if (resource.url !== undefined || !LOCAL_CATEGORIES.has(resource.category)) {
+      const url = validateUrl(resource.url, `${id}.url`);
+      const canonical = `${url.origin}${url.pathname.replace(/\/+$/, '')}${url.search}${url.hash}`;
+      if (urls.has(canonical)) fail(`Duplicate URL: ${id} and ${urls.get(canonical)}.`);
+      urls.set(canonical, id);
+    }
+    if (resource.sourceUrl !== undefined || !LOCAL_CATEGORIES.has(resource.category)) {
+      validateUrl(resource.sourceUrl, `${id}.sourceUrl`);
+    }
     stringArray(resource.tags, `${id}.tags`);
     date(resource.added, `${id}.added`);
     if (resource.verified !== undefined) date(resource.verified, `${id}.verified`);
@@ -79,6 +84,13 @@ export function validateCatalogue(resources, categories, previews = {}) {
     for (const field of ['aliases', 'compatibility']) {
       if (resource[field] !== undefined) stringArray(resource[field], `${id}.${field}`);
     }
+    if (resource.category === 'free-tools' || resource.license !== undefined) text(resource.license, `${id}.license`);
+    if (resource.category === 'playbooks' || resource.brief !== undefined) text(resource.brief, `${id}.brief`);
+    if (LOCAL_CATEGORIES.has(resource.category) || resource.steps !== undefined) {
+      stringArray(resource.steps, `${id}.steps`);
+      if (!resource.steps.length) fail(`${id}.steps must contain at least one step.`);
+    }
+    if (resource.relatedIds !== undefined) stringArray(resource.relatedIds, `${id}.relatedIds`);
     if (resource.cost !== undefined && !COSTS.has(resource.cost)) fail(`${id}.cost is not a recognized cost label.`);
     if (resource.featured !== undefined && typeof resource.featured !== 'boolean') fail(`${id}.featured must be boolean.`);
     if (resource.origin !== undefined && !['bookmark', 'research'].includes(resource.origin)) fail(`${id}.origin must be bookmark or research.`);
@@ -90,6 +102,11 @@ export function validateCatalogue(resources, categories, previews = {}) {
         text(link.label, `${id}.links[${i}].label`);
         validateUrl(link.url, `${id}.links[${i}].url`);
       }
+    }
+  }
+  for (const { id, relatedIds = [] } of resources) {
+    for (const relatedId of relatedIds) {
+      if (relatedId === id || !ids.has(relatedId)) fail(`${id} has an invalid related resource: ${relatedId}.`);
     }
   }
   if (!previews || typeof previews !== 'object' || Array.isArray(previews)) fail('preview-manifest.json must be an object keyed by resource id.');
@@ -131,20 +148,40 @@ export function serializeCatalogue(catalogue) {
 
 const md = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/([\\`*_[\]])/g, '\\$1');
 export function resourcesMarkdown(catalogue) {
-  const lines = ['# Design directory', '', 'A personal collection of websites, UI references, skills, MCPs, tools, assets, and learning material.', '', `Catalogue updated: ${catalogue.updated}. Descriptions are discovery notes; check the original source for current details.`, ''];
+  const lines = ['# Design directory', '', 'A personal collection of visual references, project playbooks, design principles, tools, and learning material.', '', `Catalogue updated: ${catalogue.updated}. Descriptions are discovery notes; check the original source for current details.`, ''];
+  const byId = new Map(catalogue.resources.map(resource => [resource.id, resource]));
   for (const category of catalogue.categories) {
     lines.push(`## ${md(category.label)}`, '', md(category.description), '');
+    if (category.id === 'visual-library') {
+      for (const resource of catalogue.resources.filter(item => item.preview && item.previewSourceUrl)) {
+        lines.push(`- [${md(resource.title)}](${resource.preview}) · ${md(resource.previewCredit)} · [Original source](${resource.previewSourceUrl})`);
+      }
+      lines.push('');
+      continue;
+    }
     for (const resource of catalogue.resources.filter(item => item.category === category.id)) {
-      lines.push(`### ${md(resource.title)}`, '', `- URL: <${resource.url}>`, `- Type: ${md(resource.subcategory)}`, `- Purpose: ${md(resource.description)}`);
+      lines.push(`### ${md(resource.title)}`, '', `- Type: ${md(resource.subcategory)}`, `- Purpose: ${md(resource.description)}`);
+      if (resource.url) lines.push(`- URL: <${resource.url}>`);
       if (resource.note) lines.push(`- Reference note: ${md(resource.note)}`);
       if (resource.tags.length) lines.push(`- Topics: ${resource.tags.map(md).join(', ')}`);
       if (resource.compatibility?.length) lines.push(`- Compatibility: ${resource.compatibility.map(md).join(', ')}`);
       if (resource.cost) lines.push(`- Access: ${md(resource.cost)} (verify at the source)`);
-      lines.push(`- Source: <${resource.sourceUrl}>`, `- Added: ${resource.added}`);
+      if (resource.license) lines.push(`- License: ${md(resource.license)}`);
+      if (resource.sourceUrl) lines.push(`- Source: <${resource.sourceUrl}>`);
+      lines.push(`- Added: ${resource.added}`);
       if (resource.verified) lines.push(`- Research date: ${resource.verified}`);
       if (resource.preview) lines.push(`- Preview: ${resource.preview}`, `- Preview credit: ${md(resource.previewCredit || resource.title)}`);
       if (resource.previewSourceUrl) lines.push(`- Preview source: <${resource.previewSourceUrl}>`, `- Preview captured: ${resource.previewCaptured}`);
       for (const link of resource.links || []) lines.push(`- ${md(link.label)}: <${link.url}>`);
+      if (resource.steps?.length) lines.push('', ...resource.steps.map((step, index) => `${index + 1}. ${md(step)}`));
+      if (resource.brief) lines.push('', `**Starter brief:** ${md(resource.brief)}`);
+      if (resource.relatedIds?.length) {
+        lines.push('', '**Related references**');
+        for (const id of resource.relatedIds) {
+          const related = byId.get(id);
+          lines.push(`- ${md(related.title)}${related.url ? ` — <${related.url}>` : ''}`);
+        }
+      }
       lines.push('');
     }
   }

@@ -1864,5 +1864,354 @@
     "sourceUrl": "https://opengym.ch/",
     "origin": "research",
     "cost": "Free"
+  },
+  {
+    "id": "portfolio-playbook",
+    "title": "Personal portfolio",
+    "category": "playbooks",
+    "subcategory": "Portfolio",
+    "description": "Build a small portfolio with a clear introduction and a few projects worth opening.",
+    "note": "Show the work in context. A good case study makes your role and one consequential decision easy to find.",
+    "tags": [
+      "Portfolio",
+      "Case study",
+      "Typography"
+    ],
+    "added": "2026-12-07",
+    "steps": [
+      "Write a one-sentence introduction, choose three projects, and decide what each one shows about your practice.",
+      "Give each project a short overview, your role, and one design decision illustrated with an artifact.",
+      "Check that work and contact information are reachable on a phone and by keyboard."
+    ],
+    "brief": "Build a personal portfolio for [audience] that foregrounds [kind of work]. Use [projects and assets] to create a homepage and one case-study template. Show my role and decisions in plain language. Verify the navigation on mobile and with a keyboard.",
+    "relatedIds": [
+      "rauno",
+      "srijit-iyer",
+      "duarte-santos"
+    ]
+  },
+  {
+    "id": "directory-playbook",
+    "title": "Curated directory",
+    "category": "playbooks",
+    "subcategory": "Directory",
+    "description": "Turn a collection of links into a small library people can search, browse, and return to.",
+    "note": "Design the categories around what someone is trying to find. Give each link a short note that earns its place.",
+    "tags": [
+      "Directory",
+      "Search",
+      "Navigation"
+    ],
+    "added": "2026-12-07",
+    "steps": [
+      "Collect ten real entries before choosing categories. Identify which fields help you compare them.",
+      "Build browsing and search around the same catalogue. Keep filters in the URL so a useful view can be shared.",
+      "Test a known-item search, a broad search, and a search with zero results."
+    ],
+    "brief": "Build a directory for [topic] and [audience]. Use my sample entries to propose an initial taxonomy, then build a browsable index, search, and a detail view. Preserve source and credit information and make filtered views shareable.",
+    "relatedIds": [
+      "neal-fun",
+      "oldto",
+      "toools"
+    ]
+  },
+  {
+    "id": "landing-page-playbook",
+    "title": "Product landing page",
+    "category": "playbooks",
+    "subcategory": "Landing page",
+    "description": "Explain one product to one audience and give them a clear next step.",
+    "note": "Use one product artifact that helps explain the promise, such as a real screen or a short demo.",
+    "tags": [
+      "Landing page",
+      "Product",
+      "Hierarchy"
+    ],
+    "added": "2026-12-07",
+    "steps": [
+      "Write the product promise and the primary action before choosing the page layout.",
+      "Pair the opening with a product example. Use later sections to address specific questions or objections.",
+      "Review the first mobile screen and check that the promise and next action are easy to find."
+    ],
+    "brief": "Build a landing page for [product] aimed at [audience]. The primary action is [action]. Use [product screenshot or demo] as the main evidence. Draft plain-language copy, then verify mobile hierarchy and keyboard access.",
+    "relatedIds": [
+      "linear",
+      "stripe"
+    ]
+  },
+  {
+    "id": "dashboard-playbook",
+    "title": "Working dashboard",
+    "category": "playbooks",
+    "subcategory": "Dashboard",
+    "description": "Design a dashboard around the decisions and routine actions it needs to support.",
+    "note": "Start with representative data and an actual task. A table and a few well-chosen summaries may be enough.",
+    "tags": [
+      "Dashboard",
+      "Tables",
+      "Workflow"
+    ],
+    "added": "2026-12-07",
+    "steps": [
+      "Identify what someone needs to decide on arrival and what action should follow.",
+      "Sketch the main table with realistic field lengths and document which filters change the answer.",
+      "Exercise loading, empty, error, and narrow-screen states with the same realistic data."
+    ],
+    "brief": "Design a dashboard for [role] to answer [question] and complete [task]. Start with [representative data]. Build the main table and priority actions, then verify filtering, empty and error states, and keyboard navigation.",
+    "relatedIds": [
+      "carbon-data-table",
+      "carbon-empty-states",
+      "govuk-task-list",
+      "crawler-zoo"
+    ]
+  },
+  {
+    "id": "type-before-containers",
+    "title": "Use type to show what matters",
+    "category": "principles",
+    "subcategory": "Typography",
+    "description": "Try size, weight, line length, and spacing before introducing a new background or border.",
+    "note": "Check whether the reader can identify the page purpose and next action from the headings alone.",
+    "tags": [
+      "Typography",
+      "Hierarchy"
+    ],
+    "added": "2026-12-07",
+    "steps": [
+      "Compare a plain version of the page with your current layout. Restore containers where grouping or interaction needs them."
+    ],
+    "relatedIds": [
+      "srijit-iyer",
+      "practical-typography"
+    ]
+  },
+  {
+    "id": "real-content-first",
+    "title": "Start with real content",
+    "category": "principles",
+    "subcategory": "Layout",
+    "description": "Use actual names, images, and data early so the layout responds to the material.",
+    "note": "An unusually long title and a sparse record tell you more about a layout than evenly sized placeholder cards.",
+    "tags": [
+      "Layout",
+      "Content",
+      "Responsive"
+    ],
+    "added": "2026-12-07",
+    "steps": [
+      "Check the longest actual labels, missing images, and unusually small or large sets at narrow and wide widths."
+    ],
+    "relatedIds": [
+      "pudding",
+      "carbon-data-table"
+    ]
+  },
+  {
+    "id": "motion-clarifies-change",
+    "title": "Give motion a job",
+    "category": "principles",
+    "subcategory": "Interaction",
+    "description": "Use motion to communicate where something came from, changed, or went.",
+    "note": "Opening a panel can explain its relationship to the trigger. Confirmation should remain clear with reduced motion enabled.",
+    "tags": [
+      "Motion",
+      "Accessibility"
+    ],
+    "added": "2026-12-07",
+    "steps": [
+      "Inspect the interaction with reduced motion on. Ensure the state change is still visible and understandable."
+    ],
+    "relatedIds": [
+      "emil-great-animations",
+      "rauno-interaction"
+    ]
+  },
+  {
+    "id": "design-for-recovery",
+    "title": "Design the way back",
+    "category": "principles",
+    "subcategory": "Accessibility",
+    "description": "Treat errors, undo, and recovery as part of the main flow.",
+    "note": "Tell people what went wrong next to the relevant control and preserve what they already entered.",
+    "tags": [
+      "Forms",
+      "Errors",
+      "Accessibility"
+    ],
+    "added": "2026-12-07",
+    "steps": [
+      "Submit an incomplete form by keyboard. Check that focus, error messages, and retained values help you recover."
+    ],
+    "relatedIds": [
+      "govuk-error-summary",
+      "govuk-check-answers"
+    ]
+  },
+  {
+    "id": "penpot-editor",
+    "title": "Penpot",
+    "category": "free-tools",
+    "subcategory": "Interface design & prototyping",
+    "description": "Best for collaborative UI design, interactive prototypes, and developer handoff.",
+    "note": "Try shared components and a clickable flow. The editor can be self-hosted. Check current hosted plan limits.",
+    "tags": [
+      "UI design",
+      "Prototyping",
+      "Self-hosting"
+    ],
+    "added": "2026-12-07",
+    "url": "https://penpot.app/",
+    "sourceUrl": "https://github.com/penpot/penpot",
+    "cost": "Free",
+    "license": "Open source (MPL 2.0)",
+    "origin": "research"
+  },
+  {
+    "id": "affinity",
+    "title": "Affinity",
+    "category": "free-tools",
+    "subcategory": "Graphics & photo editing",
+    "description": "Best for projects that combine vectors, photo editing, and page layout in one desktop application.",
+    "note": "Use the free core editor for mixed-media work. Check current account and premium-feature terms before committing to a workflow.",
+    "tags": [
+      "Vector",
+      "Photo editing",
+      "Page layout"
+    ],
+    "added": "2026-12-07",
+    "url": "https://www.affinity.studio/",
+    "sourceUrl": "https://www.canva.com/newsroom/news/affinity-free/",
+    "cost": "Free",
+    "license": "Proprietary",
+    "origin": "research"
+  },
+  {
+    "id": "inkscape",
+    "title": "Inkscape",
+    "category": "free-tools",
+    "subcategory": "Vector illustration",
+    "description": "Best for editable SVG illustrations, diagrams, and custom icons.",
+    "note": "Keep an SVG master and test the browser rendering before exporting production artwork.",
+    "tags": [
+      "SVG",
+      "Illustration",
+      "Icons"
+    ],
+    "added": "2026-12-07",
+    "url": "https://inkscape.org/about/",
+    "sourceUrl": "https://inkscape.org/about/",
+    "cost": "Free",
+    "license": "Open source (GPL)",
+    "origin": "research"
+  },
+  {
+    "id": "krita",
+    "title": "Krita",
+    "category": "free-tools",
+    "subcategory": "Digital painting",
+    "description": "Best for brush-based illustration, concept sketches, and textured raster artwork.",
+    "note": "Choose it for painting and drawing. Keep the layered project file so you can revise it later.",
+    "tags": [
+      "Painting",
+      "Illustration",
+      "Raster"
+    ],
+    "added": "2026-12-07",
+    "url": "https://krita.org/en/about/krita/",
+    "sourceUrl": "https://krita.org/en/about/krita/",
+    "cost": "Free",
+    "license": "Open source (GPL)",
+    "origin": "research"
+  },
+  {
+    "id": "gimp",
+    "title": "GIMP",
+    "category": "free-tools",
+    "subcategory": "Graphics & photo editing",
+    "description": "Best for raster retouching, masks, and compositing.",
+    "note": "Save an editable XCF before exporting crops or composites for the web.",
+    "tags": [
+      "Raster",
+      "Compositing",
+      "Photo editing"
+    ],
+    "added": "2026-12-07",
+    "url": "https://www.gimp.org/about/",
+    "sourceUrl": "https://www.gimp.org/about/",
+    "cost": "Free",
+    "license": "Open source (GPL)",
+    "origin": "research"
+  },
+  {
+    "id": "pudding-wikipedia-obituaries",
+    "title": "The Pudding: Life After Death on Wikipedia",
+    "category": "provenance",
+    "subcategory": "Process & credits",
+    "description": "A data-driven visual essay to study how design, reporting, and source data are credited in the work.",
+    "note": "Look at how the piece makes its data source and methodological choices available alongside the visual story.",
+    "tags": [
+      "Editorial",
+      "Methodology",
+      "Attribution"
+    ],
+    "added": "2026-12-07",
+    "url": "https://pudding.cool/2018/08/wiki-death/",
+    "sourceUrl": "https://pudding.cool/2018/08/wiki-death/",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "creative-commons-attribution",
+    "title": "Creative Commons attribution guide",
+    "category": "provenance",
+    "subcategory": "Licensing & consent",
+    "description": "A practical reference for crediting CC-licensed work with its title, author, source, and license.",
+    "note": "Keep the original license link and identify any changes when you adapt an asset. Check the actual license before reuse.",
+    "tags": [
+      "Licensing",
+      "Attribution",
+      "Consent"
+    ],
+    "added": "2026-12-07",
+    "url": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+    "sourceUrl": "https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "content-credentials",
+    "title": "Content Credentials",
+    "category": "provenance",
+    "subcategory": "Provenance & disclosure",
+    "description": "An explainer for inspecting attached information about a file’s origin and edits when credentials are present.",
+    "note": "Treat credentials as evidence for specific recorded claims. Missing credentials leave the production history unknown.",
+    "tags": [
+      "Provenance",
+      "Disclosure",
+      "C2PA"
+    ],
+    "added": "2026-12-07",
+    "url": "https://contentauthenticity.org/how-it-works",
+    "sourceUrl": "https://contentauthenticity.org/how-it-works",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "glaze",
+    "title": "Glaze Project",
+    "category": "provenance",
+    "subcategory": "AI training & consent",
+    "description": "A University of Chicago research project exploring protection against style mimicry in generative image models.",
+    "note": "Read the project’s limitations before relying on it. Keep the original separately and check how the shared copy looks.",
+    "tags": [
+      "AI training",
+      "Illustration",
+      "Consent"
+    ],
+    "added": "2026-12-07",
+    "url": "https://glaze.cs.uchicago.edu/",
+    "sourceUrl": "https://glaze.cs.uchicago.edu/",
+    "verified": "2026-12-07",
+    "origin": "research"
   }
 ]

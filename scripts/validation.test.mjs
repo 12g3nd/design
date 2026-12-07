@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import { CATEGORY_IDS, serializeCatalogue, validateCatalogue, validatePreviewPath, validateUrl } from './catalogue.mjs';
+import { CATEGORY_IDS, resourcesMarkdown, serializeCatalogue, validateCatalogue, validatePreviewPath, validateUrl } from './catalogue.mjs';
 
 const categories = CATEGORY_IDS.map(id => ({ id, label: id, description: `Resources for ${id}.` }));
 const reference = { id: 'example', title: 'A reference', category: 'websites', subcategory: 'Personal', url: 'https://example.com/', sourceUrl: 'https://example.com/', description: 'A useful design reference.', tags: ['Typography'], added: '2026-12-07' };
@@ -31,4 +31,17 @@ test('generated catalogue preserves hostile-looking strings as data', () => {
   vm.runInNewContext(source, context);
   assert.equal(context.window.executed, undefined);
   assert.equal(context.window.DIRECTORY.resources[0].title, catalogue.resources[0].title);
+});
+
+test('local playbooks can point to catalogue references without an external URL', () => {
+  const { url, sourceUrl, ...base } = reference;
+  const playbook = { ...base, id: 'playbook', category: 'playbooks', steps: ['Check mobile.'], brief: 'Build a portfolio.', relatedIds: [reference.id] };
+  const resources = validateCatalogue([reference, playbook], categories);
+  const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
+  assert.match(markdown, /Starter brief:\*\* Build a portfolio\./);
+  assert.match(markdown, /1\. Check mobile\./);
+  assert.match(markdown, /A reference — <https:\/\/example\.com\/>/);
+  assert.doesNotMatch(markdown, /<undefined>/);
+  assert.throws(() => validateCatalogue([reference, { ...playbook, relatedIds: ['missing'] }], categories), /invalid related resource/);
+  assert.throws(() => validateCatalogue([base], categories), /url must be nonempty/);
 });

@@ -78,3 +78,25 @@
   .browse-toolbar { flex-wrap: wrap; gap: 8px; }
   .toolbar-controls { flex-wrap: wrap; }
 }
+
+.category-heading h1 {
+  font-size: clamp(42px, 6vw, 80px);
+  line-height: .95;
+  overflow-wrap: anywhere;
+}
+
+.sidebar .nav-item > span:not(.nav-count) { white-space: normal; }
+.nav-item > .icon { flex-shrink: 0; }
+#category-images .icon { width: 15px; height: 15px; }
+.resource-meta { flex-wrap: wrap; }
+.entry-guide { margin: 24px 0; }
+.entry-guide h3 { margin-bottom: 8px; font-size: 16px; }
+.entry-guide ol { padding-left: 22px; list-style: decimal; }
+.entry-guide li + li { margin-top: 8px; }
+.starter-brief {
+  padding: 16px 20px;
+  background: var(--soft);
+  border-radius: 8px;
+}
+.starter-brief p { margin: 0; }
+.preview-credit a { text-decoration: underline; text-underline-offset: 3px; }

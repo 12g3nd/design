@@ -29,15 +29,19 @@ The example is a schema illustration, not an entry to add to the live catalogue.
 | --- | --- | --- |
 | `id` | Yes | Unique, stable, lowercase kebab-case |
 | `title` | Yes | Name as shown by its creator |
-| `url` | Yes | Public HTTPS destination; use a useful deep link |
-| `category` | Yes | `websites`, `ui`, `skills`, `mcp`, `tools`, `assets`, or `learning` |
+| `url` | Except for local playbooks and principles | Public HTTPS destination; use a useful deep link |
+| `category` | Yes | `websites`, `ui`, `skills`, `mcp`, `tools`, `assets`, `learning`, `playbooks`, `principles`, `free-tools`, or `provenance` |
 | `subcategory` | Yes | A practical label, such as SaaS, Personal, Tables, Typography, or Motion |
 | `description` | Yes | One short factual sentence |
 | `tags` | Yes | A small array of useful search terms; can be empty |
 | `added` | Yes | Date added to this collection, `YYYY-MM-DD` |
-| `sourceUrl` | Yes | Primary source that supports the description |
+| `sourceUrl` | Except for local playbooks and principles | Primary source that supports the description |
 | `note` | No | What to study or when it may help |
 | `verified` | No | Date the source was actually inspected |
+| `license` | For free tools | Distinguish free proprietary software from open-source software by license |
+| `steps` | For playbooks and principles | Ordered checklist or ways to try the principle |
+| `brief` | For playbooks | A starter brief with placeholders the reader can fill in |
+| `relatedIds` | No | Stable IDs of catalogue references to show in the entry and reference pack |
 | `cost` | No | `Free`, `Freemium`, `Mixed`, or `Paid`; avoid volatile quotas |
 | `compatibility` | No | Relevant platforms/agents, as an array |
 | `aliases` | No | Alternative search terms that need not become visible categories |
@@ -71,7 +75,7 @@ Add an entry in `data/preview-manifest.json` keyed by the resource ID:
 }
 ```
 
-Use meaningful alt text and a modestly sized WebP, PNG, JPEG, or AVIF. The build checks that the image file exists. Preview source and date appear separately from the reference's research date in generated data. Retain any applicable third-party attribution and license files.
+Use meaningful alt text and a modestly sized WebP, PNG, JPEG, or AVIF. The build checks that the image file exists. Credited previews with an original source appear automatically in Visual Library, under the resource’s category. Add a preview only when you can attribute it to a verified original source. Preview source and date appear separately from the reference's research date in generated data. Retain any applicable third-party attribution and license files.
 
 ## Finish
 

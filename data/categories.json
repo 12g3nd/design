@@ -1,5 +1,30 @@
 [
   {
+    "id": "playbooks",
+    "label": "Project playbooks",
+    "description": "Starter briefs, reference sets, and build checklists for common projects."
+  },
+  {
+    "id": "principles",
+    "label": "Design principles",
+    "description": "Working principles for making decisions about type, layout, interaction, and accessibility."
+  },
+  {
+    "id": "visual-library",
+    "label": "Visual library",
+    "description": "Browse credited screenshots by category and open any image for its study notes and original source."
+  },
+  {
+    "id": "free-tools",
+    "label": "Free & open-source tools",
+    "description": "Find free design software by job and see how each tool is licensed."
+  },
+  {
+    "id": "provenance",
+    "label": "Human-made design & provenance",
+    "description": "Study original work and the evidence behind it, from process notes to attribution, consent, and AI disclosures."
+  },
+  {
     "id": "websites",
     "label": "Websites",
     "description": "Individual sites worth looking closely at, from personal corners to working products."
