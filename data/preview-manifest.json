@@ -117,5 +117,48 @@
     "previewCredit": "WorkOS / Radix UI",
     "sourceUrl": "https://www.radix-ui.com/primitives/docs/components/dialog",
     "captured": "2026-12-07"
+  },
+  "jarabana-whats-a-god-poster": {
+    "preview": "assets/previews/jarabana-whats-a-god-poster.webp",
+    "previewAlt": "A monochrome temple tower under an orange form against a dark pixelated disc and cream paper.",
+    "previewCredit": "Srihith Jarabana",
+    "sourceUrl": "https://github.com/12g3nd/12g3nd.github.io/blob/main/src/pages/blog/art/masters/05-whats-a-god-to-a-non-believer.png"
+  },
+  "jarabana-oakville-dusk": {
+    "preview": "assets/previews/jarabana-oakville-dusk.webp",
+    "previewAlt": "A ball diamond with tall fencing, trees, and a park path beneath a pink and purple sky.",
+    "previewCredit": "Srihith Jarabana",
+    "sourceUrl": "https://github.com/12g3nd/12g3nd.github.io/blob/main/src/pages/travel/media/lived-oakville.jpg"
+  },
+  "jarabana-london-night": {
+    "preview": "assets/previews/jarabana-london-night.webp",
+    "previewAlt": "The illuminated Harrods building at night, seen at an angle through a cab window.",
+    "previewCredit": "Srihith Jarabana",
+    "sourceUrl": "https://github.com/12g3nd/12g3nd.github.io/blob/main/src/pages/travel/media/london-poster.jpg"
+  },
+  "kuniyoshi-takiyasha-triptych": {
+    "preview": "assets/previews/kuniyoshi-takiyasha-triptych.webp",
+    "previewAlt": "A Japanese woodblock triptych with a giant skeleton looming from the right over figures in a ruined palace.",
+    "previewCredit": "Utagawa Kuniyoshi · British Museum collection · public-domain image via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Takiyasha_the_Witch_and_the_Skeleton_Spectre,_by_Utagawa_Kuniyoshi.jpg"
+  },
+  "durer-praying-hands": {
+    "preview": "assets/previews/durer-praying-hands.webp",
+    "previewAlt": "Dürer’s ink study of two hands pressed together, with white highlights on blue paper.",
+    "previewCredit": "Albrecht Dürer · Albertina, Vienna · public-domain image via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Praying_Hands,_1508_-_Google_Art_Project.jpg"
+  },
+  "voyager-golden-record-cover": {
+    "preview": "assets/previews/voyager-golden-record-cover.webp",
+    "previewAlt": "A circular gold record cover engraved with pale line diagrams against a black background.",
+    "previewCredit": "NASA/JPL · GPN-2000-001978 · public-domain image via Wikimedia Commons",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Sounds_of_Earth_Record_Cover_-_GPN-2000-001978.jpg"
+  },
+  "apollo-4-saturn-v-launch": {
+    "preview": "assets/previews/apollo-4-saturn-v-launch.webp",
+    "previewAlt": "A Saturn V rocket lifts off beside a red gantry, with bright exhaust and smoke below a deep blue sky.",
+    "previewCredit": "NASA / Kennedy Space Center · KSC-67PC-0435",
+    "sourceUrl": "https://images-assets.nasa.gov/image/KSC-67PC-0435/KSC-67PC-0435~orig.jpg",
+    "captured": "1967-11-09"
   }
 }

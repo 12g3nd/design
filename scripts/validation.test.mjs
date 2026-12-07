@@ -45,3 +45,14 @@ test('local playbooks can point to catalogue references without an external URL'
   assert.throws(() => validateCatalogue([reference, { ...playbook, relatedIds: ['missing'] }], categories), /invalid related resource/);
   assert.throws(() => validateCatalogue([base], categories), /url must be nonempty/);
 });
+
+test('visual library entries require image credit and can omit unknown capture dates', () => {
+  const artwork = { ...reference, category: 'visual-library', subcategory: 'Historical artwork' };
+  const preview = { preview: 'assets/previews/example.webp', previewAlt: 'A study in ink.', previewCredit: 'Example artist', sourceUrl: reference.url };
+  assert.throws(() => validateCatalogue([artwork], categories), /must have a credited preview/);
+  const resources = validateCatalogue([artwork], categories, { [artwork.id]: preview });
+  const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
+  assert.match(markdown, /Preview source: <https:\/\/example\.com\/>/);
+  assert.match(markdown, /Preview credit: Example artist/);
+  assert.doesNotMatch(markdown, /Preview captured/);
+});

@@ -30,7 +30,7 @@ The example is a schema illustration, not an entry to add to the live catalogue.
 | `id` | Yes | Unique, stable, lowercase kebab-case |
 | `title` | Yes | Name as shown by its creator |
 | `url` | Except for local playbooks and principles | Public HTTPS destination; use a useful deep link |
-| `category` | Yes | `websites`, `ui`, `skills`, `mcp`, `tools`, `assets`, `learning`, `playbooks`, `principles`, `free-tools`, or `provenance` |
+| `category` | Yes | `websites`, `ui`, `skills`, `mcp`, `tools`, `assets`, `learning`, `playbooks`, `principles`, `free-tools`, `visual-library`, or `provenance` |
 | `subcategory` | Yes | A practical label, such as SaaS, Personal, Tables, Typography, or Motion |
 | `description` | Yes | One short factual sentence |
 | `tags` | Yes | A small array of useful search terms; can be empty |
@@ -75,7 +75,7 @@ Add an entry in `data/preview-manifest.json` keyed by the resource ID:
 }
 ```
 
-Use meaningful alt text and a modestly sized WebP, PNG, JPEG, or AVIF. The build checks that the image file exists. Credited previews with an original source appear automatically in Visual Library, under the resource’s category. Add a preview only when you can attribute it to a verified original source. Preview source and date appear separately from the reference's research date in generated data. Retain any applicable third-party attribution and license files.
+Use meaningful alt text and a modestly sized WebP, PNG, JPEG, or AVIF. The build checks that the image file exists. Credited previews with an original source appear automatically in Visual Library, under the resource’s category. A `visual-library` entry requires a credited preview and uses its `subcategory` for the gallery filter. Add a preview only when you can attribute it to a verified original source. Preview source and the capture date, when known, appear separately from the reference's research date in generated data. Retain any applicable third-party attribution and license files.
 
 ## Finish
 

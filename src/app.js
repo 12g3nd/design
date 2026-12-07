@@ -56,7 +56,8 @@
   const hasCreditedPreview = item => Boolean(item.preview && item.previewSourceUrl);
   const gallery = resources.filter(hasCreditedPreview);
   const categoryItems = id => id === visualLibrary ? gallery : resources.filter(item => item.category === id);
-  const filterType = item => state.category === visualLibrary ? item.category : item.subcategory;
+  const filterType = item => state.category === visualLibrary && item.category !== visualLibrary
+    ? item.category : item.subcategory;
   const visualCategory = id => ['websites', 'ui', visualLibrary].includes(id);
   const searchIndex = new Map(resources.map(item => [item.id,normalize([
     item.title, item.description, item.note, item.subcategory, byCategory.get(item.category)?.label,
@@ -127,7 +128,7 @@
     $('.hero-art').hidden = Boolean(cat);
     $('.page-heading').classList.toggle('category-heading', Boolean(cat));
     const categoryImages = $('#category-images');
-    categoryImages.hidden = !cat || !gallery.some(item => item.category === cat.id);
+    categoryImages.hidden = !cat || cat.id === visualLibrary || !gallery.some(item => item.category === cat.id);
     categoryImages.dataset.imageCategory = cat?.id || '';
     document.title = `${cat?.label || 'Design directory'} · Jarabana`;
   }
@@ -139,7 +140,7 @@
     const chips = ['',...subtypes];
     $('#filter-bar').innerHTML = chips.map(type => {
       const count = baseItems.filter(item => !type || filterType(item) === type).length;
-      const label = state.category === visualLibrary ? byCategory.get(type)?.label : type;
+      const label = state.category === visualLibrary ? byCategory.get(type)?.label || type : type;
       return `<button class="filter-chip ${state.subtype === type ? 'active' : ''}" data-subtype="${escape(type)}" aria-pressed="${state.subtype === type}">${escape(label || 'All')}<span class="chip-count">${count}</span></button>`;
     }).join('');
   }
@@ -149,7 +150,7 @@
   }
   function preview(item, list = false) {
     const path = safePreview(item.preview);
-    if (path) return `<div class="${list ? 'list-thumb' : 'preview-frame'}"><img src="${escape(path)}" alt="${escape(item.previewAlt || `${item.title} website preview`)}" loading="lazy" decoding="async" ${list ? 'width="184" height="120"' : 'width="840" height="560"'}></div>`;
+    if (path) return `<div class="${list ? 'list-thumb' : 'preview-frame'}${item.category === visualLibrary ? ' artwork-preview' : ''}"><img src="${escape(path)}" alt="${escape(item.previewAlt || `${item.title} website preview`)}" loading="lazy" decoding="async" ${list ? 'width="184" height="120"' : 'width="840" height="560"'}></div>`;
     if (list) return `<span class="resource-emblem">${icon(item.category)}</span>`;
     return `<div class="preview-frame"><div class="preview-fallback"><span class="fallback-domain">${escape(domain(item.url))}</span><span class="fallback-title">${escape(item.title)}</span><span class="fallback-note">${icon(item.category)}<span>Explore the original</span></span></div></div>`;
   }
@@ -185,7 +186,7 @@
     } else if (state.category === 'all') {
       $('#results').innerHTML = categories.map(category => {
         const entries = category.id === visualLibrary
-          ? (state.query ? [] : matches.filter(hasCreditedPreview))
+          ? matches.filter(item => item.category === visualLibrary || (!state.query && hasCreditedPreview(item)))
           : matches.filter(item => item.category === category.id);
         if (!entries.length) return '';
         const visual = visualCategory(category.id);
@@ -240,7 +241,7 @@
         <p class="eyebrow">${escape(byCategory.get(item.category)?.label)} / ${escape(item.subcategory)}</p>
         <button class="icon-button" data-close="entry-dialog" aria-label="Close reference details">${icon('close')}</button>
       </div>
-      ${path ? `<div class="entry-preview"><img src="${escape(path)}" alt="${escape(item.previewAlt || item.title)}" width="1200" height="800"></div>` : ''}
+      ${path ? `<div class="entry-preview${item.category === visualLibrary ? ' artwork-preview' : ''}"><img src="${escape(path)}" alt="${escape(item.previewAlt || item.title)}" width="1200" height="800"></div>` : ''}
       <div class="entry-body">
         <div class="entry-title-row">
           <div>

@@ -2213,5 +2213,131 @@
     "sourceUrl": "https://glaze.cs.uchicago.edu/",
     "verified": "2026-12-07",
     "origin": "research"
+  },
+  {
+    "id": "jarabana-whats-a-god-poster",
+    "title": "What's a God to a Non-Believer",
+    "url": "https://www.jarabana.com/blog/whats-a-god-to-a-non-believer",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "A poster for a Jarabana transmission that sets a temple tower against a pixelated dark disc.",
+    "note": "Study how the rectangular architecture holds the page together while the pixels break the circle’s edge.",
+    "tags": [
+      "Collage",
+      "Texture",
+      "Art direction"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.jarabana.com/blog/whats-a-god-to-a-non-believer",
+    "origin": "research"
+  },
+  {
+    "id": "jarabana-oakville-dusk",
+    "title": "Oakville at dusk",
+    "url": "https://www.jarabana.com/travel/lived",
+    "category": "visual-library",
+    "subcategory": "Photography",
+    "description": "A photograph of an Oakville ball diamond from the Lived route on Jarabana.",
+    "note": "Notice how the vertical fence lines anchor a scene composed of subtle changes in dusk color.",
+    "tags": [
+      "Dusk",
+      "Composition",
+      "Color palette"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.jarabana.com/travel/lived",
+    "origin": "research"
+  },
+  {
+    "id": "jarabana-london-night",
+    "title": "Harrods at night",
+    "url": "https://www.jarabana.com/travel/tsj#tsj-london-uk",
+    "category": "visual-library",
+    "subcategory": "Photography",
+    "description": "A still from Jarabana’s London station footage, taken from a cab at night.",
+    "note": "Study the shift between warm storefront lighting and the darker street. The soft detail gives the image a sense of motion.",
+    "tags": [
+      "Night photography",
+      "Motion",
+      "Color palette"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.jarabana.com/travel/tsj#tsj-london-uk",
+    "origin": "research"
+  },
+  {
+    "id": "kuniyoshi-takiyasha-triptych",
+    "title": "Takiyasha the Witch and the Skeleton Spectre",
+    "url": "https://www.britishmuseum.org/collection/object/A_1915-0823-0-915-916",
+    "category": "visual-library",
+    "subcategory": "Historical artwork",
+    "description": "Utagawa Kuniyoshi’s woodblock triptych of a giant skeleton looming over two warriors.",
+    "note": "Follow the skeleton’s ribs across the panels. The uninterrupted figure ties the panels together and makes the human figures feel small.",
+    "tags": [
+      "Woodblock print",
+      "Triptych",
+      "Composition"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.britishmuseum.org/collection/object/A_1915-0823-0-915-916",
+    "origin": "research"
+  },
+  {
+    "id": "durer-praying-hands",
+    "title": "Praying Hands",
+    "url": "https://artsandculture.google.com/asset/gwGj6BUX8D5Kug",
+    "category": "visual-library",
+    "subcategory": "Historical artwork",
+    "description": "Albrecht Dürer’s 1508 study in ink and white heightening on blue paper.",
+    "note": "Look at the blue left visible between fine lines and highlights. It doubles as the background and the midtone.",
+    "tags": [
+      "Drawing",
+      "Linework",
+      "Tonal contrast"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://artsandculture.google.com/asset/gwGj6BUX8D5Kug",
+    "origin": "research"
+  },
+  {
+    "id": "voyager-golden-record-cover",
+    "title": "Voyager Golden Record cover",
+    "url": "https://science.nasa.gov/mission/voyager/golden-record-cover/",
+    "category": "visual-library",
+    "subcategory": "Scientific graphics",
+    "description": "NASA’s photograph of the engraved cover that explains how to play the Voyager record and where it came from.",
+    "note": "Start with the playback diagrams. Compare how a picture of the object, a sequence of actions, and labels work together without written language.",
+    "tags": [
+      "Information design",
+      "Diagrams",
+      "Space"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://science.nasa.gov/mission/voyager/golden-record-cover/",
+    "origin": "research"
+  },
+  {
+    "id": "apollo-4-saturn-v-launch",
+    "title": "Apollo 4 Saturn V launch",
+    "url": "https://images.nasa.gov/details/KSC-67PC-0435",
+    "category": "visual-library",
+    "subcategory": "Photography",
+    "description": "NASA’s photograph of the first Saturn V lifting off from Kennedy Space Center in 1967.",
+    "note": "Compare the parallel silhouettes of the rocket and gantry. The cool sky isolates both forms while the bright exhaust fixes attention near the bottom.",
+    "tags": [
+      "Space",
+      "Archival photography",
+      "Color palette"
+    ],
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://images.nasa.gov/details/KSC-67PC-0435",
+    "origin": "research"
   }
 ]

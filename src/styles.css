@@ -100,6 +100,11 @@
 }
 .starter-brief p { margin: 0; }
 .preview-credit a { text-decoration: underline; text-underline-offset: 3px; }
+.artwork-preview img {
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
 
 @media (max-width: 560px) {
   .category-heading ~ #quick-categories { display: none; }

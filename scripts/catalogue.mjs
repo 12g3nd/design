@@ -117,7 +117,10 @@ export function validateCatalogue(resources, categories, previews = {}) {
     text(preview.previewAlt, `${id}.previewAlt`);
     text(preview.previewCredit, `${id}.previewCredit`);
     validateUrl(preview.sourceUrl, `${id}.preview sourceUrl`);
-    date(preview.captured, `${id}.captured`);
+    if (preview.captured !== undefined) date(preview.captured, `${id}.captured`);
+  }
+  for (const resource of resources.filter(item => item.category === 'visual-library')) {
+    if (!Object.hasOwn(previews, resource.id)) fail(`${resource.id} must have a credited preview.`);
   }
   return resources.map(resource => {
     const preview = previews[resource.id];
@@ -153,11 +156,10 @@ export function resourcesMarkdown(catalogue) {
   for (const category of catalogue.categories) {
     lines.push(`## ${md(category.label)}`, '', md(category.description), '');
     if (category.id === 'visual-library') {
-      for (const resource of catalogue.resources.filter(item => item.preview && item.previewSourceUrl)) {
+      for (const resource of catalogue.resources.filter(item => item.category !== category.id && item.preview && item.previewSourceUrl)) {
         lines.push(`- [${md(resource.title)}](${resource.preview}) · ${md(resource.previewCredit)} · [Original source](${resource.previewSourceUrl})`);
       }
       lines.push('');
-      continue;
     }
     for (const resource of catalogue.resources.filter(item => item.category === category.id)) {
       lines.push(`### ${md(resource.title)}`, '', `- Type: ${md(resource.subcategory)}`, `- Purpose: ${md(resource.description)}`);
@@ -171,7 +173,8 @@ export function resourcesMarkdown(catalogue) {
       lines.push(`- Added: ${resource.added}`);
       if (resource.verified) lines.push(`- Research date: ${resource.verified}`);
       if (resource.preview) lines.push(`- Preview: ${resource.preview}`, `- Preview credit: ${md(resource.previewCredit || resource.title)}`);
-      if (resource.previewSourceUrl) lines.push(`- Preview source: <${resource.previewSourceUrl}>`, `- Preview captured: ${resource.previewCaptured}`);
+      if (resource.previewSourceUrl) lines.push(`- Preview source: <${resource.previewSourceUrl}>`);
+      if (resource.previewCaptured) lines.push(`- Preview captured: ${resource.previewCaptured}`);
       for (const link of resource.links || []) lines.push(`- ${md(link.label)}: <${link.url}>`);
       if (resource.steps?.length) lines.push('', ...resource.steps.map((step, index) => `${index + 1}. ${md(step)}`));
       if (resource.brief) lines.push('', `**Starter brief:** ${md(resource.brief)}`);
