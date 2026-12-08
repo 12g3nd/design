@@ -2711,5 +2711,191 @@
     "added": "2026-12-07",
     "verified": "2026-12-07",
     "origin": "research"
+  },
+  {
+    "id": "jarabana-impossible-sky",
+    "title": "Impossible Sky in a Satellite Dish",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "A Transmissions poster with a sunset enclosed by the curve of a satellite dish.",
+    "note": "The dish acts as a frame for the warm horizon. The tall masthead and small footer give the collage the structure of a print cover.",
+    "tags": [
+      "Collage",
+      "Editorial",
+      "Typography"
+    ],
+    "added": "2026-12-07",
+    "origin": "contributed",
+    "provenance": "Poster supplied and identified as his work by Srihith Jarabana."
+  },
+  {
+    "id": "jarabana-youtube-banner",
+    "title": "Jarabana YouTube banner",
+    "category": "visual-library",
+    "subcategory": "Collage",
+    "description": "A wide collage of screens, color bars, and print fragments built around the $J mark.",
+    "note": "Look at how the pale horizontal strip holds the center together while the edges carry more color and detail.",
+    "tags": [
+      "Collage",
+      "Analog video",
+      "Banner design"
+    ],
+    "added": "2026-12-07",
+    "origin": "contributed",
+    "provenance": "Jarabana identified the collage as his work. Individual source fragments are uncredited."
+  },
+  {
+    "id": "jarabana-recursive-tv",
+    "title": "Recursive TV screen",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A vintage television showing a series of brightly colored frames that recede into the screen.",
+    "note": "The dark bezel contains the saturated image. The nested rectangles then lead toward the center, with the cursor interrupting their rhythm.",
+    "tags": [
+      "Television",
+      "Recursion",
+      "Color"
+    ],
+    "added": "2026-12-07",
+    "origin": "contributed",
+    "provenance": "Image supplied and identified as his work by Srihith Jarabana."
+  },
+  {
+    "id": "jarabana-road-at-dusk",
+    "title": "Road at dusk",
+    "category": "visual-library",
+    "subcategory": "Photography",
+    "description": "A dusk road scene seen past the shadowed seats of a car.",
+    "note": "The windshield occupies a small part of the frame. The dark interior concentrates attention on the remaining strip of daylight.",
+    "tags": [
+      "Dusk",
+      "Framing",
+      "Silhouette"
+    ],
+    "added": "2026-12-07",
+    "origin": "contributed",
+    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana."
+  },
+  {
+    "id": "jarabana-street-from-above",
+    "title": "Night street from above",
+    "category": "visual-library",
+    "subcategory": "Photography",
+    "description": "A view down onto a city street with lit storefronts and a vehicle at the curb.",
+    "note": "The angle organizes the scene along a diagonal, while the shop windows and streetlights separate foreground and background.",
+    "tags": [
+      "Street photography",
+      "Night photography",
+      "Perspective"
+    ],
+    "added": "2026-12-07",
+    "origin": "contributed",
+    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana."
+  },
+  {
+    "id": "jarabana-campus-lawn",
+    "title": "Campus lawn",
+    "category": "visual-library",
+    "subcategory": "Photography",
+    "description": "People gather on a broad lawn in front of a stone campus building.",
+    "note": "The grass, stone façade, and overcast sky form three clear bands. The figures add small points of color and a sense of scale.",
+    "tags": [
+      "Architecture",
+      "Composition",
+      "Photography"
+    ],
+    "added": "2026-12-07",
+    "origin": "contributed",
+    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana."
+  },
+  {
+    "id": "jarabana-tower-at-night",
+    "title": "Stone tower at night",
+    "category": "visual-library",
+    "subcategory": "Photography",
+    "description": "A low-angle night photograph of an illuminated stone tower.",
+    "note": "The vertical framing follows the tower, while the nearly black sky makes the outline and lit entrance easy to read.",
+    "tags": [
+      "Architecture",
+      "Night photography",
+      "Lighting"
+    ],
+    "added": "2026-12-07",
+    "origin": "contributed",
+    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana."
+  },
+  {
+    "id": "jarabana-cyber-angel-edit",
+    "title": "Cyber Angel",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A winged figure stands among glowing green terminal panels on a dark field.",
+    "note": "The pale figure and diagonal weapon provide a clear focal point amid the smaller visual details.",
+    "tags": [
+      "AI-assisted edit",
+      "Cyberpunk",
+      "Contrast"
+    ],
+    "added": "2026-12-07",
+    "origin": "contributed",
+    "provenance": "Jarabana used AI to modify an existing AI-generated image. The original creator and source are unknown.",
+    "sourceUrl": null
+  },
+  {
+    "id": "nasa-launch-plume",
+    "title": "Rocket ascent in a blue sky",
+    "category": "visual-library",
+    "subcategory": "Photography",
+    "description": "A rocket and its bright exhaust plume cut diagonally across a blue sky.",
+    "note": "The large area of uninterrupted blue gives the small rocket room to read. The warm exhaust is the only strong color contrast.",
+    "tags": [
+      "NASA",
+      "Space",
+      "Negative space"
+    ],
+    "added": "2026-12-07",
+    "origin": "contributed",
+    "provenance": "The contributor identified the image as NASA material. The exact mission and original frame are unconfirmed.",
+    "sourceUrl": null,
+    "links": [
+      {
+        "label": "Related NASA photo",
+        "url": "https://images.nasa.gov/details/S68-27366"
+      }
+    ]
+  },
+  {
+    "id": "jarabana-orbital-beacon-edit",
+    "title": "Orbital Beacon",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A thin vertical flare cuts across Earth’s curved night horizon.",
+    "note": "The horizon sets the scale. The light flare and its thin axis give the nearly monochrome composition a precise focal point.",
+    "tags": [
+      "AI-assisted edit",
+      "Space",
+      "Lighting"
+    ],
+    "added": "2026-12-07",
+    "origin": "contributed",
+    "provenance": "Jarabana used AI to modify an existing AI-generated image. The original creator and source are unknown.",
+    "sourceUrl": null
+  },
+  {
+    "id": "jarabana-computer-accountability",
+    "title": "Computer accountability",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "A monochrome composition that adds a statement about accountability to an image of two hands and a computer window.",
+    "note": "The text above and below the hands forms a single argument, with the small window at the nearly touching fingertips as its visual center.",
+    "tags": [
+      "Adaptation",
+      "Typography",
+      "Computing"
+    ],
+    "added": "2026-12-07",
+    "origin": "contributed",
+    "provenance": "Jarabana identified this as his modification of image 108 from the same upload. The source of the underlying image is unknown.",
+    "sourceUrl": null
   }
 ]

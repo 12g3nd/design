@@ -53,8 +53,8 @@
   const byId = new Map(resources.map(item => [item.id,item]));
   const byCategory = new Map(categories.map(item => [item.id,item]));
   const visualLibrary = 'visual-library';
-  const hasSourcedPreview = item => Boolean(item.preview && item.previewSourceUrl);
-  const gallery = resources.filter(hasSourcedPreview);
+  const hasGalleryPreview = item => Boolean(item.preview && (item.previewSourceUrl || item.category === visualLibrary));
+  const gallery = resources.filter(hasGalleryPreview);
   const categoryItems = id => id === visualLibrary ? gallery : resources.filter(item => item.category === id);
   const filterType = item => state.category === visualLibrary && item.category !== visualLibrary
     ? item.category : item.subcategory;
@@ -62,7 +62,7 @@
   const searchIndex = new Map(resources.map(item => [item.id,normalize([
     item.title, item.description, item.note, item.subcategory, byCategory.get(item.category)?.label,
     ...(item.tags || []), ...(item.aliases || []), ...(item.compatibility || []),
-    item.cost, item.license, item.previewAlt, item.previewCredit, domain(item.url)
+    item.cost, item.license, item.previewAlt, item.previewCredit, item.provenance, domain(item.url)
   ].join(' '))]));
   const saved = storageRead('design-reference-pack',[]);
   const selected = new Set((Array.isArray(saved) ? saved : []).filter(id => byId.has(id)));
@@ -159,7 +159,11 @@
     if (state.view === 'list') {
       return `<article class="entry-card list-entry"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}">${visual ? preview(item,true) : `<span class="resource-emblem">${icon(item.category)}</span>`}<div class="resource-main"><h3 class="card-title">${escape(item.title)}</h3><p class="resource-description">${escape(item.description)}</p></div></button><div class="resource-meta">${escape(item.subcategory)}${item.sourceUrl === null ? ' · Original source unknown' : ''}</div>${selectButton(item)}</article>`;
     }
-    if (visual) return `<article class="entry-card visual-card"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}">${preview(item)}<div class="card-meta"><h3 class="card-title">${escape(item.title)}</h3><p class="card-subtitle">${escape(item.subcategory)}<span aria-hidden="true"> · </span>${item.sourceUrl === null ? 'Original source unknown' : escape(domain(item.url))}</p></div></button>${selectButton(item)}</article>`;
+    if (visual) {
+      const source = item.sourceUrl === null ? 'Original source unknown' : domain(item.url) || item.previewCredit;
+      const caption = [item.subcategory, source].filter(Boolean).join(' · ');
+      return `<article class="entry-card visual-card"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}">${preview(item)}<div class="card-meta"><h3 class="card-title">${escape(item.title)}</h3><p class="card-subtitle">${escape(caption)}</p></div></button>${selectButton(item)}</article>`;
+    }
     const meta = [item.subcategory, item.cost, item.license].filter(Boolean).map(value => `<span>${escape(value)}</span>`).join('<span class="meta-separator" aria-hidden="true"></span>');
     return `<article class="entry-card resource-card"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}"><span class="resource-emblem">${icon(item.category)}</span><div class="resource-main"><h3 class="card-title">${escape(item.title)}</h3><p class="resource-description">${escape(item.description)}</p><div class="resource-meta">${meta}</div></div></button>${selectButton(item)}</article>`;
   }
@@ -186,7 +190,7 @@
     } else if (state.category === 'all') {
       $('#results').innerHTML = categories.map(category => {
         const entries = category.id === visualLibrary
-          ? matches.filter(item => item.category === visualLibrary || (!state.query && hasSourcedPreview(item)))
+          ? matches.filter(item => item.category === visualLibrary || (!state.query && hasGalleryPreview(item)))
           : matches.filter(item => item.category === category.id);
         if (!entries.length) return '';
         const visual = visualCategory(category.id);
@@ -232,6 +236,7 @@
       fact('License', escape(item.license)),
       fact('Works with', escape(item.compatibility?.join(', '))),
       fact('Original source', unknownSource ? 'Unknown' : originalSource && sourceLink(originalSource, domain(originalSource))),
+      fact('Provenance', escape(item.provenance)),
       fact('Last reviewed', escape(item.verified)),
       ...(item.links || []).map(link => fact(escape(link.label), sourceLink(link.url, `Open ${link.label.toLowerCase()}`)))
     ].join('');
@@ -330,6 +335,7 @@
       if (item.license) lines.push(`- License: ${item.license}`);
       if (item.sourceUrl === null) lines.push('- Original source: Unknown');
       else if (item.sourceUrl && item.sourceUrl !== item.url) lines.push(`- Source: ${item.sourceUrl}`);
+      if (item.provenance) lines.push(`- Provenance: ${item.provenance}`);
       const image = safePreview(item.preview);
       if (image) {
         lines.push(`- Reference image: ${new URL(image,page).href}`);
@@ -448,7 +454,7 @@
     }
   });
   window.addEventListener('popstate',() => { state = readState(); render(); if (state.entry) openEntry(state.entry,false); else if ($('#entry-dialog').open) $('#entry-dialog').close(); });
-  document.addEventListener('error',event => { const image = event.target; if (!(image instanceof HTMLImageElement)) return; const frame = image.closest('.preview-frame,.list-thumb,.entry-preview'); if (frame) { image.hidden = true; frame.classList.add('image-unavailable'); const message = document.createElement('span'); message.className = 'preview-error'; message.textContent = 'Preview unavailable · Open the original'; frame.append(message); } },true);
+  document.addEventListener('error',event => { const image = event.target; if (!(image instanceof HTMLImageElement)) return; const frame = image.closest('.preview-frame,.list-thumb,.entry-preview'); if (frame) { image.hidden = true; frame.classList.add('image-unavailable'); const message = document.createElement('span'); message.className = 'preview-error'; message.textContent = 'Preview unavailable'; frame.append(message); } },true);
   if (/Mac|iPhone|iPad/.test(navigator.platform)) $('#search-shortcut').textContent = '⌘ K';
   updateThemeButton(); render();
   if (state.entry) openEntry(state.entry,false);

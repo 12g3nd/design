@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const CATEGORY_IDS = ['playbooks', 'principles', 'visual-library', 'free-tools', 'provenance', 'websites', 'ui', 'skills', 'mcp', 'tools', 'assets', 'learning'];
 const LOCAL_CATEGORIES = new Set(['playbooks', 'principles']);
+const isContributedVisual = resource => resource.category === 'visual-library' && resource.origin === 'contributed';
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const COSTS = new Set(['Free', 'Freemium', 'Mixed', 'Paid']);
@@ -66,14 +67,15 @@ export function validateCatalogue(resources, categories, previews = {}) {
     byId.set(id, resource);
     for (const field of ['title', 'subcategory', 'description']) text(resource[field], `${id}.${field}`);
     if (!categoryIds.has(resource.category)) fail(`${id} has an unknown category.`);
-    if (resource.url !== undefined || !LOCAL_CATEGORIES.has(resource.category)) {
+    const localEntry = LOCAL_CATEGORIES.has(resource.category) || isContributedVisual(resource);
+    if (resource.url !== undefined || !localEntry) {
       const url = validateUrl(resource.url, `${id}.url`);
       const canonical = `${url.origin}${url.pathname.replace(/\/+$/, '')}${url.search}${url.hash}`;
       if (urls.has(canonical)) fail(`Duplicate URL: ${id} and ${urls.get(canonical)}.`);
       urls.set(canonical, id);
     }
     const unknownSource = resource.category === 'visual-library' && resource.sourceUrl === null;
-    if (!unknownSource && (resource.sourceUrl !== undefined || !LOCAL_CATEGORIES.has(resource.category))) {
+    if (!unknownSource && (resource.sourceUrl !== undefined || !localEntry)) {
       validateUrl(resource.sourceUrl, `${id}.sourceUrl`);
     }
     stringArray(resource.tags, `${id}.tags`);
@@ -82,6 +84,7 @@ export function validateCatalogue(resources, categories, previews = {}) {
     for (const field of ['note', 'previewAlt', 'previewCredit']) {
       if (resource[field] !== undefined) text(resource[field], `${id}.${field}`);
     }
+    if (isContributedVisual(resource) || resource.provenance !== undefined) text(resource.provenance, `${id}.provenance`);
     for (const field of ['aliases', 'compatibility']) {
       if (resource[field] !== undefined) stringArray(resource[field], `${id}.${field}`);
     }
@@ -94,7 +97,9 @@ export function validateCatalogue(resources, categories, previews = {}) {
     if (resource.relatedIds !== undefined) stringArray(resource.relatedIds, `${id}.relatedIds`);
     if (resource.cost !== undefined && !COSTS.has(resource.cost)) fail(`${id}.cost is not a recognized cost label.`);
     if (resource.featured !== undefined && typeof resource.featured !== 'boolean') fail(`${id}.featured must be boolean.`);
-    if (resource.origin !== undefined && !['bookmark', 'research'].includes(resource.origin)) fail(`${id}.origin must be bookmark or research.`);
+    if (resource.origin !== undefined && !['bookmark', 'research'].includes(resource.origin) && !isContributedVisual(resource)) {
+      fail(`${id}.origin must be bookmark or research, or contributed for a visual reference.`);
+    }
     if (resource.preview !== undefined) validatePreviewPath(resource.preview);
     if (resource.links !== undefined) {
       if (!Array.isArray(resource.links)) fail(`${id}.links must be an array.`);
@@ -117,14 +122,16 @@ export function validateCatalogue(resources, categories, previews = {}) {
     if (!preview || typeof preview !== 'object') fail(`${id} preview must be an object.`);
     validatePreviewPath(preview.preview);
     text(preview.previewAlt, `${id}.previewAlt`);
-    if (preview.previewCredit !== undefined || resource.sourceUrl !== null) {
+    if (isContributedVisual(resource) || preview.previewCredit !== undefined || resource.sourceUrl !== null) {
       text(preview.previewCredit, `${id}.previewCredit`);
     }
-    validateUrl(preview.sourceUrl, `${id}.preview sourceUrl`);
+    if (preview.sourceUrl !== undefined || !isContributedVisual(resource)) {
+      validateUrl(preview.sourceUrl, `${id}.preview sourceUrl`);
+    }
     if (preview.captured !== undefined) date(preview.captured, `${id}.captured`);
   }
   for (const resource of resources.filter(item => item.category === 'visual-library')) {
-    if (!Object.hasOwn(previews, resource.id)) fail(`${resource.id} must have a preview with a source link.`);
+    if (!Object.hasOwn(previews, resource.id)) fail(`${resource.id} must have a preview with a source link or a contribution credit.`);
   }
   return resources.map(resource => {
     const preview = previews[resource.id];
@@ -175,6 +182,7 @@ export function resourcesMarkdown(catalogue) {
       if (resource.license) lines.push(`- License: ${md(resource.license)}`);
       if (resource.sourceUrl === null) lines.push('- Original source: Unknown');
       else if (resource.sourceUrl) lines.push(`- Source: <${resource.sourceUrl}>`);
+      if (resource.provenance) lines.push(`- Provenance: ${md(resource.provenance)}`);
       lines.push(`- Added: ${resource.added}`);
       if (resource.verified) lines.push(`- Research date: ${resource.verified}`);
       if (resource.preview) lines.push(`- Preview: ${resource.preview}`);

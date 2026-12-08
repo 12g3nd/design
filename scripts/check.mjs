@@ -4,7 +4,7 @@ try {
   const catalogue = await readCatalogue();
   const counts = catalogue.categories.map(category => {
     const entries = category.id === 'visual-library'
-      ? catalogue.resources.filter(resource => resource.previewSourceUrl)
+      ? catalogue.resources.filter(resource => resource.preview && (resource.previewSourceUrl || resource.category === category.id))
       : catalogue.resources.filter(resource => resource.category === category.id);
     return `${category.label}: ${entries.length}`;
   });

@@ -68,3 +68,15 @@ test('visual references can cite a repost and explicitly mark the original sourc
   assert.doesNotMatch(markdown, /Preview credit/);
   assert.throws(() => validateCatalogue([reference, { ...artwork, id: 'other', category: 'websites' }], categories), /sourceUrl must be nonempty/);
 });
+
+test('contributed images can use a local preview with credit and provenance', () => {
+  const { url, sourceUrl, ...base } = reference;
+  const contribution = { ...base, category: 'visual-library', origin: 'contributed', provenance: 'Adapted by the contributor.', sourceUrl: null };
+  const preview = { preview: 'assets/previews/example.webp', previewAlt: 'A study in ink.', previewCredit: 'Edit by Example Artist' };
+  const resources = validateCatalogue([contribution], categories, { [contribution.id]: preview });
+  const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
+  assert.match(markdown, /Original source: Unknown/);
+  assert.match(markdown, /Provenance: Adapted by the contributor/);
+  assert.match(markdown, /Preview credit: Edit by Example Artist/);
+  assert.throws(() => validateCatalogue([{ ...contribution, provenance: undefined }], categories, { [contribution.id]: preview }), /provenance must be nonempty/);
+});

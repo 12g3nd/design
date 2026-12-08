@@ -262,5 +262,60 @@
     "preview": "assets/previews/pinimg-bird-with-light-trails.webp",
     "previewAlt": "A pale bird spreads its wings against a dark blue background, with faint vertical streaks above it.",
     "sourceUrl": "https://i.pinimg.com/originals/b6/54/68/b65468d51396efc7964d063341772832.jpg"
+  },
+  "jarabana-impossible-sky": {
+    "preview": "assets/previews/jarabana-impossible-sky.webp",
+    "previewAlt": "A parabolic satellite dish frames an orange sunset beneath oversized black Transmissions lettering.",
+    "previewCredit": "Srihith Jarabana"
+  },
+  "jarabana-youtube-banner": {
+    "preview": "assets/previews/jarabana-youtube-banner.webp",
+    "previewAlt": "A panoramic collage with bright screen fragments and a green dollar sign beside a black J at the center.",
+    "previewCredit": "Collage by Srihith Jarabana"
+  },
+  "jarabana-recursive-tv": {
+    "preview": "assets/previews/jarabana-recursive-tv.webp",
+    "previewAlt": "A vintage TV with a colorful tunnel of nested frames and a large white pointer over the screen.",
+    "previewCredit": "Srihith Jarabana"
+  },
+  "jarabana-road-at-dusk": {
+    "preview": "assets/previews/jarabana-road-at-dusk.webp",
+    "previewAlt": "The view from inside a dark car, with a fading sunset and the road visible through the windshield.",
+    "previewCredit": "Srihith Jarabana"
+  },
+  "jarabana-street-from-above": {
+    "preview": "assets/previews/jarabana-street-from-above.webp",
+    "previewAlt": "A city street at night seen from above, with lit storefronts, trees, and a vehicle by the curb.",
+    "previewCredit": "Srihith Jarabana"
+  },
+  "jarabana-campus-lawn": {
+    "preview": "assets/previews/jarabana-campus-lawn.webp",
+    "previewAlt": "A crowd on a green lawn with a stone campus building and central tower under an overcast sky.",
+    "previewCredit": "Srihith Jarabana"
+  },
+  "jarabana-tower-at-night": {
+    "preview": "assets/previews/jarabana-tower-at-night.webp",
+    "previewAlt": "A tall stone tower above a lit arched entrance, photographed from below at night.",
+    "previewCredit": "Srihith Jarabana"
+  },
+  "jarabana-cyber-angel-edit": {
+    "preview": "assets/previews/jarabana-cyber-angel-edit.webp",
+    "previewAlt": "A luminous winged figure holds a blade against a black background filled with green interface fragments.",
+    "previewCredit": "AI-assisted edit by Srihith Jarabana"
+  },
+  "nasa-launch-plume": {
+    "preview": "assets/previews/nasa-launch-plume.webp",
+    "previewAlt": "A white rocket climbs diagonally through a deep blue sky, trailing a wide orange and white plume.",
+    "previewCredit": "NASA, as identified by Srihith Jarabana"
+  },
+  "jarabana-orbital-beacon-edit": {
+    "preview": "assets/previews/jarabana-orbital-beacon-edit.webp",
+    "previewAlt": "Earth’s dark curve and scattered city lights appear beneath a thin vertical flare in space.",
+    "previewCredit": "AI-assisted edit by Srihith Jarabana"
+  },
+  "jarabana-computer-accountability": {
+    "preview": "assets/previews/jarabana-computer-accountability.webp",
+    "previewAlt": "Two hands reach toward a computer window between lines reading “A computer can never be held accountable” and “Therefore a computer must never make a management decision.”",
+    "previewCredit": "Adaptation by Srihith Jarabana"
   }
 }
