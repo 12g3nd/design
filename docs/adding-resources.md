@@ -78,7 +78,7 @@ Add an entry in `data/preview-manifest.json` keyed by the resource ID:
 
 Use meaningful alt text and a modestly sized WebP, PNG, JPEG, or AVIF. The build checks that the image file exists. Previews with a source link appear automatically in Visual Library. For a `visual-library` entry, the gallery filter uses the resource’s `subcategory`. For a verified repost with an unknown original source, use the repost URL in the resource’s `url` and the preview manifest’s `sourceUrl`. Set the resource’s `sourceUrl` to `null` and omit `previewCredit` when the creator is unknown. Preview source and the capture date, when known, appear separately from the reference’s research date in generated data. Retain any applicable third-party attribution and license files.
 
-For a contributed image without an external page, omit the resource’s `url` and the preview manifest’s `sourceUrl`. Add a `previewCredit` that identifies the creator, the contributor’s role, or the attribution they supplied. Record modifications in `provenance` and use a null resource `sourceUrl` if the original is unknown.
+For a contributed image without an external page, omit the resource’s `url` and the preview manifest’s `sourceUrl`. Record any known or possible modifications in `provenance`. If the original is unknown, set the resource’s `sourceUrl` to `null`. Include `previewCredit` when the creator, contributor’s role, or supplied attribution is known.
 
 ## Finish
 

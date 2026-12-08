@@ -2897,5 +2897,725 @@
     "origin": "contributed",
     "provenance": "Jarabana identified this as his modification of image 108 from the same upload. The source of the underlying image is unknown.",
     "sourceUrl": null
+  },
+  {
+    "id": "pinterest-upload-002",
+    "title": "The Lights Are Still On",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "A looping road climbs from an illuminated house toward a city suspended in a night sky.",
+    "note": "The repeated warm windows connect the house and the skyline across the dark blue field.",
+    "tags": [
+      "Pinterest",
+      "Collage",
+      "Night",
+      "Surrealism"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-007",
+    "title": "Prismatic Sailboat",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A sailboat crosses bright water under a sky of iridescent clouds and stars.",
+    "note": "The small, dark sail gives the saturated scene a clear focal point.",
+    "tags": [
+      "Pinterest",
+      "Color",
+      "Seascape",
+      "Lighting"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-011",
+    "title": "CRT workstation",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A monitor with green text sits among purple and blue retro computer equipment.",
+    "note": "The bright screen and desk frame set the hierarchy in a dense scene.",
+    "tags": [
+      "Pinterest",
+      "Retro computing",
+      "Pixel art",
+      "Lighting"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-012",
+    "title": "Blossoms on blue",
+    "category": "visual-library",
+    "subcategory": "Historical artwork",
+    "description": "Pale blossoms and printed characters are arranged on a blue ground.",
+    "note": "Watch how the thin branch moves the eye between the flowers, inscriptions, and red seals.",
+    "tags": [
+      "Pinterest",
+      "Botanical",
+      "Print",
+      "Composition"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-013",
+    "title": "Cat on a Tokyo rooftop",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A small white cat crosses a rooftop beneath magenta skies and overhead power lines.",
+    "note": "The cool roof planes and warm windows give depth to a scene built from just a few dominant colors.",
+    "tags": [
+      "Pinterest",
+      "Pixel art",
+      "Cityscape",
+      "Color"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "relatedIds": [
+      "pinterest-upload-080"
+    ]
+  },
+  {
+    "id": "pinterest-upload-016",
+    "title": "Paris, Texas at dusk",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "A desert roadside scene with an illuminated Paris, Texas sign against a red and blue sky.",
+    "note": "The tall signs interrupt the horizon and introduce a hierarchy without filling the open sky.",
+    "tags": [
+      "Pinterest",
+      "Film",
+      "Signage",
+      "Dusk"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-047",
+    "title": "Night rail yard",
+    "category": "visual-library",
+    "subcategory": "Photography",
+    "description": "Railway tracks disappear into pools of light in a dark and misty yard.",
+    "note": "The receding tracks guide the eye even where most of the scene falls into shadow.",
+    "tags": [
+      "Pinterest",
+      "Railway",
+      "Night photography",
+      "Atmosphere"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-063",
+    "title": "Daffy Duck and the stacks of cash",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Daffy Duck sits behind stacks of money on a black background.",
+    "note": "The orange bill and raised hands make the gesture readable against the muted green stacks.",
+    "tags": [
+      "Pinterest",
+      "Animation",
+      "Character",
+      "Contrast"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-064",
+    "title": "Figure to spiral",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A sequence of white figures dissolves into a spiral on black.",
+    "note": "Consistent horizontal spacing makes the changes in the silhouette easy to follow.",
+    "tags": [
+      "Pinterest",
+      "Sequence",
+      "Silhouette",
+      "Motion"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-065",
+    "title": "White burst",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A bright center sends rough white spikes across a black background.",
+    "note": "The uneven edge and scattered dots add energy to a simple shape.",
+    "tags": [
+      "Pinterest",
+      "Texture",
+      "Contrast",
+      "Abstract"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-066",
+    "title": "Glass Escape key",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A transparent Escape key floats on black, outlined by specular highlights.",
+    "note": "The thin highlights describe the material while keeping the lettering readable.",
+    "tags": [
+      "Pinterest",
+      "Material",
+      "3D",
+      "Retro computing"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-067",
+    "title": "Skeleton lineup",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Four white skeletons stand at different angles against black.",
+    "note": "Repeated silhouettes make small variations in posture and head position stand out.",
+    "tags": [
+      "Pinterest",
+      "Anatomy",
+      "Linework",
+      "Sequence"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-069",
+    "title": "Broken sky grid",
+    "category": "visual-library",
+    "subcategory": "Collage",
+    "description": "Fragments of bright sky are interrupted by multicolored pixel grids and scan lines.",
+    "note": "The cloudy patches provide breathing room between dense blocks of color.",
+    "tags": [
+      "Pinterest",
+      "Glitch art",
+      "Grid",
+      "Color"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-077",
+    "title": "Lami Cafe",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A sunny seaside cafe with an orange roof sits under palms and a deep blue sky.",
+    "note": "The restrained layout lets the warm roof and spots of flowers carry the color contrast.",
+    "tags": [
+      "Pinterest",
+      "Pixel art",
+      "Architecture",
+      "Color"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-078",
+    "title": "City across the bay",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A waterfront skyline sits under tall clouds, with a small aircraft above the bay.",
+    "note": "The low horizon gives the clouds most of the scale while the shore leads the eye toward the city.",
+    "tags": [
+      "Pinterest",
+      "Pixel art",
+      "Cityscape",
+      "Composition"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-080",
+    "title": "Tokyo rooftops · animation still",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A still from the animated upload shows a cat, tiled roofs, and dusk light over a narrow street.",
+    "note": "The tiled roofs create diagonal layers under the thinner lines of the cables.",
+    "tags": [
+      "Pinterest",
+      "Pixel art",
+      "Cityscape",
+      "Animation"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "relatedIds": [
+      "pinterest-upload-013"
+    ]
+  },
+  {
+    "id": "pinterest-upload-081",
+    "title": "Pixel skyline at night",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Rows of blue and yellow windows outline a city skyline at night.",
+    "note": "Small changes in window density distinguish towers that otherwise share the same dark silhouette.",
+    "tags": [
+      "Pinterest",
+      "Pixel art",
+      "Cityscape",
+      "Pattern"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-083",
+    "title": "Creative Ecstasy · widescreen variant",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "Rows of text form a winged figure above a short definition on a charcoal field.",
+    "note": "The lateral space changes how the figure and small text read compared with the vertical poster.",
+    "tags": [
+      "Pinterest",
+      "ASCII art",
+      "Typography",
+      "Poster"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "relatedIds": [
+      "reztokia-creative-ecstasy"
+    ]
+  },
+  {
+    "id": "pinterest-upload-084",
+    "title": "God or Devil",
+    "category": "visual-library",
+    "subcategory": "Collage",
+    "description": "A figure with outstretched arms stands between clouds and a star field, surrounded by torn paper.",
+    "note": "The torn edges guide the eye to the figure and give the short text a place within the image.",
+    "tags": [
+      "Pinterest",
+      "Collage",
+      "Typography",
+      "Composition"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-085",
+    "title": "Seiko Retro · widescreen variant",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "A diagonal digital watch sits in a cream layout with black pixel marks and orange display type.",
+    "note": "The watch and block lettering share the frame without competing for the same angle.",
+    "tags": [
+      "Pinterest",
+      "Typography",
+      "Product design",
+      "Retro"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "relatedIds": [
+      "pin-seiko-retro-poster"
+    ]
+  },
+  {
+    "id": "pinterest-upload-086",
+    "title": "Are We Alone? · widescreen variant",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "A large Earth sits behind a stacked headline and a small OMNI magazine cover.",
+    "note": "The bold white title stays readable against the dark planet, while small type and the inset add a secondary reading layer.",
+    "tags": [
+      "Pinterest",
+      "Editorial",
+      "Typography",
+      "Space"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "relatedIds": [
+      "pin-are-we-alone"
+    ]
+  },
+  {
+    "id": "pinterest-upload-087",
+    "title": "Cosmic Doorway",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "An open doorway glows on a rocky shore against a dark sky.",
+    "note": "The vertical doorway and the horizontal waterline give a sparse scene a strong visual structure.",
+    "tags": [
+      "Pinterest",
+      "Surrealism",
+      "Space",
+      "Lighting"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-088",
+    "title": "Simulation in Suits",
+    "category": "visual-library",
+    "subcategory": "Collage",
+    "description": "A green figure made of code stands among people in grayscale suits.",
+    "note": "Changing the treatment of a single silhouette makes it stand out without rearranging the crowd.",
+    "tags": [
+      "Pinterest",
+      "Collage",
+      "Contrast",
+      "Retro computing"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-089",
+    "title": "Red rail line",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Red light washes over an elevated rail line and an angular streetscape.",
+    "note": "The rails and building edges converge to pull the eye through a nearly monochrome scene.",
+    "tags": [
+      "Pinterest",
+      "Cityscape",
+      "Perspective",
+      "Color"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-090",
+    "title": "Waves under stars",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Illuminated wave crests and a small vessel emerge from a dark sea.",
+    "note": "The repeated crests give the composition rhythm and help the small vessel establish scale.",
+    "tags": [
+      "Pinterest",
+      "Seascape",
+      "Night",
+      "Lighting"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-091",
+    "title": "Computer magazine cover",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "Colorful lines converge on a hand against a nearly black computing magazine cover.",
+    "note": "The lines provide movement through the open space, balanced by simple white type.",
+    "tags": [
+      "Pinterest",
+      "Editorial",
+      "Retro computing",
+      "Typography"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-102",
+    "title": "Crescent over the waterfront",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A crescent moon hangs over a waterfront as the last orange light catches the horizon.",
+    "note": "Sparse lamps and silhouetted trees keep the foreground legible without lifting the shadows.",
+    "tags": [
+      "Pinterest",
+      "Dusk",
+      "Cityscape",
+      "Lighting"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-103",
+    "title": "Dawn cloudbank",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Light catches the tops and edges of layered clouds above a low horizon.",
+    "note": "The brightest edges reveal depth while most of the cloud masses remain cool and dark.",
+    "tags": [
+      "Pinterest",
+      "Clouds",
+      "Color",
+      "Lighting"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-104",
+    "title": "Blue Hour",
+    "category": "visual-library",
+    "subcategory": "Photography",
+    "description": "Tail lights and storefront signs punctuate a palm-lined street beneath a deep blue sky.",
+    "note": "Small warm accents establish depth without overpowering the cool overall palette.",
+    "tags": [
+      "Pinterest",
+      "Street photography",
+      "Dusk",
+      "Color"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-105",
+    "title": "ASCII Saturn",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Rows of pale blue marks form a ringed planet on a dark ground.",
+    "note": "Notice how a few variations in character density suggest the planet’s curved surface.",
+    "tags": [
+      "Pinterest",
+      "ASCII art",
+      "Space",
+      "Typography"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-106",
+    "title": "Andromeda flyer",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "A spiral galaxy fills a retro computer window on an event flyer.",
+    "note": "The inset windows, main image, and date demonstrate how a busy graphic can maintain a clear reading order.",
+    "tags": [
+      "Pinterest",
+      "Flyer",
+      "Retro computing",
+      "Typography"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-107",
+    "title": "Hands in red and blue light",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Two hands reach toward each other across a dark space, lit in red and blue.",
+    "note": "The narrow gap between the fingers becomes the focal point even though the edges are soft.",
+    "tags": [
+      "Pinterest",
+      "Gesture",
+      "Lighting",
+      "Color"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-108",
+    "title": "Pixel Hands",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Two pale, dithered hands reach toward a small computer window on black.",
+    "note": "The interface frame and the narrow gap between the fingers focus attention near the center.",
+    "tags": [
+      "Pinterest",
+      "Dithering",
+      "Retro computing",
+      "Composition"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "relatedIds": [
+      "jarabana-computer-accountability"
+    ]
+  },
+  {
+    "id": "pinterest-upload-109",
+    "title": "Rainy Day",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A dark blue coast and a small light on the horizon sit under a speckled sky.",
+    "note": "The nearly uniform palette shifts attention to the boundary between the shore and the water.",
+    "tags": [
+      "Pinterest",
+      "Seascape",
+      "Atmosphere",
+      "Color"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-110",
+    "title": "Signal",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Horizontal interference slices across a luminous globe on a black field.",
+    "note": "The globe remains recognizable even where the bands remove large portions of its outline.",
+    "tags": [
+      "Pinterest",
+      "Glitch art",
+      "Space",
+      "Texture"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-137",
+    "title": "Champagne at the roulette table",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Hands hold a glass of champagne above a roulette table rendered in bold blocks of color.",
+    "note": "The glass catches the brightest highlights, while the tilted grid makes the flat shapes feel spatial.",
+    "tags": [
+      "Pinterest",
+      "Editorial illustration",
+      "Color",
+      "Perspective"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-171",
+    "title": "Rain on the night street",
+    "category": "visual-library",
+    "subcategory": "Photography",
+    "description": "Streetlights and storefronts reflect across a wet street at night.",
+    "note": "The reflections stretch the small points of light into longer shapes that lead through the frame.",
+    "tags": [
+      "Pinterest",
+      "Street photography",
+      "Rain",
+      "Lighting"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-204",
+    "title": "Porsche wordmark study",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "A wide, distorted Porsche wordmark surrounds a car silhouette in a two-tone graphic.",
+    "note": "The stretched letters echo the car’s low profile and fill the frame around it.",
+    "tags": [
+      "Pinterest",
+      "Typography",
+      "Automotive",
+      "Wordmark"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "pinterest-upload-205",
+    "title": "Receding silhouettes",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A line of white human figures repeats and shrinks into the distance on black.",
+    "note": "Scale and spacing imply depth with no floor, horizon, or scenery.",
+    "tags": [
+      "Pinterest",
+      "Silhouette",
+      "Perspective",
+      "Sequence"
+    ],
+    "added": "2026-12-07",
+    "sourceUrl": null,
+    "origin": "contributed",
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
   }
 ]

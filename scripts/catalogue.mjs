@@ -122,7 +122,7 @@ export function validateCatalogue(resources, categories, previews = {}) {
     if (!preview || typeof preview !== 'object') fail(`${id} preview must be an object.`);
     validatePreviewPath(preview.preview);
     text(preview.previewAlt, `${id}.previewAlt`);
-    if (isContributedVisual(resource) || preview.previewCredit !== undefined || resource.sourceUrl !== null) {
+    if (preview.previewCredit !== undefined || resource.sourceUrl !== null) {
       text(preview.previewCredit, `${id}.previewCredit`);
     }
     if (preview.sourceUrl !== undefined || !isContributedVisual(resource)) {
@@ -131,7 +131,7 @@ export function validateCatalogue(resources, categories, previews = {}) {
     if (preview.captured !== undefined) date(preview.captured, `${id}.captured`);
   }
   for (const resource of resources.filter(item => item.category === 'visual-library')) {
-    if (!Object.hasOwn(previews, resource.id)) fail(`${resource.id} must have a preview with a source link or a contribution credit.`);
+    if (!Object.hasOwn(previews, resource.id)) fail(`${resource.id} must have a preview.`);
   }
   return resources.map(resource => {
     const preview = previews[resource.id];

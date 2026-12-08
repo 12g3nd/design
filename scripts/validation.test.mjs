@@ -49,7 +49,7 @@ test('local playbooks can point to catalogue references without an external URL'
 test('visual library entries require image credit and can omit unknown capture dates', () => {
   const artwork = { ...reference, category: 'visual-library', subcategory: 'Historical artwork' };
   const preview = { preview: 'assets/previews/example.webp', previewAlt: 'A study in ink.', previewCredit: 'Example artist', sourceUrl: reference.url };
-  assert.throws(() => validateCatalogue([artwork], categories), /must have a preview with a source link/);
+  assert.throws(() => validateCatalogue([artwork], categories), /must have a preview/);
   const resources = validateCatalogue([artwork], categories, { [artwork.id]: preview });
   const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
   assert.match(markdown, /Preview source: <https:\/\/example\.com\/>/);
@@ -79,4 +79,16 @@ test('contributed images can use a local preview with credit and provenance', ()
   assert.match(markdown, /Provenance: Adapted by the contributor/);
   assert.match(markdown, /Preview credit: Edit by Example Artist/);
   assert.throws(() => validateCatalogue([{ ...contribution, provenance: undefined }], categories, { [contribution.id]: preview }), /provenance must be nonempty/);
+});
+
+test('contributed images can disclose uncertain edits without naming an unknown creator', () => {
+  const { url, sourceUrl, ...base } = reference;
+  const contribution = { ...base, category: 'visual-library', origin: 'contributed', sourceUrl: null, provenance: 'Found on Pinterest and may have been edited with AI.' };
+  const preview = { preview: 'assets/previews/example.webp', previewAlt: 'A city at dusk.' };
+  const resources = validateCatalogue([contribution], categories, { [contribution.id]: preview });
+  const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
+  assert.match(markdown, /Original source: Unknown/);
+  assert.match(markdown, /may have been edited with AI/);
+  assert.doesNotMatch(markdown, /Preview credit/);
+  assert.throws(() => validateCatalogue([{ ...contribution, sourceUrl: undefined }], categories, { [contribution.id]: preview }), /previewCredit must be nonempty/);
 });
