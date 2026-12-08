@@ -217,5 +217,50 @@
     "preview": "assets/previews/pin-dithered-reaching-hands.webp",
     "previewAlt": "A vertical arrangement of hands and forearms rendered in gray dots against black.",
     "sourceUrl": "https://www.pinterest.com/pin/893472013598085572/"
+  },
+  "pinimg-circular-courtyard": {
+    "preview": "assets/previews/pinimg-circular-courtyard.webp",
+    "previewAlt": "Ornate pale façades wrap around the green branches of a tree in an upward-looking composition.",
+    "sourceUrl": "https://i.pinimg.com/originals/dd/6f/44/dd6f4427a9d3fde2054a856420310862.jpg"
+  },
+  "pinimg-gold-skeletons": {
+    "preview": "assets/previews/pinimg-gold-skeletons.webp",
+    "previewAlt": "A line of gold skeletons crosses a violet square, with long golden shadows trailing behind.",
+    "sourceUrl": "https://i.pinimg.com/originals/6e/4b/50/6e4b50691f0146a9771eccb54f9a9bbf.jpg"
+  },
+  "pinimg-prismatic-burst": {
+    "preview": "assets/previews/pinimg-prismatic-burst.webp",
+    "previewAlt": "A ring of translucent, iridescent rectangular prisms radiates out from a dark circular center.",
+    "sourceUrl": "https://i.pinimg.com/originals/f3/99/4e/f3994e3bb24a154c992a67cf243dc4fa.jpg"
+  },
+  "pinimg-hands-and-text": {
+    "preview": "assets/previews/pinimg-hands-and-text.webp",
+    "previewAlt": "Dithered white hands and a cropped upper body overlap a narrow block of text on black.",
+    "sourceUrl": "https://i.pinimg.com/originals/ae/a6/83/aea68305bc2b4ffb1215b6912eebe2c0.jpg"
+  },
+  "pinimg-paired-starbursts": {
+    "preview": "assets/previews/pinimg-paired-starbursts.webp",
+    "previewAlt": "Two rough four-pointed white stars and a faint looping trail appear on a black background.",
+    "sourceUrl": "https://i.pinimg.com/originals/35/49/c2/3549c2da81f04e66d589cbb3262529b9.jpg"
+  },
+  "pinimg-glitch-portrait": {
+    "preview": "assets/previews/pinimg-glitch-portrait.webp",
+    "previewAlt": "A dark portrait with a pale collar and fragmented green, pink, and white horizontal stripes across the face.",
+    "sourceUrl": "https://i.pinimg.com/originals/4a/2a/94/4a2a949222e7fa74d971ce7be8c3d43a.jpg"
+  },
+  "pinimg-character-globe": {
+    "preview": "assets/previews/pinimg-character-globe.webp",
+    "previewAlt": "A white globe made of small typographic marks shows parts of Europe and Africa on a black field.",
+    "sourceUrl": "https://i.pinimg.com/originals/60/69/37/606937464ec96d969c2904a8b5bde1ac.jpg"
+  },
+  "pinimg-bird-in-motion": {
+    "preview": "assets/previews/pinimg-bird-in-motion.webp",
+    "previewAlt": "A white bird with raised wings is broken into horizontal streaks and colored blocks on black.",
+    "sourceUrl": "https://i.pinimg.com/originals/81/72/ba/8172ba330a3c16d3e1de255614bf16ad.jpg"
+  },
+  "pinimg-bird-with-light-trails": {
+    "preview": "assets/previews/pinimg-bird-with-light-trails.webp",
+    "previewAlt": "A pale bird spreads its wings against a dark blue background, with faint vertical streaks above it.",
+    "sourceUrl": "https://i.pinimg.com/originals/b6/54/68/b65468d51396efc7964d063341772832.jpg"
   }
 }

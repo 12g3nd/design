@@ -2549,5 +2549,167 @@
     "added": "2026-12-07",
     "verified": "2026-12-07",
     "origin": "research"
+  },
+  {
+    "id": "pinimg-circular-courtyard",
+    "title": "Circular courtyard",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A low-angle view of ornate stonework curving around a green tree canopy.",
+    "note": "The circular crop echoes the sweep of the architecture, while the foliage interrupts the repeating rows of windows.",
+    "tags": [
+      "Architecture",
+      "Framing",
+      "Perspective"
+    ],
+    "url": "https://i.pinimg.com/originals/dd/6f/44/dd6f4427a9d3fde2054a856420310862.jpg",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pinimg-gold-skeletons",
+    "title": "Gold skeletons in motion",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Gold skeleton figures move through a violet public square in a fisheye composition.",
+    "note": "Follow the repeated poses and long shadows. They give the scene a direction of travel across the curved frame.",
+    "tags": [
+      "Motion",
+      "Perspective",
+      "Color"
+    ],
+    "url": "https://i.pinimg.com/originals/6e/4b/50/6e4b50691f0146a9771eccb54f9a9bbf.jpg",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pinimg-prismatic-burst",
+    "title": "Prismatic burst",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Translucent rectangular prisms fan out from a dark center on black.",
+    "note": "Notice how irregular spacing and shifting rainbow highlights keep the radial structure from feeling uniform.",
+    "tags": [
+      "Geometry",
+      "Material",
+      "Color"
+    ],
+    "url": "https://i.pinimg.com/originals/f3/99/4e/f3994e3bb24a154c992a67cf243dc4fa.jpg",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pinimg-hands-and-text",
+    "title": "Hands and text",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Pale arms and hands cross a dense column of small text in a black-and-white composition.",
+    "note": "The hands interrupt the repeated lines of type. Compare the sharp silhouettes of the fingers with the fine grain of the image.",
+    "tags": [
+      "Typography",
+      "Contrast",
+      "Texture"
+    ],
+    "url": "https://i.pinimg.com/originals/ae/a6/83/aea68305bc2b4ffb1215b6912eebe2c0.jpg",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pinimg-paired-starbursts",
+    "title": "Paired starbursts",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Two bright star shapes sit inside an uneven loop against black.",
+    "note": "Study how broken edges and uneven line weight suggest movement with very few marks.",
+    "tags": [
+      "Texture",
+      "Gesture",
+      "Contrast"
+    ],
+    "url": "https://i.pinimg.com/originals/35/49/c2/3549c2da81f04e66d589cbb3262529b9.jpg",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pinimg-glitch-portrait",
+    "title": "Glitch portrait",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A portrait breaks into horizontal noise and bands of color across the face.",
+    "note": "The relatively stable collar anchors the image as the color and distortion intensify around the head.",
+    "tags": [
+      "Glitch art",
+      "Portrait",
+      "Color"
+    ],
+    "url": "https://i.pinimg.com/originals/4a/2a/94/4a2a949222e7fa74d971ce7be8c3d43a.jpg",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pinimg-character-globe",
+    "title": "Globe made of characters",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Rows of small white characters form a globe against black.",
+    "note": "Look at how gaps between the characters define the coastlines and leave the oceans open.",
+    "tags": [
+      "ASCII art",
+      "Typography",
+      "Maps"
+    ],
+    "url": "https://i.pinimg.com/originals/60/69/37/606937464ec96d969c2904a8b5bde1ac.jpg",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pinimg-bird-in-motion",
+    "title": "Bird in motion",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A bright bird in flight trails horizontal lines and broken patches of color.",
+    "note": "The sharp wing gives the eye a place to land. The horizontal streaks carry the gesture beyond the silhouette.",
+    "tags": [
+      "Motion",
+      "Glitch art",
+      "Silhouette"
+    ],
+    "url": "https://i.pinimg.com/originals/81/72/ba/8172ba330a3c16d3e1de255614bf16ad.jpg",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pinimg-bird-with-light-trails",
+    "title": "Bird with light trails",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A pale bird with open wings fades into vertical light trails on a dark blue field.",
+    "note": "Compare the feather detail at the edges with the softer center. The shift in sharpness helps the light trails read as movement.",
+    "tags": [
+      "Motion",
+      "Lighting",
+      "Texture"
+    ],
+    "url": "https://i.pinimg.com/originals/b6/54/68/b65468d51396efc7964d063341772832.jpg",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
   }
 ]

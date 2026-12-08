@@ -222,6 +222,9 @@
     const unknownSource = item.sourceUrl === null;
     const originalSource = item.sourceUrl || item.url;
     const pinterestPin = /^https:\/\/(?:[\w-]+\.)?pinterest\.com\/pin\//.test(item.url || '');
+    let visitLabel = 'Visit website';
+    if (pinterestPin) visitLabel = 'View Pin';
+    if (domain(item.url) === 'i.pinimg.com') visitLabel = 'View Pinterest image';
     const sourceLink = (url, label) => `<a href="${escape(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
     const fact = (label, value) => value ? `<div><dt>${label}</dt><dd>${value}</dd></div>` : '';
     const facts = [
@@ -251,7 +254,7 @@
             ${item.url ? `<span class="entry-domain">${escape(domain(item.url))}</span>` : ''}
           </div>
           <div class="entry-actions">
-            ${item.url ? `<a class="button button-dark" href="${escape(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${pinterestPin ? 'View Pin' : 'Visit website'}<span class="sr-only"> (opens in a new tab)</span></a>` : ''}
+            ${item.url ? `<a class="button button-dark" href="${escape(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${visitLabel}<span class="sr-only"> (opens in a new tab)</span></a>` : ''}
             ${selectButton(item,true)}
           </div>
         </div>
