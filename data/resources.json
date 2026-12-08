@@ -2339,5 +2339,53 @@
     "verified": "2026-12-07",
     "sourceUrl": "https://images.nasa.gov/details/KSC-67PC-0435",
     "origin": "research"
+  },
+  {
+    "id": "reztokia-creative-ecstasy",
+    "title": "Creative Ecstasy",
+    "url": "https://web.archive.org/web/20250711153501/https://www.reztokia.com/posters/creative-ecstasy-poster",
+    "subcategory": "Poster design",
+    "description": "A version of Philip Rempel’s 2023 poster that renders a winged figure with text and places a short definition beside it.",
+    "note": "Look at the contrast between the legible caption and the text used as a drawing medium. Both are made of characters, but they reward different reading distances.",
+    "tags": [
+      "ASCII art",
+      "Typography",
+      "Poster"
+    ],
+    "category": "visual-library",
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://web.archive.org/web/20250711153501/https://www.reztokia.com/posters/creative-ecstasy-poster",
+    "origin": "research",
+    "links": [
+      {
+        "label": "Pinterest copy",
+        "url": "https://www.pinterest.com/pin/helvetica-art--950822540066314087/"
+      }
+    ]
+  },
+  {
+    "id": "loonyrocket-ascii-cup",
+    "title": "ASCII – Not My Cup of Tea",
+    "url": "https://www.redbubble.com/shop/ap/43335322",
+    "subcategory": "Digital illustration",
+    "description": "A monochrome coffee mug drawn from ASCII characters, published by LoonyRocket.",
+    "note": "Notice how dense and sparse characters create a highlight, a shadow, and the curve of the handle without a continuous outline.",
+    "tags": [
+      "ASCII art",
+      "Typography",
+      "Contrast"
+    ],
+    "category": "visual-library",
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "sourceUrl": "https://www.redbubble.com/shop/ap/43335322",
+    "origin": "research",
+    "links": [
+      {
+        "label": "Pinterest copy",
+        "url": "https://www.pinterest.com/pin/ascii-coffee-cup-art-by-loonyrocket--3799980929448954/"
+      }
+    ]
   }
 ]

@@ -160,5 +160,17 @@
     "previewCredit": "NASA / Kennedy Space Center · KSC-67PC-0435",
     "sourceUrl": "https://images-assets.nasa.gov/image/KSC-67PC-0435/KSC-67PC-0435~orig.jpg",
     "captured": "1967-11-09"
+  },
+  "reztokia-creative-ecstasy": {
+    "preview": "assets/previews/reztokia-creative-ecstasy.webp",
+    "previewAlt": "A winged figure composed of rows of pale characters on a dark field, beside a block of type headed Creative Ecstasy.",
+    "previewCredit": "Philip Rempel / Reztokia",
+    "sourceUrl": "https://www.pinterest.com/pin/helvetica-art--950822540066314087/"
+  },
+  "loonyrocket-ascii-cup": {
+    "preview": "assets/previews/loonyrocket-ascii-cup.webp",
+    "previewAlt": "A coffee mug formed from white ASCII characters on black, with “Not my cup of tea” embedded in the shape.",
+    "previewCredit": "LoonyRocket",
+    "sourceUrl": "https://www.pinterest.com/pin/ascii-coffee-cup-art-by-loonyrocket--3799980929448954/"
   }
 }
