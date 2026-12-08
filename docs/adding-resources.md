@@ -35,7 +35,7 @@ The example is a schema illustration, not an entry to add to the live catalogue.
 | `description` | Yes | One short factual sentence |
 | `tags` | Yes | A small array of useful search terms; can be empty |
 | `added` | Yes | Date added to this collection, `YYYY-MM-DD` |
-| `sourceUrl` | Except for local playbooks and principles | Primary source that supports the description |
+| `sourceUrl` | Except for local playbooks and principles | Primary source. Use `null` on a Visual Library entry when only a verified repost is available |
 | `note` | No | What to study or when it may help |
 | `verified` | No | Date the source was actually inspected |
 | `license` | For free tools | Distinguish free proprietary software from open-source software by license |
@@ -75,7 +75,7 @@ Add an entry in `data/preview-manifest.json` keyed by the resource ID:
 }
 ```
 
-Use meaningful alt text and a modestly sized WebP, PNG, JPEG, or AVIF. The build checks that the image file exists. Credited previews with an original source appear automatically in Visual Library, under the resource’s category. A `visual-library` entry requires a credited preview and uses its `subcategory` for the gallery filter. Add a preview only when you can attribute it to a verified original source. Preview source and the capture date, when known, appear separately from the reference's research date in generated data. Retain any applicable third-party attribution and license files.
+Use meaningful alt text and a modestly sized WebP, PNG, JPEG, or AVIF. The build checks that the image file exists. Previews with a source link appear automatically in Visual Library. For a `visual-library` entry, the gallery filter uses the resource’s `subcategory`. For a verified repost with an unknown original source, use the repost URL in the resource’s `url` and the preview manifest’s `sourceUrl`. Set the resource’s `sourceUrl` to `null` and omit `previewCredit` when the creator is unknown. Preview source and the capture date, when known, appear separately from the reference’s research date in generated data. Retain any applicable third-party attribution and license files.
 
 ## Finish
 

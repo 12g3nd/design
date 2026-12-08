@@ -172,5 +172,50 @@
     "previewAlt": "A coffee mug formed from white ASCII characters on black, with “Not my cup of tea” embedded in the shape.",
     "previewCredit": "LoonyRocket",
     "sourceUrl": "https://www.pinterest.com/pin/ascii-coffee-cup-art-by-loonyrocket--3799980929448954/"
+  },
+  "pin-seiko-retro-poster": {
+    "preview": "assets/previews/pin-seiko-retro-poster.webp",
+    "previewAlt": "An orange-faced digital wristwatch on a cream poster with black pixel graphics and large Seiko typography.",
+    "sourceUrl": "https://uk.pinterest.com/pin/843862048973720968/"
+  },
+  "pin-crt-cloud-grid": {
+    "preview": "assets/previews/pin-crt-cloud-grid.webp",
+    "previewAlt": "White clouds spill across a perspective grid above a crowded console of glowing CRT screens.",
+    "sourceUrl": "https://www.pinterest.com/pin/671177150758926979/"
+  },
+  "pin-spectrum-portrait": {
+    "preview": "assets/previews/pin-spectrum-portrait.webp",
+    "previewAlt": "A dark figure with an open mouth beneath vertical red, green, blue, and purple bands.",
+    "sourceUrl": "https://www.pinterest.com/pin/e1_AfqPShwpiOJoUlWf-d4nBtyNRbF2X7SHz4pdjprDNB_eo37SAfnM/"
+  },
+  "pin-eagle-above-clouds": {
+    "preview": "assets/previews/pin-eagle-above-clouds.webp",
+    "previewAlt": "An eagle with wings spread intersects a thin orange beam above layered dark clouds.",
+    "sourceUrl": "https://www.pinterest.com/pin/e1_AfqPShyINsI64E2bCJVWHKH-VUR_1n6AclIHdsTBVEvABgZUGuOEzQ/"
+  },
+  "pin-are-we-alone": {
+    "preview": "assets/previews/pin-are-we-alone.webp",
+    "previewAlt": "White Are We Alone lettering over a blue Earth, with small copy and an OMNI magazine cover at the lower right.",
+    "sourceUrl": "https://www.pinterest.com/pin/e1_AfqPShxxMMonM70o-098nGcYrHr_31yJQq5a6dt6bEiedVpEAdUN8A/"
+  },
+  "pin-laurel-crown-portrait": {
+    "preview": "assets/previews/pin-laurel-crown-portrait.webp",
+    "previewAlt": "A black-and-white portrait with bright highlights on the face and leaves of a laurel wreath.",
+    "sourceUrl": "https://in.pinterest.com/pin/982699581196864599/"
+  },
+  "pin-glowing-silhouette": {
+    "preview": "assets/previews/pin-glowing-silhouette.webp",
+    "previewAlt": "A small white figure stands with arms extended against a textured black background.",
+    "sourceUrl": "https://www.pinterest.com/pin/348184614963743257/"
+  },
+  "pin-monochrome-starburst": {
+    "preview": "assets/previews/pin-monochrome-starburst.webp",
+    "previewAlt": "A sharp silver-white star with streaked, grainy edges sits on a black background.",
+    "sourceUrl": "https://www.pinterest.com/pin/990440143077311648/"
+  },
+  "pin-dithered-reaching-hands": {
+    "preview": "assets/previews/pin-dithered-reaching-hands.webp",
+    "previewAlt": "A vertical arrangement of hands and forearms rendered in gray dots against black.",
+    "sourceUrl": "https://www.pinterest.com/pin/893472013598085572/"
   }
 }

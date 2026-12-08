@@ -2387,5 +2387,167 @@
         "url": "https://www.pinterest.com/pin/ascii-coffee-cup-art-by-loonyrocket--3799980929448954/"
       }
     ]
+  },
+  {
+    "id": "pin-seiko-retro-poster",
+    "title": "Seiko watch poster",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "A black-and-cream watch poster with an orange display, pixel motifs, and oversized type.",
+    "note": "Study how the diagonal product photo gives movement to the rigid grid and how the orange display sets the color hierarchy.",
+    "tags": [
+      "Retro",
+      "Typography",
+      "Product design"
+    ],
+    "url": "https://uk.pinterest.com/pin/843862048973720968/",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pin-crt-cloud-grid",
+    "title": "Clouds on a CRT console",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A wall of analog monitors frames a cloudscape inside a white perspective grid.",
+    "note": "Compare the scale of the big screen with the smaller instruments. Bright display colors organize the busy foreground.",
+    "tags": [
+      "Retro futurism",
+      "Color",
+      "Composition"
+    ],
+    "url": "https://www.pinterest.com/pin/671177150758926979/",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pin-spectrum-portrait",
+    "title": "Spectrum portrait",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A dark, textured portrait with vertical bands of color rising from the figure’s face.",
+    "note": "Study how the narrow spectrum and the figure’s open mouth create a focal point in an otherwise subdued palette.",
+    "tags": [
+      "Glitch art",
+      "Texture",
+      "Color"
+    ],
+    "url": "https://www.pinterest.com/pin/e1_AfqPShwpiOJoUlWf-d4nBtyNRbF2X7SHz4pdjprDNB_eo37SAfnM/",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pin-eagle-above-clouds",
+    "title": "Eagle above the clouds",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A winged figure crosses an orange beam rising above a bank of dark clouds.",
+    "note": "Notice how the light traces a vertical path through stacked horizontal layers and draws the eye to the small figure.",
+    "tags": [
+      "Space",
+      "Lighting",
+      "Composition"
+    ],
+    "url": "https://www.pinterest.com/pin/e1_AfqPShyINsI64E2bCJVWHKH-VUR_1n6AclIHdsTBVEvABgZUGuOEzQ/",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pin-are-we-alone",
+    "title": "Are We Alone?",
+    "category": "visual-library",
+    "subcategory": "Poster design",
+    "description": "A retro editorial composition with a bold headline over Earth and a small OMNI magazine cover.",
+    "note": "Study how the stacked headline stays readable against the planet, then compare the scale of the small print and the magazine inset.",
+    "tags": [
+      "Editorial",
+      "Space",
+      "Typography"
+    ],
+    "url": "https://www.pinterest.com/pin/e1_AfqPShxxMMonM70o-098nGcYrHr_31yJQq5a6dt6bEiedVpEAdUN8A/",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pin-laurel-crown-portrait",
+    "title": "Laurel-crown portrait",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A monochrome illustration of a classical-looking face wearing a laurel wreath.",
+    "note": "Look at where the leaves and hair share a silhouette. A few white shapes separate the face from the black background.",
+    "tags": [
+      "Portrait",
+      "Contrast",
+      "Linework"
+    ],
+    "url": "https://in.pinterest.com/pin/982699581196864599/",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pin-glowing-silhouette",
+    "title": "Glowing silhouette",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "A bright silhouette with arms extended in a nearly black field.",
+    "note": "Notice how the soft glow keeps the outline from feeling cut out, while the gesture remains readable without facial detail.",
+    "tags": [
+      "Silhouette",
+      "Lighting",
+      "Negative space"
+    ],
+    "url": "https://www.pinterest.com/pin/348184614963743257/",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pin-monochrome-starburst",
+    "title": "Monochrome starburst",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "An angular star with distressed edges and layered grayscale texture.",
+    "note": "Study how overlapping diagonal streaks create a sense of movement without obscuring the central star shape.",
+    "tags": [
+      "Texture",
+      "Contrast",
+      "Glitch art"
+    ],
+    "url": "https://www.pinterest.com/pin/990440143077311648/",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
+  },
+  {
+    "id": "pin-dithered-reaching-hands",
+    "title": "Dithered reaching hands",
+    "category": "visual-library",
+    "subcategory": "Digital illustration",
+    "description": "Several overlapping hands emerge from a black background in a speckled monochrome treatment.",
+    "note": "Look at how sparse dots suggest contours and depth. The space between the hands helps keep the gestures distinct.",
+    "tags": [
+      "Dithering",
+      "Texture",
+      "Negative space"
+    ],
+    "url": "https://www.pinterest.com/pin/893472013598085572/",
+    "sourceUrl": null,
+    "added": "2026-12-07",
+    "verified": "2026-12-07",
+    "origin": "research"
   }
 ]

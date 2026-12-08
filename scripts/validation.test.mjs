@@ -49,10 +49,22 @@ test('local playbooks can point to catalogue references without an external URL'
 test('visual library entries require image credit and can omit unknown capture dates', () => {
   const artwork = { ...reference, category: 'visual-library', subcategory: 'Historical artwork' };
   const preview = { preview: 'assets/previews/example.webp', previewAlt: 'A study in ink.', previewCredit: 'Example artist', sourceUrl: reference.url };
-  assert.throws(() => validateCatalogue([artwork], categories), /must have a credited preview/);
+  assert.throws(() => validateCatalogue([artwork], categories), /must have a preview with a source link/);
   const resources = validateCatalogue([artwork], categories, { [artwork.id]: preview });
   const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
   assert.match(markdown, /Preview source: <https:\/\/example\.com\/>/);
   assert.match(markdown, /Preview credit: Example artist/);
   assert.doesNotMatch(markdown, /Preview captured/);
+});
+
+test('visual references can cite a repost and explicitly mark the original source unknown', () => {
+  const pin = 'https://www.pinterest.com/pin/123456789012345678/';
+  const artwork = { ...reference, category: 'visual-library', url: pin, sourceUrl: null };
+  const preview = { preview: 'assets/previews/example.webp', previewAlt: 'A rough line drawing.', sourceUrl: pin };
+  const resources = validateCatalogue([artwork], categories, { [artwork.id]: preview });
+  const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
+  assert.match(markdown, /Original source: Unknown/);
+  assert.match(markdown, /Preview source: <https:\/\/www\.pinterest\.com\/pin\/123456789012345678\/>/);
+  assert.doesNotMatch(markdown, /Preview credit/);
+  assert.throws(() => validateCatalogue([reference, { ...artwork, id: 'other', category: 'websites' }], categories), /sourceUrl must be nonempty/);
 });

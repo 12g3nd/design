@@ -53,8 +53,8 @@
   const byId = new Map(resources.map(item => [item.id,item]));
   const byCategory = new Map(categories.map(item => [item.id,item]));
   const visualLibrary = 'visual-library';
-  const hasCreditedPreview = item => Boolean(item.preview && item.previewSourceUrl);
-  const gallery = resources.filter(hasCreditedPreview);
+  const hasSourcedPreview = item => Boolean(item.preview && item.previewSourceUrl);
+  const gallery = resources.filter(hasSourcedPreview);
   const categoryItems = id => id === visualLibrary ? gallery : resources.filter(item => item.category === id);
   const filterType = item => state.category === visualLibrary && item.category !== visualLibrary
     ? item.category : item.subcategory;
@@ -157,9 +157,9 @@
   function resourceCard(item, category = item.category) {
     const visual = visualCategory(category);
     if (state.view === 'list') {
-      return `<article class="entry-card list-entry"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}">${visual ? preview(item,true) : `<span class="resource-emblem">${icon(item.category)}</span>`}<div class="resource-main"><h3 class="card-title">${escape(item.title)}</h3><p class="resource-description">${escape(item.description)}</p></div></button><div class="resource-meta">${escape(item.subcategory)}</div>${selectButton(item)}</article>`;
+      return `<article class="entry-card list-entry"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}">${visual ? preview(item,true) : `<span class="resource-emblem">${icon(item.category)}</span>`}<div class="resource-main"><h3 class="card-title">${escape(item.title)}</h3><p class="resource-description">${escape(item.description)}</p></div></button><div class="resource-meta">${escape(item.subcategory)}${item.sourceUrl === null ? ' · Original source unknown' : ''}</div>${selectButton(item)}</article>`;
     }
-    if (visual) return `<article class="entry-card visual-card"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}">${preview(item)}<div class="card-meta"><h3 class="card-title">${escape(item.title)}</h3><p class="card-subtitle">${escape(item.subcategory)}<span aria-hidden="true"> · </span>${escape(domain(item.url))}</p></div></button>${selectButton(item)}</article>`;
+    if (visual) return `<article class="entry-card visual-card"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}">${preview(item)}<div class="card-meta"><h3 class="card-title">${escape(item.title)}</h3><p class="card-subtitle">${escape(item.subcategory)}<span aria-hidden="true"> · </span>${item.sourceUrl === null ? 'Original source unknown' : escape(domain(item.url))}</p></div></button>${selectButton(item)}</article>`;
     const meta = [item.subcategory, item.cost, item.license].filter(Boolean).map(value => `<span>${escape(value)}</span>`).join('<span class="meta-separator" aria-hidden="true"></span>');
     return `<article class="entry-card resource-card"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}"><span class="resource-emblem">${icon(item.category)}</span><div class="resource-main"><h3 class="card-title">${escape(item.title)}</h3><p class="resource-description">${escape(item.description)}</p><div class="resource-meta">${meta}</div></div></button>${selectButton(item)}</article>`;
   }
@@ -186,7 +186,7 @@
     } else if (state.category === 'all') {
       $('#results').innerHTML = categories.map(category => {
         const entries = category.id === visualLibrary
-          ? matches.filter(item => item.category === visualLibrary || (!state.query && hasCreditedPreview(item)))
+          ? matches.filter(item => item.category === visualLibrary || (!state.query && hasSourcedPreview(item)))
           : matches.filter(item => item.category === category.id);
         if (!entries.length) return '';
         const visual = visualCategory(category.id);
@@ -219,14 +219,16 @@
       : resources.filter(other => other.id !== id && (other.category === item.category || other.tags.some(tag => item.tags.includes(tag))))
         .sort((a,b) => Number(b.subcategory === item.subcategory)-Number(a.subcategory === item.subcategory)).slice(0,3);
     const path = safePreview(item.preview);
+    const unknownSource = item.sourceUrl === null;
     const originalSource = item.sourceUrl || item.url;
+    const pinterestPin = /^https:\/\/(?:[\w-]+\.)?pinterest\.com\/pin\//.test(item.url || '');
     const sourceLink = (url, label) => `<a href="${escape(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
     const fact = (label, value) => value ? `<div><dt>${label}</dt><dd>${value}</dd></div>` : '';
     const facts = [
       fact('Access', escape(item.cost)),
       fact('License', escape(item.license)),
       fact('Works with', escape(item.compatibility?.join(', '))),
-      fact('Original source', originalSource && sourceLink(originalSource, domain(originalSource))),
+      fact('Original source', unknownSource ? 'Unknown' : originalSource && sourceLink(originalSource, domain(originalSource))),
       fact('Last reviewed', escape(item.verified)),
       ...(item.links || []).map(link => fact(escape(link.label), sourceLink(link.url, `Open ${link.label.toLowerCase()}`)))
     ].join('');
@@ -249,7 +251,7 @@
             ${item.url ? `<span class="entry-domain">${escape(domain(item.url))}</span>` : ''}
           </div>
           <div class="entry-actions">
-            ${item.url ? `<a class="button button-dark" href="${escape(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">Visit website<span class="sr-only"> (opens in a new tab)</span></a>` : ''}
+            ${item.url ? `<a class="button button-dark" href="${escape(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${pinterestPin ? 'View Pin' : 'Visit website'}<span class="sr-only"> (opens in a new tab)</span></a>` : ''}
             ${selectButton(item,true)}
           </div>
         </div>
@@ -323,7 +325,8 @@
       if (item.compatibility?.length) lines.push(`- Compatibility: ${item.compatibility.join(', ')}`);
       if (item.cost) lines.push(`- Access: ${item.cost}`);
       if (item.license) lines.push(`- License: ${item.license}`);
-      if (item.sourceUrl && item.sourceUrl !== item.url) lines.push(`- Source: ${item.sourceUrl}`);
+      if (item.sourceUrl === null) lines.push('- Original source: Unknown');
+      else if (item.sourceUrl && item.sourceUrl !== item.url) lines.push(`- Source: ${item.sourceUrl}`);
       const image = safePreview(item.preview);
       if (image) {
         lines.push(`- Reference image: ${new URL(image,page).href}`);

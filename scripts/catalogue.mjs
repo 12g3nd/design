@@ -56,14 +56,14 @@ export function validateCatalogue(resources, categories, previews = {}) {
     text(category.description, `${category.id}.description`);
   }
   if (categoryIds.size !== CATEGORY_IDS.length) fail('All directory categories must be defined.');
-  const ids = new Set();
+  const byId = new Map();
   const urls = new Map();
   for (const resource of resources) {
     if (!resource || typeof resource !== 'object' || Array.isArray(resource)) fail('Each resource must be an object.');
     if (typeof resource.id !== 'string' || !ID.test(resource.id)) fail(`Invalid resource id: ${resource.id}.`);
     const id = resource.id;
-    if (ids.has(id)) fail(`Duplicate resource id: ${id}.`);
-    ids.add(id);
+    if (byId.has(id)) fail(`Duplicate resource id: ${id}.`);
+    byId.set(id, resource);
     for (const field of ['title', 'subcategory', 'description']) text(resource[field], `${id}.${field}`);
     if (!categoryIds.has(resource.category)) fail(`${id} has an unknown category.`);
     if (resource.url !== undefined || !LOCAL_CATEGORIES.has(resource.category)) {
@@ -72,7 +72,8 @@ export function validateCatalogue(resources, categories, previews = {}) {
       if (urls.has(canonical)) fail(`Duplicate URL: ${id} and ${urls.get(canonical)}.`);
       urls.set(canonical, id);
     }
-    if (resource.sourceUrl !== undefined || !LOCAL_CATEGORIES.has(resource.category)) {
+    const unknownSource = resource.category === 'visual-library' && resource.sourceUrl === null;
+    if (!unknownSource && (resource.sourceUrl !== undefined || !LOCAL_CATEGORIES.has(resource.category))) {
       validateUrl(resource.sourceUrl, `${id}.sourceUrl`);
     }
     stringArray(resource.tags, `${id}.tags`);
@@ -106,21 +107,24 @@ export function validateCatalogue(resources, categories, previews = {}) {
   }
   for (const { id, relatedIds = [] } of resources) {
     for (const relatedId of relatedIds) {
-      if (relatedId === id || !ids.has(relatedId)) fail(`${id} has an invalid related resource: ${relatedId}.`);
+      if (relatedId === id || !byId.has(relatedId)) fail(`${id} has an invalid related resource: ${relatedId}.`);
     }
   }
   if (!previews || typeof previews !== 'object' || Array.isArray(previews)) fail('preview-manifest.json must be an object keyed by resource id.');
   for (const [id, preview] of Object.entries(previews)) {
-    if (!ids.has(id)) fail(`Preview has no matching resource: ${id}.`);
+    const resource = byId.get(id);
+    if (!resource) fail(`Preview has no matching resource: ${id}.`);
     if (!preview || typeof preview !== 'object') fail(`${id} preview must be an object.`);
     validatePreviewPath(preview.preview);
     text(preview.previewAlt, `${id}.previewAlt`);
-    text(preview.previewCredit, `${id}.previewCredit`);
+    if (preview.previewCredit !== undefined || resource.sourceUrl !== null) {
+      text(preview.previewCredit, `${id}.previewCredit`);
+    }
     validateUrl(preview.sourceUrl, `${id}.preview sourceUrl`);
     if (preview.captured !== undefined) date(preview.captured, `${id}.captured`);
   }
   for (const resource of resources.filter(item => item.category === 'visual-library')) {
-    if (!Object.hasOwn(previews, resource.id)) fail(`${resource.id} must have a credited preview.`);
+    if (!Object.hasOwn(previews, resource.id)) fail(`${resource.id} must have a preview with a source link.`);
   }
   return resources.map(resource => {
     const preview = previews[resource.id];
@@ -169,10 +173,12 @@ export function resourcesMarkdown(catalogue) {
       if (resource.compatibility?.length) lines.push(`- Compatibility: ${resource.compatibility.map(md).join(', ')}`);
       if (resource.cost) lines.push(`- Access: ${md(resource.cost)} (verify at the source)`);
       if (resource.license) lines.push(`- License: ${md(resource.license)}`);
-      if (resource.sourceUrl) lines.push(`- Source: <${resource.sourceUrl}>`);
+      if (resource.sourceUrl === null) lines.push('- Original source: Unknown');
+      else if (resource.sourceUrl) lines.push(`- Source: <${resource.sourceUrl}>`);
       lines.push(`- Added: ${resource.added}`);
       if (resource.verified) lines.push(`- Research date: ${resource.verified}`);
-      if (resource.preview) lines.push(`- Preview: ${resource.preview}`, `- Preview credit: ${md(resource.previewCredit || resource.title)}`);
+      if (resource.preview) lines.push(`- Preview: ${resource.preview}`);
+      if (resource.previewCredit) lines.push(`- Preview credit: ${md(resource.previewCredit)}`);
       if (resource.previewSourceUrl) lines.push(`- Preview source: <${resource.previewSourceUrl}>`);
       if (resource.previewCaptured) lines.push(`- Preview captured: ${resource.previewCaptured}`);
       for (const link of resource.links || []) lines.push(`- ${md(link.label)}: <${link.url}>`);
