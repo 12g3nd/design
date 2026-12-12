@@ -35,7 +35,7 @@ export async function guideOutputs(root, catalogue) {
 }
 
 export function llmsTxt() {
-  return `# design.jarabana.com
+  return `# jarabana’s design directory (design.jarabana.com)
 
 > SJ's design reference directory and standing design brief for coding agents. The catalogue and guide are public; edits happen in the Git repository github.com/12g3nd/design.
 

@@ -1,11 +1,4 @@
 {
-  "rauno": {
-    "preview": "assets/previews/rauno.webp",
-    "previewAlt": "Rauno Freiberg’s portfolio with oversized black type and a yellow circle.",
-    "previewCredit": "Rauno Freiberg",
-    "sourceUrl": "https://rauno.me/",
-    "captured": "2026-12-07"
-  },
   "pudding": {
     "preview": "assets/previews/pudding.webp",
     "previewAlt": "The Pudding’s illustrated editorial homepage with visual essay previews.",
@@ -39,20 +32,6 @@
     "previewAlt": "OldTO’s Toronto map with historical photograph markers and a date filter.",
     "previewCredit": "OldTO / Back Lane Studios; map data © Google",
     "sourceUrl": "https://www.oldto.org/index.html",
-    "captured": "2026-12-07"
-  },
-  "duarte-santos": {
-    "preview": "assets/previews/duarte-santos.webp",
-    "previewAlt": "Duarte Santos’s projects page with openGym app previews and project details.",
-    "previewCredit": "Duarte Santos",
-    "sourceUrl": "https://duarte-santos.ch/projects",
-    "captured": "2026-12-07"
-  },
-  "srijit-iyer": {
-    "preview": "assets/previews/srijit-iyer.webp",
-    "previewAlt": "Srijit Iyer’s restrained, text-led personal homepage.",
-    "previewCredit": "Srijit Iyer",
-    "sourceUrl": "https://www.srijitiyer.com/",
     "captured": "2026-12-07"
   },
   "crawler-zoo": {
@@ -386,21 +365,9 @@
     "preview": "assets/previews/pinterest-upload-081.webp",
     "previewAlt": "Rows of blue and yellow windows outline a city skyline at night."
   },
-  "pinterest-upload-083": {
-    "preview": "assets/previews/pinterest-upload-083.webp",
-    "previewAlt": "Rows of text form a winged figure above a short definition on a charcoal field."
-  },
   "pinterest-upload-084": {
     "preview": "assets/previews/pinterest-upload-084.webp",
     "previewAlt": "A figure with outstretched arms stands between clouds and a star field, surrounded by torn paper."
-  },
-  "pinterest-upload-085": {
-    "preview": "assets/previews/pinterest-upload-085.webp",
-    "previewAlt": "A diagonal digital watch sits in a cream layout with black pixel marks and orange display type."
-  },
-  "pinterest-upload-086": {
-    "preview": "assets/previews/pinterest-upload-086.webp",
-    "previewAlt": "A large Earth sits behind a stacked headline and a small OMNI magazine cover."
   },
   "pinterest-upload-087": {
     "preview": "assets/previews/pinterest-upload-087.webp",
@@ -473,5 +440,68 @@
   "pinterest-upload-205": {
     "preview": "assets/previews/pinterest-upload-205.webp",
     "previewAlt": "A line of white human figures repeats and shrinks into the distance on black."
+  },
+  "free-game": {
+    "preview": "assets/previews/free-game.webp",
+    "previewAlt": "FREE-GAME’s collage of notes, old desktop windows, and a portrait under a hand-lettered title.",
+    "previewCredit": "Virgil Abloh",
+    "sourceUrl": "https://free-game.virgilabloh.com/",
+    "captured": "2026-12-12"
+  },
+  "lusion": {
+    "preview": "assets/previews/lusion.webp",
+    "previewAlt": "Lusion’s homepage with a 3D cluster of black, white, and blue shapes under the studio name.",
+    "previewCredit": "Lusion",
+    "sourceUrl": "https://lusion.co/",
+    "captured": "2026-12-12"
+  },
+  "yale-school-of-art": {
+    "preview": "assets/previews/yale-school-of-art.webp",
+    "previewAlt": "The Yale School of Art homepage with serif text, a red calendar, and a weather box.",
+    "previewCredit": "Yale School of Art",
+    "sourceUrl": "https://art.yale.edu/",
+    "captured": "2026-12-12"
+  },
+  "seeing-theory": {
+    "preview": "assets/previews/seeing-theory.webp",
+    "previewAlt": "Seeing Theory’s dark title page ringed by coloured dots.",
+    "previewCredit": "Seeing Theory, Brown University",
+    "sourceUrl": "https://seeing-theory.brown.edu/",
+    "captured": "2026-12-12"
+  },
+  "koalas-to-the-max": {
+    "preview": "assets/previews/koalas-to-the-max.webp",
+    "previewAlt": "Koalas to the Max before any hovering: a single olive circle on white.",
+    "previewCredit": "Vadim Ogievetsky",
+    "sourceUrl": "https://www.koalastothemax.com/",
+    "captured": "2026-12-12"
+  },
+  "josh-comeau": {
+    "preview": "assets/previews/josh-comeau.webp",
+    "previewAlt": "Josh W. Comeau’s dark homepage with a pixel rainbow and a list of CSS articles.",
+    "previewCredit": "Josh W. Comeau",
+    "sourceUrl": "https://www.joshwcomeau.com/",
+    "captured": "2026-12-12"
+  },
+  "built-for-mars-ux-bites": {
+    "preview": "assets/previews/built-for-mars-ux-bites.webp",
+    "previewAlt": "Built for Mars UX Bites with theme filters and a teardown of a blind test.",
+    "previewCredit": "Built for Mars",
+    "sourceUrl": "https://builtformars.com/ux-bites",
+    "captured": "2026-12-12"
+  },
+  "navbar-gallery": {
+    "preview": "assets/previews/navbar-gallery.webp",
+    "previewAlt": "Navbar Gallery’s dark homepage with filters and captured navigation bars.",
+    "previewCredit": "Navbar Gallery",
+    "sourceUrl": "https://www.navbar.gallery/",
+    "captured": "2026-12-12"
+  },
+  "mobbin-education": {
+    "preview": "assets/previews/mobbin-education.webp",
+    "previewAlt": "Mobbin’s student plan page with the price and a sign-up button.",
+    "previewCredit": "Mobbin",
+    "sourceUrl": "https://mobbin.com/education",
+    "captured": "2026-12-12"
   }
 }

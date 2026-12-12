@@ -47,7 +47,7 @@ test('local playbooks can point to catalogue references without an external URL'
 });
 
 test('visual library entries require image credit and can omit unknown capture dates', () => {
-  const artwork = { ...reference, category: 'visual-library', subcategory: 'Historical artwork' };
+  const artwork = { ...reference, category: 'visual-library', aesthetics: ['Ukiyo-e'], subcategory: 'Historical artwork' };
   const preview = { preview: 'assets/previews/example.webp', previewAlt: 'A study in ink.', previewCredit: 'Example artist', sourceUrl: reference.url };
   assert.throws(() => validateCatalogue([artwork], categories), /must have a preview/);
   const resources = validateCatalogue([artwork], categories, { [artwork.id]: preview });
@@ -59,7 +59,7 @@ test('visual library entries require image credit and can omit unknown capture d
 
 test('visual references can cite a repost and explicitly mark the original source unknown', () => {
   const pin = 'https://www.pinterest.com/pin/123456789012345678/';
-  const artwork = { ...reference, category: 'visual-library', url: pin, sourceUrl: null };
+  const artwork = { ...reference, category: 'visual-library', aesthetics: ['Ukiyo-e'], url: pin, sourceUrl: null };
   const preview = { preview: 'assets/previews/example.webp', previewAlt: 'A rough line drawing.', sourceUrl: pin };
   const resources = validateCatalogue([artwork], categories, { [artwork.id]: preview });
   const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
@@ -71,7 +71,7 @@ test('visual references can cite a repost and explicitly mark the original sourc
 
 test('contributed images can use a local preview with credit and provenance', () => {
   const { url, sourceUrl, ...base } = reference;
-  const contribution = { ...base, category: 'visual-library', origin: 'contributed', provenance: 'Adapted by the contributor.', sourceUrl: null };
+  const contribution = { ...base, category: 'visual-library', aesthetics: ['Ukiyo-e'], origin: 'contributed', provenance: 'Adapted by the contributor.', sourceUrl: null };
   const preview = { preview: 'assets/previews/example.webp', previewAlt: 'A study in ink.', previewCredit: 'Edit by Example Artist' };
   const resources = validateCatalogue([contribution], categories, { [contribution.id]: preview });
   const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
@@ -83,7 +83,7 @@ test('contributed images can use a local preview with credit and provenance', ()
 
 test('contributed images can disclose uncertain edits without naming an unknown creator', () => {
   const { url, sourceUrl, ...base } = reference;
-  const contribution = { ...base, category: 'visual-library', origin: 'contributed', sourceUrl: null, provenance: 'Found on Pinterest and may have been edited with AI.' };
+  const contribution = { ...base, category: 'visual-library', aesthetics: ['Ukiyo-e'], origin: 'contributed', sourceUrl: null, provenance: 'Found on Pinterest and may have been edited with AI.' };
   const preview = { preview: 'assets/previews/example.webp', previewAlt: 'A city at dusk.' };
   const resources = validateCatalogue([contribution], categories, { [contribution.id]: preview });
   const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
@@ -91,4 +91,19 @@ test('contributed images can disclose uncertain edits without naming an unknown 
   assert.match(markdown, /may have been edited with AI/);
   assert.doesNotMatch(markdown, /Preview credit/);
   assert.throws(() => validateCatalogue([{ ...contribution, sourceUrl: undefined }], categories, { [contribution.id]: preview }), /previewCredit must be nonempty/);
+});
+
+test('visual library entries name an aesthetic and skills explain how to use them', () => {
+  const preview = { preview: 'assets/previews/example.webp', previewAlt: 'A study in ink.', previewCredit: 'Example artist', sourceUrl: reference.url };
+  const artwork = { ...reference, category: 'visual-library', subcategory: 'Historical artwork' };
+  assert.throws(() => validateCatalogue([artwork], categories, { [artwork.id]: preview }), /aesthetics/);
+  assert.throws(() => validateCatalogue([{ ...artwork, aesthetics: [] }], categories, { [artwork.id]: preview }), /at least one aesthetic/);
+  const skill = { ...reference, category: 'skills', subcategory: 'Writing' };
+  assert.throws(() => validateCatalogue([skill], categories), /usage/);
+  const usage = { install: 'npx skills add example/skill', use: 'Call /example on a draft.', does: ['Removes stock phrases.'], bestFor: 'UI copy.' };
+  assert.throws(() => validateCatalogue([{ ...skill, usage: { ...usage, does: [] } }], categories), /at least one capability/);
+  const resources = validateCatalogue([{ ...artwork, aesthetics: ['Ukiyo-e'] }, { ...skill, id: 'skill', url: 'https://example.org/', usage }], categories, { [artwork.id]: preview });
+  const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
+  assert.match(markdown, /Aesthetic: Ukiyo-e/);
+  assert.match(markdown, /Install: `npx skills add example\/skill`/);
 });

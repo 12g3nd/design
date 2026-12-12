@@ -233,7 +233,7 @@ export function guidePageHtml({ page, pages, html, title, description, isIndex =
 <body>
   <a class="skip-link" href="#guide-main">Skip to the guide</a>
   <header class="guide-top">
-    <a class="guide-home draws" href="../">${guideMark('logo')}<span>design.jarabana</span></a>
+    <a class="guide-home draws" href="../">${guideMark('logo')}<span>jarabana’s design directory</span></a>
     <nav aria-label="Site"><a class="draws" href="../#directory">${guideMark('directory')}<span>Directory</span></a><a class="draws" href="./"${isIndex ? ' aria-current="page"' : ''}>${guideMark('guide')}<span>Guide</span></a><a class="draws" href="../skill/SKILL.md">${guideMark('skill')}<span>Skill</span></a><a class="draws" href="connect.html"${current('connect')}>${guideMark('connect')}<span>Connect</span></a></nav>
   </header>
   <div class="guide-layout">

@@ -95,6 +95,17 @@ export function validateCatalogue(resources, categories, previews = {}) {
       if (!resource.steps.length) fail(`${id}.steps must contain at least one step.`);
     }
     if (resource.relatedIds !== undefined) stringArray(resource.relatedIds, `${id}.relatedIds`);
+    if (resource.category === 'visual-library' || resource.aesthetics !== undefined) {
+      stringArray(resource.aesthetics, `${id}.aesthetics`);
+      if (!resource.aesthetics.length) fail(`${id}.aesthetics must name at least one aesthetic.`);
+    }
+    if (resource.category === 'skills' || resource.usage !== undefined) {
+      const usage = resource.usage;
+      if (!usage || typeof usage !== 'object' || Array.isArray(usage)) fail(`${id}.usage must be an object.`);
+      for (const field of ['install', 'use', 'bestFor']) text(usage[field], `${id}.usage.${field}`);
+      stringArray(usage.does, `${id}.usage.does`);
+      if (!usage.does.length) fail(`${id}.usage.does must list at least one capability.`);
+    }
     if (resource.cost !== undefined && !COSTS.has(resource.cost)) fail(`${id}.cost is not a recognized cost label.`);
     if (resource.featured !== undefined && typeof resource.featured !== 'boolean') fail(`${id}.featured must be boolean.`);
     if (resource.origin !== undefined && !['bookmark', 'research'].includes(resource.origin) && !isContributedVisual(resource)) {
@@ -177,6 +188,11 @@ export function resourcesMarkdown(catalogue) {
       if (resource.url) lines.push(`- URL: <${resource.url}>`);
       if (resource.note) lines.push(`- Reference note: ${md(resource.note)}`);
       if (resource.tags.length) lines.push(`- Topics: ${resource.tags.map(md).join(', ')}`);
+      if (resource.aesthetics?.length) lines.push(`- Aesthetic: ${resource.aesthetics.map(md).join(', ')}`);
+      if (resource.usage) {
+        lines.push(`- Best for: ${md(resource.usage.bestFor)}`, `- Install: \`${resource.usage.install}\``, `- How to use: ${md(resource.usage.use)}`, '- What it does:');
+        for (const line of resource.usage.does) lines.push(`  - ${md(line)}`);
+      }
       if (resource.compatibility?.length) lines.push(`- Compatibility: ${resource.compatibility.map(md).join(', ')}`);
       if (resource.cost) lines.push(`- Access: ${md(resource.cost)} (verify at the source)`);
       if (resource.license) lines.push(`- License: ${md(resource.license)}`);

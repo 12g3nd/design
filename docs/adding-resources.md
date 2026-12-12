@@ -41,6 +41,8 @@ The example is a schema illustration, not an entry to add to the live catalogue.
 | `license` | For free tools | Distinguish free proprietary software from open-source software by license |
 | `steps` | For playbooks and principles | Ordered checklist or ways to try the principle |
 | `brief` | For playbooks | A starter brief with placeholders the reader can fill in |
+| `aesthetics` | For visual library entries | One to three named aesthetics, such as `Cybercore`, `Y2K futurism`, or `City pop`. Reuse a name already in the catalogue before adding a new one; they become the Aesthetic filter |
+| `usage` | For skills | `{ "install": "…", "use": "…", "does": ["…"], "bestFor": "…" }`. Take the install command from the skill's own README, and check it still works |
 | `relatedIds` | No | Stable IDs of catalogue references to show in the entry and reference pack |
 | `cost` | No | `Free`, `Freemium`, `Mixed`, or `Paid`; avoid volatile quotas |
 | `compatibility` | No | Relevant platforms/agents, as an array |

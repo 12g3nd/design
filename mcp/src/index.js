@@ -50,7 +50,10 @@ function entryText(item, full = false) {
   lines.push(item.description);
   if (item.note) lines.push(`Study: ${item.note}`);
   if (item.cost) lines.push(`Access: ${item.cost}`);
+  if (item.aesthetics?.length) lines.push(`Aesthetic: ${item.aesthetics.join(', ')}`);
+  if (item.usage) lines.push(`Best for: ${item.usage.bestFor}`);
   if (full) {
+    if (item.usage) lines.push(`Install: ${item.usage.install}`, `How to use: ${item.usage.use}`, 'What it does:', ...item.usage.does.map(line => `- ${line}`));
     if (item.tags?.length) lines.push(`Tags: ${item.tags.join(', ')}`);
     if (item.compatibility?.length) lines.push(`Works with: ${item.compatibility.join(', ')}`);
     if (item.license) lines.push(`License: ${item.license}`);
@@ -104,7 +107,7 @@ const TOOLS = [
         .filter(item => (!category || item.category === category) && (!free_only || item.cost === 'Free'))
         .map(item => {
           const title = normalize(item.title);
-          const hay = normalize([item.title, item.description, item.note, item.subcategory, ...(item.tags || []), ...(item.aliases || []), ...(item.compatibility || [])].join(' '));
+          const hay = normalize([item.title, item.description, item.note, item.subcategory, ...(item.tags || []), ...(item.aesthetics || []), ...(item.aliases || []), ...(item.compatibility || []), item.usage?.bestFor].join(' '));
           if (!terms.every(term => hay.includes(term))) return null;
           const score = terms.reduce((sum, term) => sum + (title.includes(term) ? 3 : 0) + (normalize(item.tags?.join(' ')).includes(term) ? 1 : 0), 0) + (item.featured ? 0.5 : 0);
           return { item, score };

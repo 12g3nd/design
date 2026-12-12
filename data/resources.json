@@ -44,7 +44,18 @@
       "Claude Code",
       "Codex"
     ],
-    "featured": true
+    "featured": true,
+    "usage": {
+      "install": "npx skills@latest add emilkowalski/skills",
+      "use": "Call a skill by name, such as /emil:animate or /emil:review-animations, or describe the problem and let the agent pick one up. As a Claude Code plugin: /plugin marketplace add emilkowalski/skills, then /plugin install emil@emilkowalski.",
+      "does": [
+        "Builds an animation in the order that decides whether it feels right: whether to animate at all, then property, curve, duration, interruption, and exit.",
+        "Reviews existing motion and removes the animations that do not earn their place.",
+        "Fixes the small things that make a web app feel wrong on a phone: sticky hover, tap flashes, the 100vh bug, inputs that zoom.",
+        "Feeds a component worst-case data, such as long names, empty lists, and huge counts, to find where it breaks."
+      ],
+      "bestFor": "Motion and interaction polish on an interface that already works."
+    }
   },
   {
     "id": "impeccable",
@@ -68,7 +79,18 @@
       "Claude Code",
       "Codex"
     ],
-    "featured": true
+    "featured": true,
+    "usage": {
+      "install": "npx impeccable install",
+      "use": "Run /impeccable init once to write the product context, then /impeccable with a command such as critique, audit, polish, typeset, or layout. On Codex the prefix is $impeccable. Say yes to the design hook so findings come back after each UI edit.",
+      "does": [
+        "Writes PRODUCT.md and DESIGN.md so later sessions keep the same direction.",
+        "Critiques and audits a page with ranked, specific fixes.",
+        "Runs focused passes for typography, layout, colour, motion, and copy.",
+        "Ships a detector that flags common AI design patterns in source files or a rendered URL: npx impeccable detect src/."
+      ],
+      "bestFor": "Refining a working interface and keeping design decisions consistent from one session to the next."
+    }
   },
   {
     "id": "playwright",
@@ -186,7 +208,17 @@
     "compatibility": [
       "Claude Code",
       "Codex"
-    ]
+    ],
+    "usage": {
+      "install": "npx skills add nutlope/hallmark -g",
+      "use": "Describe a new page, or call /hallmark followed by the brief. Use /hallmark redesign <path> or /hallmark audit <path> for existing work; it leaves an existing design alone unless you name it.",
+      "does": [
+        "Deals a visual direction so consecutive builds do not converge on the same look.",
+        "Holds a floor of rules: colour and type through tokens, visible focus states, reduced-motion fallbacks, no invented metrics.",
+        "Lints a page with sloplint, with optional rendered checks in Chrome."
+      ],
+      "bestFor": "Starting a new page or site from nothing when you want a committed direction instead of the default look."
+    }
   },
   {
     "id": "penpot",
@@ -936,25 +968,6 @@
     "origin": "research"
   },
   {
-    "id": "rauno",
-    "title": "Rauno Freiberg",
-    "url": "https://rauno.me/",
-    "category": "websites",
-    "subcategory": "Personal",
-    "description": "An interaction designer’s personal site, projects, and notes on craft.",
-    "note": "Follow the projects and interaction essays for a closer look at the decisions behind the work.",
-    "tags": [
-      "Portfolio",
-      "Interaction",
-      "Typography"
-    ],
-    "added": "2026-12-07",
-    "verified": "2026-12-07",
-    "sourceUrl": "https://rauno.me/",
-    "origin": "research",
-    "featured": true
-  },
-  {
     "id": "pudding",
     "title": "The Pudding",
     "url": "https://pudding.cool/",
@@ -1010,59 +1023,6 @@
     "sourceUrl": "https://www.anshikavijay.com/photobooth",
     "origin": "bookmark",
     "featured": true
-  },
-  {
-    "id": "duarte-santos",
-    "title": "Duarte Santos",
-    "url": "https://duarte-santos.ch/projects",
-    "category": "websites",
-    "subcategory": "Personal",
-    "description": "A personal project index with substantial explanations and software previews.",
-    "note": "Study the project filtering, grid-paper backdrop, and the balance between screenshots, text, and technology labels.",
-    "tags": [
-      "Projects",
-      "Independent",
-      "Portfolio"
-    ],
-    "added": "2026-12-07",
-    "verified": "2026-12-07",
-    "sourceUrl": "https://duarte-santos.ch/projects",
-    "origin": "bookmark"
-  },
-  {
-    "id": "ethan-yang",
-    "title": "Ethan Yang",
-    "url": "https://www.ethanyang.dev/",
-    "category": "websites",
-    "subcategory": "Personal",
-    "description": "A personal website with a desktop-focused presentation.",
-    "tags": [
-      "Personal",
-      "Portfolio",
-      "Projects"
-    ],
-    "added": "2026-12-07",
-    "verified": "2026-12-07",
-    "sourceUrl": "https://www.ethanyang.dev/",
-    "origin": "bookmark"
-  },
-  {
-    "id": "srijit-iyer",
-    "title": "Srijit Iyer",
-    "url": "https://www.srijitiyer.com/",
-    "category": "websites",
-    "subcategory": "Personal",
-    "description": "A personal site bringing together research, projects, and a concise biography.",
-    "note": "Study the prioritisation of personal context, work, and direct contact links on a compact page.",
-    "tags": [
-      "Personal",
-      "Research",
-      "Portfolio"
-    ],
-    "added": "2026-12-07",
-    "verified": "2026-12-07",
-    "sourceUrl": "https://www.srijitiyer.com/",
-    "origin": "bookmark"
   },
   {
     "id": "oldto",
@@ -1820,7 +1780,16 @@
     "compatibility": [
       "Claude Code",
       "Codex"
-    ]
+    ],
+    "usage": {
+      "install": "/plugin install frontend-design@claude-plugins-official",
+      "use": "The agent loads it when you ask for new UI or a visual redesign. Name it in the request to be sure.",
+      "does": [
+        "Has the agent name the subject, the audience, and the job of the design before choosing anything.",
+        "Pushes palette, type, and layout choices that come from the subject instead of a template."
+      ],
+      "bestFor": "A quick first pass at a distinctive direction, lighter than Hallmark or Impeccable."
+    }
   },
   {
     "id": "grilling",
@@ -1843,7 +1812,17 @@
     "compatibility": [
       "Claude Code",
       "Codex"
-    ]
+    ],
+    "usage": {
+      "install": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "use": "Say \"grill me\" on a plan, or call /grilling. It asks numbered questions in rounds, each with a recommended answer, so replying yes accepts the recommendation.",
+      "does": [
+        "Maps a plan as a tree of decisions and asks only the questions you can answer now.",
+        "Gives a recommended answer with every question.",
+        "Keeps going round by round until the decisions are settled."
+      ],
+      "bestFor": "Vague or risky plans, before any code is written."
+    }
   },
   {
     "id": "opengym-flows",
@@ -1885,9 +1864,9 @@
     ],
     "brief": "Build a personal portfolio for [audience] that foregrounds [kind of work]. Use [projects and assets] to create a homepage and one case-study template. Show my role and decisions in plain language. Verify the navigation on mobile and with a keyboard.",
     "relatedIds": [
-      "rauno",
-      "srijit-iyer",
-      "duarte-santos"
+      "anshika-photobooth",
+      "neal-fun",
+      "rauno-interaction"
     ]
   },
   {
@@ -1981,7 +1960,6 @@
       "Compare a plain version of the page with your current layout. Restore containers where grouping or interaction needs them."
     ],
     "relatedIds": [
-      "srijit-iyer",
       "practical-typography"
     ]
   },
@@ -2230,7 +2208,11 @@
     "added": "2026-12-07",
     "verified": "2026-12-07",
     "sourceUrl": "https://www.jarabana.com/blog/whats-a-god-to-a-non-believer",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Dither art",
+      "Surreal collage"
+    ]
   },
   {
     "id": "jarabana-oakville-dusk",
@@ -2248,7 +2230,11 @@
     "added": "2026-12-07",
     "verified": "2026-12-07",
     "sourceUrl": "https://www.jarabana.com/travel/lived",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Liminal space",
+      "Suburban twilight"
+    ]
   },
   {
     "id": "jarabana-london-night",
@@ -2266,7 +2252,11 @@
     "added": "2026-12-07",
     "verified": "2026-12-07",
     "sourceUrl": "https://www.jarabana.com/travel/tsj#tsj-london-uk",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Neo-noir",
+      "Night city"
+    ]
   },
   {
     "id": "kuniyoshi-takiyasha-triptych",
@@ -2284,7 +2274,10 @@
     "added": "2026-12-07",
     "verified": "2026-12-07",
     "sourceUrl": "https://www.britishmuseum.org/collection/object/A_1915-0823-0-915-916",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Ukiyo-e"
+    ]
   },
   {
     "id": "durer-praying-hands",
@@ -2302,7 +2295,10 @@
     "added": "2026-12-07",
     "verified": "2026-12-07",
     "sourceUrl": "https://artsandculture.google.com/asset/gwGj6BUX8D5Kug",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Old master drawing"
+    ]
   },
   {
     "id": "voyager-golden-record-cover",
@@ -2320,7 +2316,11 @@
     "added": "2026-12-07",
     "verified": "2026-12-07",
     "sourceUrl": "https://science.nasa.gov/mission/voyager/golden-record-cover/",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Space age",
+      "Technical diagram"
+    ]
   },
   {
     "id": "apollo-4-saturn-v-launch",
@@ -2338,7 +2338,11 @@
     "added": "2026-12-07",
     "verified": "2026-12-07",
     "sourceUrl": "https://images.nasa.gov/details/KSC-67PC-0435",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Space age",
+      "NASA archival"
+    ]
   },
   {
     "id": "reztokia-creative-ecstasy",
@@ -2362,6 +2366,10 @@
         "label": "Pinterest copy",
         "url": "https://www.pinterest.com/pin/helvetica-art--950822540066314087/"
       }
+    ],
+    "aesthetics": [
+      "ASCII art",
+      "Dark typographic"
     ]
   },
   {
@@ -2386,6 +2394,9 @@
         "label": "Pinterest copy",
         "url": "https://www.pinterest.com/pin/ascii-coffee-cup-art-by-loonyrocket--3799980929448954/"
       }
+    ],
+    "aesthetics": [
+      "ASCII art"
     ]
   },
   {
@@ -2404,7 +2415,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Y2K futurism",
+      "Japanese retro-tech"
+    ]
   },
   {
     "id": "pin-crt-cloud-grid",
@@ -2422,7 +2437,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Vaporwave",
+      "Retro-futurism"
+    ]
   },
   {
     "id": "pin-spectrum-portrait",
@@ -2440,7 +2459,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Glitch art",
+      "Dreamcore"
+    ]
   },
   {
     "id": "pin-eagle-above-clouds",
@@ -2458,7 +2481,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Ethereal",
+      "Dark surrealism"
+    ]
   },
   {
     "id": "pin-are-we-alone",
@@ -2476,7 +2503,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Retro-futurism",
+      "Space age"
+    ]
   },
   {
     "id": "pin-laurel-crown-portrait",
@@ -2494,7 +2525,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Neoclassical",
+      "Streetwear graphic"
+    ]
   },
   {
     "id": "pin-glowing-silhouette",
@@ -2512,7 +2547,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Ethereal",
+      "Dreamcore"
+    ]
   },
   {
     "id": "pin-monochrome-starburst",
@@ -2530,7 +2569,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Cyber sigilism",
+      "Dark Y2K"
+    ]
   },
   {
     "id": "pin-dithered-reaching-hands",
@@ -2548,7 +2591,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Dither art",
+      "Cybercore"
+    ]
   },
   {
     "id": "pinimg-circular-courtyard",
@@ -2566,7 +2613,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Fisheye",
+      "Solarpunk"
+    ]
   },
   {
     "id": "pinimg-gold-skeletons",
@@ -2584,7 +2635,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Fisheye",
+      "Psychedelic"
+    ]
   },
   {
     "id": "pinimg-prismatic-burst",
@@ -2602,7 +2657,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Y2K futurism",
+      "Holographic"
+    ]
   },
   {
     "id": "pinimg-hands-and-text",
@@ -2620,7 +2679,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Cybercore",
+      "Dark typographic"
+    ]
   },
   {
     "id": "pinimg-paired-starbursts",
@@ -2638,7 +2701,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Cyber sigilism",
+      "Dark Y2K"
+    ]
   },
   {
     "id": "pinimg-glitch-portrait",
@@ -2656,7 +2723,10 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Glitch art"
+    ]
   },
   {
     "id": "pinimg-character-globe",
@@ -2674,7 +2744,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "ASCII art",
+      "Cybercore"
+    ]
   },
   {
     "id": "pinimg-bird-in-motion",
@@ -2692,7 +2766,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Glitch art",
+      "Pixel sort"
+    ]
   },
   {
     "id": "pinimg-bird-with-light-trails",
@@ -2710,7 +2788,11 @@
     "sourceUrl": null,
     "added": "2026-12-07",
     "verified": "2026-12-07",
-    "origin": "research"
+    "origin": "research",
+    "aesthetics": [
+      "Ethereal",
+      "Long exposure"
+    ]
   },
   {
     "id": "jarabana-impossible-sky",
@@ -2726,7 +2808,11 @@
     ],
     "added": "2026-12-07",
     "origin": "contributed",
-    "provenance": "Poster supplied and identified as his work by Srihith Jarabana."
+    "provenance": "Poster supplied and identified as his work by Srihith Jarabana.",
+    "aesthetics": [
+      "Retro-futurism",
+      "Surreal collage"
+    ]
   },
   {
     "id": "jarabana-youtube-banner",
@@ -2742,7 +2828,11 @@
     ],
     "added": "2026-12-07",
     "origin": "contributed",
-    "provenance": "Jarabana identified the collage as his work. Individual source fragments are uncredited."
+    "provenance": "Jarabana identified the collage as his work. Individual source fragments are uncredited.",
+    "aesthetics": [
+      "Webcore",
+      "Cybercore"
+    ]
   },
   {
     "id": "jarabana-recursive-tv",
@@ -2758,7 +2848,11 @@
     ],
     "added": "2026-12-07",
     "origin": "contributed",
-    "provenance": "Image supplied and identified as his work by Srihith Jarabana."
+    "provenance": "Image supplied and identified as his work by Srihith Jarabana.",
+    "aesthetics": [
+      "Webcore",
+      "Glitch art"
+    ]
   },
   {
     "id": "jarabana-road-at-dusk",
@@ -2774,7 +2868,11 @@
     ],
     "added": "2026-12-07",
     "origin": "contributed",
-    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana."
+    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana.",
+    "aesthetics": [
+      "Liminal space",
+      "Cinematic"
+    ]
   },
   {
     "id": "jarabana-street-from-above",
@@ -2790,7 +2888,11 @@
     ],
     "added": "2026-12-07",
     "origin": "contributed",
-    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana."
+    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana.",
+    "aesthetics": [
+      "Night city",
+      "Liminal space"
+    ]
   },
   {
     "id": "jarabana-campus-lawn",
@@ -2806,7 +2908,10 @@
     ],
     "added": "2026-12-07",
     "origin": "contributed",
-    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana."
+    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana.",
+    "aesthetics": [
+      "Light academia"
+    ]
   },
   {
     "id": "jarabana-tower-at-night",
@@ -2822,7 +2927,10 @@
     ],
     "added": "2026-12-07",
     "origin": "contributed",
-    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana."
+    "provenance": "Photograph supplied and identified as his work by Srihith Jarabana.",
+    "aesthetics": [
+      "Dark academia"
+    ]
   },
   {
     "id": "jarabana-cyber-angel-edit",
@@ -2839,7 +2947,11 @@
     "added": "2026-12-07",
     "origin": "contributed",
     "provenance": "Jarabana used AI to modify an existing AI-generated image. The original creator and source are unknown.",
-    "sourceUrl": null
+    "sourceUrl": null,
+    "aesthetics": [
+      "Cybercore",
+      "Cyber sigilism"
+    ]
   },
   {
     "id": "nasa-launch-plume",
@@ -2862,6 +2974,10 @@
         "label": "Related NASA photo",
         "url": "https://images.nasa.gov/details/S68-27366"
       }
+    ],
+    "aesthetics": [
+      "Space age",
+      "Minimalism"
     ]
   },
   {
@@ -2879,7 +2995,11 @@
     "added": "2026-12-07",
     "origin": "contributed",
     "provenance": "Jarabana used AI to modify an existing AI-generated image. The original creator and source are unknown.",
-    "sourceUrl": null
+    "sourceUrl": null,
+    "aesthetics": [
+      "Cosmic sci-fi",
+      "Space age"
+    ]
   },
   {
     "id": "jarabana-computer-accountability",
@@ -2896,7 +3016,11 @@
     "added": "2026-12-07",
     "origin": "contributed",
     "provenance": "Jarabana identified this as his modification of image 108 from the same upload. The source of the underlying image is unknown.",
-    "sourceUrl": null
+    "sourceUrl": null,
+    "aesthetics": [
+      "Cybercore",
+      "Dither art"
+    ]
   },
   {
     "id": "pinterest-upload-002",
@@ -2914,7 +3038,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Surreal collage",
+      "Retro-futurism"
+    ]
   },
   {
     "id": "pinterest-upload-007",
@@ -2932,7 +3060,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Psychedelic",
+      "Pixel art"
+    ]
   },
   {
     "id": "pinterest-upload-011",
@@ -2950,7 +3082,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Pixel art",
+      "Lo-fi"
+    ]
   },
   {
     "id": "pinterest-upload-012",
@@ -2968,7 +3104,10 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Ukiyo-e"
+    ]
   },
   {
     "id": "pinterest-upload-013",
@@ -2989,6 +3128,10 @@
     "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
     "relatedIds": [
       "pinterest-upload-080"
+    ],
+    "aesthetics": [
+      "City pop",
+      "Vaporwave"
     ]
   },
   {
@@ -3007,7 +3150,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Synthwave",
+      "Americana"
+    ]
   },
   {
     "id": "pinterest-upload-047",
@@ -3025,7 +3172,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Cinematic",
+      "Liminal space"
+    ]
   },
   {
     "id": "pinterest-upload-063",
@@ -3043,7 +3194,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Meme culture",
+      "Cartoon"
+    ]
   },
   {
     "id": "pinterest-upload-064",
@@ -3061,7 +3216,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Minimalism",
+      "Cosmic sci-fi"
+    ]
   },
   {
     "id": "pinterest-upload-065",
@@ -3079,7 +3238,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Grunge",
+      "Dark Y2K"
+    ]
   },
   {
     "id": "pinterest-upload-066",
@@ -3097,7 +3260,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Y2K futurism",
+      "Glassmorphism"
+    ]
   },
   {
     "id": "pinterest-upload-067",
@@ -3115,7 +3282,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Dark Y2K",
+      "Goth"
+    ]
   },
   {
     "id": "pinterest-upload-069",
@@ -3133,7 +3304,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Vaporwave",
+      "Glitch art"
+    ]
   },
   {
     "id": "pinterest-upload-077",
@@ -3151,7 +3326,10 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "City pop"
+    ]
   },
   {
     "id": "pinterest-upload-078",
@@ -3169,7 +3347,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "City pop",
+      "80s anime"
+    ]
   },
   {
     "id": "pinterest-upload-080",
@@ -3190,6 +3372,10 @@
     "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
     "relatedIds": [
       "pinterest-upload-013"
+    ],
+    "aesthetics": [
+      "City pop",
+      "Vaporwave"
     ]
   },
   {
@@ -3208,27 +3394,10 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
-  },
-  {
-    "id": "pinterest-upload-083",
-    "title": "Creative Ecstasy, widescreen variant",
-    "category": "visual-library",
-    "subcategory": "Poster design",
-    "description": "Rows of text form a winged figure above a short definition on a charcoal field.",
-    "note": "The lateral space changes how the figure and small text read compared with the vertical poster.",
-    "tags": [
-      "Pinterest",
-      "ASCII art",
-      "Typography",
-      "Poster"
-    ],
-    "added": "2026-12-07",
-    "sourceUrl": null,
-    "origin": "contributed",
     "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
-    "relatedIds": [
-      "reztokia-creative-ecstasy"
+    "aesthetics": [
+      "Pixel art",
+      "Synthwave"
     ]
   },
   {
@@ -3247,48 +3416,9 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
-  },
-  {
-    "id": "pinterest-upload-085",
-    "title": "Seiko Retro, widescreen variant",
-    "category": "visual-library",
-    "subcategory": "Poster design",
-    "description": "A diagonal digital watch sits in a cream layout with black pixel marks and orange display type.",
-    "note": "The watch and block lettering share the frame without competing for the same angle.",
-    "tags": [
-      "Pinterest",
-      "Typography",
-      "Product design",
-      "Retro"
-    ],
-    "added": "2026-12-07",
-    "sourceUrl": null,
-    "origin": "contributed",
     "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
-    "relatedIds": [
-      "pin-seiko-retro-poster"
-    ]
-  },
-  {
-    "id": "pinterest-upload-086",
-    "title": "Are We Alone?, widescreen variant",
-    "category": "visual-library",
-    "subcategory": "Poster design",
-    "description": "A large Earth sits behind a stacked headline and a small OMNI magazine cover.",
-    "note": "The bold white title stays readable against the dark planet, while small type and the inset add a secondary reading layer.",
-    "tags": [
-      "Pinterest",
-      "Editorial",
-      "Typography",
-      "Space"
-    ],
-    "added": "2026-12-07",
-    "sourceUrl": null,
-    "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
-    "relatedIds": [
-      "pin-are-we-alone"
+    "aesthetics": [
+      "Surreal collage"
     ]
   },
   {
@@ -3307,7 +3437,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Cosmic sci-fi",
+      "Dark surrealism"
+    ]
   },
   {
     "id": "pinterest-upload-088",
@@ -3325,7 +3459,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Cyberpunk",
+      "Surreal collage"
+    ]
   },
   {
     "id": "pinterest-upload-089",
@@ -3343,7 +3481,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Cyberpunk",
+      "Duotone"
+    ]
   },
   {
     "id": "pinterest-upload-090",
@@ -3361,7 +3503,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Pixel art",
+      "Lo-fi"
+    ]
   },
   {
     "id": "pinterest-upload-091",
@@ -3379,7 +3525,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Retro-futurism",
+      "Retro computing"
+    ]
   },
   {
     "id": "pinterest-upload-102",
@@ -3397,7 +3547,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Retro-futurism",
+      "Lo-fi"
+    ]
   },
   {
     "id": "pinterest-upload-103",
@@ -3415,7 +3569,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Anime sky",
+      "Ethereal"
+    ]
   },
   {
     "id": "pinterest-upload-104",
@@ -3433,7 +3591,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Cinematic",
+      "Americana"
+    ]
   },
   {
     "id": "pinterest-upload-105",
@@ -3451,7 +3613,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "ASCII art",
+      "Cosmic sci-fi"
+    ]
   },
   {
     "id": "pinterest-upload-106",
@@ -3469,7 +3635,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Y2K futurism",
+      "Rave flyer"
+    ]
   },
   {
     "id": "pinterest-upload-107",
@@ -3487,7 +3657,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Neo-noir",
+      "Neon"
+    ]
   },
   {
     "id": "pinterest-upload-108",
@@ -3508,6 +3682,10 @@
     "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
     "relatedIds": [
       "jarabana-computer-accountability"
+    ],
+    "aesthetics": [
+      "Dither art",
+      "Cybercore"
     ]
   },
   {
@@ -3526,7 +3704,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Liminal space",
+      "Cinematic"
+    ]
   },
   {
     "id": "pinterest-upload-110",
@@ -3544,7 +3726,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Glitch art",
+      "Cosmic sci-fi"
+    ]
   },
   {
     "id": "pinterest-upload-137",
@@ -3562,7 +3748,10 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Mid-century illustration"
+    ]
   },
   {
     "id": "pinterest-upload-171",
@@ -3580,7 +3769,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Night city",
+      "Neo-noir"
+    ]
   },
   {
     "id": "pinterest-upload-204",
@@ -3598,7 +3791,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Liquid type",
+      "Streetwear graphic"
+    ]
   },
   {
     "id": "pinterest-upload-205",
@@ -3616,7 +3813,11 @@
     "added": "2026-12-07",
     "sourceUrl": null,
     "origin": "contributed",
-    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+    "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format.",
+    "aesthetics": [
+      "Analog video",
+      "Minimalism"
+    ]
   },
   {
     "id": "rubik-glitch",
@@ -4016,7 +4217,17 @@
     "compatibility": [
       "Claude Code",
       "Codex"
-    ]
+    ],
+    "usage": {
+      "install": "claude plugin install mattpocock-skills@claude-plugins-official",
+      "use": "Chain them: /grilling settles the plan, /to-spec writes it down, /to-tickets splits it, /implement builds it, and /handoff passes it to the next session. /diagnosing-bugs runs a debugging loop.",
+      "does": [
+        "Turns a conversation into a written spec and a set of tickets.",
+        "Implements from a spec and writes a handoff note for the next session.",
+        "Runs structured loops for debugging, test-driven development, and code review."
+      ],
+      "bestFor": "Work that spans several sessions or agents and needs a written trail."
+    }
   },
   {
     "id": "stop-slop",
@@ -4040,7 +4251,17 @@
     "compatibility": [
       "Claude Code",
       "Codex"
-    ]
+    ],
+    "usage": {
+      "install": "git clone https://github.com/hardikpandya/stop-slop ~/.claude/skills/stop-slop",
+      "use": "Ask the agent to run stop-slop on a draft. For API calls, put SKILL.md in the system prompt; the reference files load when needed.",
+      "does": [
+        "Removes stock phrases, throat-clearing openers, adverbs, and business jargon.",
+        "Rewrites structural tells such as binary contrasts, dramatic fragments, and passive voice.",
+        "Scores a draft from 1 to 10 on directness, rhythm, trust, authenticity, and density, and revises below 35 of 50."
+      ],
+      "bestFor": "UI copy, READMEs, and prose that has to sound like a person wrote it."
+    }
   },
   {
     "id": "taste-skill",
@@ -4064,7 +4285,17 @@
     "compatibility": [
       "Claude Code",
       "Codex"
-    ]
+    ],
+    "usage": {
+      "install": "npx skills add https://github.com/Leonxlnx/taste-skill --skill \"design-taste-frontend\"",
+      "use": "Ask the agent to build or redesign a company site. It needs Node 22 or later and Chrome, Edge, or Chromium for its browser checks. As a Claude Code plugin: /plugin marketplace add Leonxlnx/taste-skill, then /plugin install taste-skill@taste-skill.",
+      "does": [
+        "Classifies the business, then deals a palette, a font pairing, and a hero layout for it.",
+        "Builds from one starter system with real photographs, icons, and interface fragments.",
+        "Renders the page in headless Chrome at several widths and holds the finish until its checks pass."
+      ],
+      "bestFor": "Marketing sites for a business or product, where you want a finished page that has passed its own browser checks."
+    }
   },
   {
     "id": "firefox-devtools-mcp",
@@ -4131,7 +4362,16 @@
     "cost": "Free",
     "compatibility": [
       "Claude Code"
-    ]
+    ],
+    "usage": {
+      "install": "/plugin marketplace add anthropics/skills",
+      "use": "Then /plugin install example-skills@anthropic-agent-skills or document-skills@anthropic-agent-skills, and mention the skill in a request, such as \"use the PDF skill to extract the form fields\".",
+      "does": [
+        "Example skills for documents (PDF, Word, PowerPoint, Excel), design, and development.",
+        "A template that shows how SKILL.md frontmatter, instructions, and reference files fit together."
+      ],
+      "bestFor": "Learning how to write your own skill, and working with office documents."
+    }
   },
   {
     "id": "agents-md",
@@ -4214,5 +4454,568 @@
     "compatibility": [
       "Codex"
     ]
+  },
+  {
+    "id": "disc-archive",
+    "title": "DISC archive",
+    "url": "https://discarchive.art/",
+    "category": "websites",
+    "subcategory": "Experimental",
+    "description": "An interactive archive of 16 reimagined CD jewel cases, rendered in real-time WebGL with liner notes for each pressing.",
+    "note": "Study how a physical object becomes the navigation: you turn a case over to inspect it, and the editorial notes carry the context.",
+    "tags": [
+      "3D",
+      "WebGL",
+      "Archive"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://discarchive.art/"
+  },
+  {
+    "id": "free-game",
+    "title": "FREE-GAME by Virgil Abloh",
+    "url": "https://free-game.virgilabloh.com/",
+    "category": "websites",
+    "subcategory": "Experimental",
+    "description": "A free resource for people starting a brand, laid out as a collage of notes, how-tos, and old desktop windows.",
+    "note": "Look at how the raw, scrapbook layout makes a reference guide feel personal instead of corporate.",
+    "tags": [
+      "Collage",
+      "Brutalist",
+      "Resources"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://free-game.virgilabloh.com/"
+  },
+  {
+    "id": "lusion",
+    "title": "Lusion",
+    "url": "https://lusion.co/",
+    "category": "websites",
+    "subcategory": "Studio",
+    "description": "A 3D and interactive web studio whose homepage opens on a real-time 3D scene.",
+    "note": "Study how the 3D scene carries the spectacle while the type and menu stay plain and readable.",
+    "tags": [
+      "3D",
+      "WebGL",
+      "Motion"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://lusion.co/"
+  },
+  {
+    "id": "obys",
+    "title": "Obys Agency",
+    "url": "https://obys.agency/",
+    "category": "websites",
+    "subcategory": "Studio",
+    "description": "A design studio site that leads with an intro sequence and a running list of its projects.",
+    "note": "Watch how the loading sequence and the project list set a pace before any case study opens.",
+    "tags": [
+      "Studio",
+      "Typography",
+      "Motion"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://obys.agency/"
+  },
+  {
+    "id": "nothing",
+    "title": "Nothing",
+    "url": "https://nothing.tech/",
+    "category": "websites",
+    "subcategory": "Product",
+    "description": "The store and product site for Nothing, a consumer electronics brand built around dot-matrix type and monochrome product photography.",
+    "note": "Study how one typographic idea carries a brand across very different products.",
+    "tags": [
+      "Product",
+      "Typography",
+      "E-commerce"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://nothing.tech/"
+  },
+  {
+    "id": "yale-school-of-art",
+    "title": "Yale School of Art",
+    "url": "https://art.yale.edu/",
+    "category": "websites",
+    "subcategory": "Editorial",
+    "description": "The Yale School of Art website: a deliberately raw page of serif text, a calendar, and the weather, edited by members of the school.",
+    "note": "A school site that ignores every template and still works. Notice what stays findable despite the anti-design look.",
+    "tags": [
+      "Brutalist",
+      "Education",
+      "Typography"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://art.yale.edu/"
+  },
+  {
+    "id": "seeing-theory",
+    "title": "Seeing Theory",
+    "url": "https://seeing-theory.brown.edu/",
+    "category": "websites",
+    "subcategory": "Explainer",
+    "description": "An interactive introduction to probability and statistics, with a chapter of hands-on visualizations for each topic.",
+    "note": "Each concept is something you can poke at before you read the formula. The site is now archived for reference.",
+    "tags": [
+      "Data visualization",
+      "Interaction",
+      "Education"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://seeing-theory.brown.edu/"
+  },
+  {
+    "id": "koalas-to-the-max",
+    "title": "Koalas to the Max",
+    "url": "https://www.koalastothemax.com/",
+    "category": "websites",
+    "subcategory": "Toys",
+    "description": "A single circle that splits into smaller circles as you hover until an image appears.",
+    "note": "The whole site is one interaction, repeated. Notice how little it needs to feel rewarding.",
+    "tags": [
+      "Interaction",
+      "D3",
+      "Toy"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://www.koalastothemax.com/"
+  },
+  {
+    "id": "ascii-cam",
+    "title": "ASCII Cam",
+    "url": "https://onehtmlpagechallenge.com/entries/ascii-cam.html",
+    "category": "websites",
+    "subcategory": "Toys",
+    "description": "A single HTML page that turns your camera feed into coloured ASCII characters.",
+    "note": "It asks for camera access. A good example of how far one self-contained page can go.",
+    "tags": [
+      "ASCII art",
+      "Camera",
+      "Toy"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://onehtmlpagechallenge.com/entries/ascii-cam.html"
+  },
+  {
+    "id": "marginalia-search",
+    "title": "Marginalia Search",
+    "url": "https://marginalia-search.com/",
+    "category": "websites",
+    "subcategory": "Discovery",
+    "description": "An independent search engine that favours non-commercial, text-heavy websites.",
+    "note": "Useful for finding personal and hobbyist sites that ordinary search buries.",
+    "tags": [
+      "Small web",
+      "Search",
+      "Independent"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://marginalia-search.com/"
+  },
+  {
+    "id": "32-bit-cafe",
+    "title": "32-Bit Cafe",
+    "url": "https://32bit.cafe/",
+    "category": "websites",
+    "subcategory": "Community",
+    "description": "A community for people building personal websites, with tutorials, resources, themes, and events.",
+    "note": "A good starting point for the personal web: the links and resources pages lead to many hand-made sites.",
+    "tags": [
+      "Small web",
+      "Community",
+      "Personal sites"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://32bit.cafe/"
+  },
+  {
+    "id": "indieweb-webring",
+    "title": "IndieWeb Webring",
+    "url": "https://indieweb.org/IndieWeb_Webring",
+    "category": "websites",
+    "subcategory": "Community",
+    "description": "A webring of personal sites in the IndieWeb community; follow it to a random member.",
+    "note": "Each hop lands on someone’s own site, so it doubles as a gallery of personal web design.",
+    "tags": [
+      "Small web",
+      "Webring",
+      "Personal sites"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://indieweb.org/IndieWeb_Webring"
+  },
+  {
+    "id": "josh-comeau",
+    "title": "Josh W. Comeau",
+    "url": "https://www.joshwcomeau.com/",
+    "category": "learning",
+    "subcategory": "Interface craft",
+    "description": "Articles and tutorials on CSS, React, and animation, with interactive demos built into the posts.",
+    "note": "Read a post for its demos: each one lets you change the values being explained and see the result.",
+    "tags": [
+      "CSS",
+      "Animation",
+      "Interaction"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://www.joshwcomeau.com/"
+  },
+  {
+    "id": "built-for-mars-ux-bites",
+    "title": "Built for Mars: UX Bites",
+    "url": "https://builtformars.com/ux-bites",
+    "category": "ui",
+    "subcategory": "Flows",
+    "description": "Short teardowns of UX details from live products, grouped by theme such as onboarding, churn, and checkout.",
+    "note": "Each bite isolates one decision. Use it to find a precedent for a specific moment in a flow.",
+    "tags": [
+      "UX",
+      "Onboarding",
+      "Teardowns"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://builtformars.com/ux-bites"
+  },
+  {
+    "id": "navbar-gallery",
+    "title": "Navbar Gallery",
+    "url": "https://www.navbar.gallery/",
+    "category": "ui",
+    "subcategory": "Navigation",
+    "description": "More than 600 navigation bars from live sites, captured on desktop and mobile with the menu open, filed by type and style.",
+    "note": "Compare the mobile captures: the open menu is where most navigation designs differ.",
+    "tags": [
+      "Navigation",
+      "Mega menu",
+      "Mobile"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://www.navbar.gallery/"
+  },
+  {
+    "id": "footer-design",
+    "title": "Footer",
+    "url": "https://www.footer.design/",
+    "category": "ui",
+    "subcategory": "Navigation",
+    "description": "A gallery of website footers you can sort by type and style.",
+    "note": "Footers are often an afterthought; this shows how much structure and character they can carry.",
+    "tags": [
+      "Footer",
+      "Navigation",
+      "Layout"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://www.footer.design/"
+  },
+  {
+    "id": "404s-design",
+    "title": "404s",
+    "url": "https://404s.design/",
+    "category": "ui",
+    "subcategory": "States & feedback",
+    "description": "A gallery of 404 error pages, browsable by style, interaction, and industry.",
+    "note": "Look for the ones that still help the visitor find a way back, not only the jokes.",
+    "tags": [
+      "Error pages",
+      "Empty states",
+      "Personality"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://404s.design/"
+  },
+  {
+    "id": "supahero",
+    "title": "Supahero",
+    "url": "https://supahero.io/",
+    "category": "ui",
+    "subcategory": "Heroes",
+    "description": "A library of website hero sections from live sites; it is now part of Screensdesign.",
+    "note": "Compare how each hero states what the product is within the first screen.",
+    "tags": [
+      "Hero",
+      "Landing page",
+      "Layout"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://supahero.io/"
+  },
+  {
+    "id": "mobbin-education",
+    "title": "Mobbin for students",
+    "url": "https://mobbin.com/education",
+    "category": "ui",
+    "subcategory": "Screen libraries",
+    "description": "Mobbin’s student plan: discounted access to a searchable library of real app screens and flows.",
+    "note": "The flows are the useful part: whole sequences such as sign-up or checkout, screen by screen.",
+    "tags": [
+      "Screens",
+      "Flows",
+      "Students"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://mobbin.com/education",
+    "cost": "Paid"
+  },
+  {
+    "id": "recent-design",
+    "title": "Recent",
+    "url": "https://recent.design/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "A design inspiration feed covering web, branding, motion, illustration, and posters, with a jobs board.",
+    "note": "Wider than most web galleries: use it when a project needs references from print and motion too.",
+    "tags": [
+      "Inspiration",
+      "Branding",
+      "Motion"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://recent.design/"
+  },
+  {
+    "id": "the-fwa",
+    "title": "The FWA",
+    "url": "https://thefwa.com/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "Digital design awards running since 2000, with daily winners chosen by a human jury.",
+    "note": "The archive is a record of ambitious, experimental web work over more than two decades.",
+    "tags": [
+      "Awards",
+      "Experimental",
+      "Interactive"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://thefwa.com/"
+  },
+  {
+    "id": "minimal-gallery",
+    "title": "Minimal Gallery",
+    "url": "https://minimal.gallery/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "Hand-picked modern website designs, added daily, alongside templates and tools.",
+    "note": "Filter by category, such as portfolio or personal, to narrow the gallery to your project.",
+    "tags": [
+      "Inspiration",
+      "Minimal",
+      "Portfolio"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://minimal.gallery/"
+  },
+  {
+    "id": "dead-simple-sites",
+    "title": "Dead Simple Sites",
+    "url": "https://deadsimplesites.com/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "A weekly gallery of minimal websites with no heavy animation or scroll-jacking.",
+    "note": "A useful counterweight when a project is drifting toward too much motion.",
+    "tags": [
+      "Minimal",
+      "Inspiration",
+      "Typography"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://deadsimplesites.com/"
+  },
+  {
+    "id": "siiimple",
+    "title": "Siiimple",
+    "url": "https://siiimple.com/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "Minimalist website examples curated since 2008, browsable by industry and site type.",
+    "note": "The industry filters, such as architecture or restaurants, make it good for client-specific references.",
+    "tags": [
+      "Minimal",
+      "Inspiration",
+      "Industry"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://siiimple.com/"
+  },
+  {
+    "id": "dark-design",
+    "title": "Dark",
+    "url": "https://www.dark.design/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "Hand-picked dark-themed websites, filterable by type.",
+    "note": "Study how each site keeps contrast and hierarchy on a dark ground.",
+    "tags": [
+      "Dark mode",
+      "Inspiration",
+      "Colour"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://www.dark.design/"
+  },
+  {
+    "id": "webzooo",
+    "title": "Webzooo",
+    "url": "https://webzooo.com/",
+    "category": "tools",
+    "subcategory": "Inspiration directories",
+    "description": "More than 4,000 websites organized by dominant colour, with each site’s palette, hex codes, and typography.",
+    "note": "Start from a colour you are committed to and see how real sites built around it.",
+    "tags": [
+      "Colour",
+      "Palette",
+      "Inspiration"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://webzooo.com/"
+  },
+  {
+    "id": "same-energy",
+    "title": "Same Energy",
+    "url": "https://same.energy/",
+    "category": "tools",
+    "subcategory": "Visual search",
+    "description": "A visual search engine: drop in an image to find others with a similar feel.",
+    "note": "Good for building a mood board from one reference image. It can limit results to CC-BY images you can reuse with attribution.",
+    "tags": [
+      "Mood board",
+      "Images",
+      "Search"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://same.energy/",
+    "cost": "Free"
+  },
+  {
+    "id": "react-bits",
+    "title": "React Bits",
+    "url": "https://reactbits.dev/",
+    "category": "tools",
+    "subcategory": "Component libraries",
+    "description": "Free, open-source animated React components for text, backgrounds, and micro-interactions that install as source you own.",
+    "note": "Treat it as a starting point: tune the values so the motion fits your interface instead of the demo.",
+    "tags": [
+      "React",
+      "Animation",
+      "Components"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://reactbits.dev/",
+    "cost": "Free"
+  },
+  {
+    "id": "threejs",
+    "title": "Three.js",
+    "url": "https://threejs.org/",
+    "category": "tools",
+    "subcategory": "3D & WebGL",
+    "description": "A JavaScript library for 3D graphics in the browser, with documentation, examples, and an editor.",
+    "note": "The examples page is the fastest way to see what is possible before choosing an approach.",
+    "tags": [
+      "3D",
+      "WebGL",
+      "JavaScript"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://threejs.org/",
+    "cost": "Free"
+  },
+  {
+    "id": "bear-blog",
+    "title": "Bear Blog",
+    "url": "https://bearblog.dev/",
+    "category": "tools",
+    "subcategory": "Publishing",
+    "description": "A privacy-first blogging platform with tiny pages and no trackers or ads.",
+    "note": "A model of how little a writing site needs. Useful for a personal blog that should load instantly.",
+    "tags": [
+      "Blogging",
+      "Minimal",
+      "Small web"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://bearblog.dev/"
+  },
+  {
+    "id": "nasa-image-library",
+    "title": "NASA Image and Video Library",
+    "url": "https://images.nasa.gov/",
+    "category": "assets",
+    "subcategory": "Images",
+    "description": "NASA’s searchable library of images and video, downloadable in several sizes with metadata.",
+    "note": "Check NASA’s media usage guidelines before using an image; most is not copyrighted, but logos and some third-party material are.",
+    "tags": [
+      "Space",
+      "Photography",
+      "Archive"
+    ],
+    "added": "2026-12-12",
+    "verified": "2026-12-12",
+    "origin": "bookmark",
+    "sourceUrl": "https://images.nasa.gov/",
+    "cost": "Free"
   }
 ]
