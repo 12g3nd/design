@@ -1,7 +1,7 @@
 ---
 title: Connect an agent
-summary: Add the MCP server, install the skill, or run the checker from any project.
-order: 8
+summary: Add the MCP server, install the skills, or run the checker from any project.
+order: 9
 ---
 
 Three ways to put this directory in front of an agent. They all read the same source, so pick whichever fits the tool.
@@ -41,15 +41,16 @@ Claude.ai and other clients that accept a remote connector URL can use the same 
 
 The guide pages are also exposed as resources, and the briefs as prompts.
 
-## Skill
+## Skills
 
-`sj-design` packages the taste, tells, workflow, and verification pages, with the rest as reference files. From any terminal:
+The `srihith` plugin turns this guide into skills an agent can run: set up a project, design a page, critique it, remove the tells, verify it, and ask how I would decide. Each skill carries the guide pages it needs as reference files. In Claude Code:
 
-```sh
-npx github:12g3nd/design skill install
+```text
+/plugin marketplace add 12g3nd/skills
+/plugin install srihith@12g3nd
 ```
 
-That writes the skill to `~/.claude/skills/sj-design` and `~/.agents/skills/sj-design`. To read it first, open [SKILL.md](../skill/SKILL.md).
+Then run `/srihith:set-up-design` once in a project. For Codex and other agents, see the [skills README](https://github.com/12g3nd/skills).
 
 ## Tells checker
 

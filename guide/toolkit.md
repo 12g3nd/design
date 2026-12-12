@@ -1,15 +1,16 @@
 ---
 title: Toolkit
 summary: The skills, connectors, and tools I reach for, and what each one is for.
-order: 7
+order: 8
 ---
 
 A directory entry is a pointer, not an installation. Install a skill or connect a server only when the task needs it.
 
 ## Design direction and critique
 
-- [Impeccable](ref:impeccable) is the primary design engine. Use its rolls (bolder, quieter, re-roll) to show directions, and its critique and audit passes before shipping.
-- [Hallmark](ref:hallmark) is for targeted critique and audits, or for building a new page that has to look designed. Use it alongside Impeccable, not as a second competing process.
+- My own `srihith` skills come first: `design-page`, `critique`, `detell`, and `verify-design` follow this guide, and where another skill disagrees with it, the guide wins.
+- [Impeccable](ref:impeccable) is an optional second opinion. Its rolls (bolder, quieter, re-roll) and its audit pass are useful when a direction needs pushing.
+- [Hallmark](ref:hallmark) is for a targeted audit when I name it. It is not a second competing process.
 - [Frontend Design](ref:frontend-design) gives a baseline for distinctive type and aesthetic direction.
 - [Emil Kowalski's UI skills](ref:emil-skills) cover motion and feel: finding animation opportunities, animating with purpose, mobile-native polish, Apple-style interaction.
 - [Taste Skill](ref:taste-skill) is an anti-slop checklist for frontend work.
@@ -41,6 +42,6 @@ A directory entry is a pointer, not an installation. Install a skill or connect 
 
 ## This directory as a tool
 
-- **Skill.** `sj-design` packages this guide for Claude Code and Codex. Download it from [skill/SKILL.md](../skill/SKILL.md).
+- **Skills.** The `srihith` plugin at [12g3nd/skills](https://github.com/12g3nd/skills) packages this guide as skills for Claude Code and Codex.
 - **MCP server.** `https://mcp.jarabana.com/mcp` exposes search, the guide, briefs, and the tells checker to any MCP client.
 - **CLI.** `npx github:12g3nd/design tells <path>` runs the tells checker on a project.

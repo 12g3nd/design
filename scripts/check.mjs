@@ -1,7 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { ROOT, readCatalogue } from './catalogue.mjs';
-import { guideOutputs } from './build.mjs';
+import { guideOutputs, hasSkillsRepo, skillsDir } from './build.mjs';
 import { compileRules, scanText, TEXT_EXTENSIONS } from './tells.mjs';
 
 async function filesUnder(dir) {
@@ -25,21 +25,25 @@ try {
   console.log(`Validated ${catalogue.resources.length} resources, ${catalogue.categories.length} categories, and ${catalogue.resources.filter(resource => resource.preview).length} preview files.`);
   console.log(counts.join(' | '));
 
-  // The guide renders, its links resolve, and the committed skill is current.
+  // The guide renders, its links resolve, and the skill references in the skills checkout are current.
   const guide = await guideOutputs(ROOT, catalogue);
-  const stale = [];
-  for (const [name, contents] of Object.entries(guide.skill)) {
-    let committed = '';
-    try { committed = await readFile(path.join(ROOT, 'skills', 'sj-design', name), 'utf8'); } catch {}
-    if (committed.replace(/\r\n/g, '\n') !== contents) stale.push(name);
+  if (await hasSkillsRepo(ROOT)) {
+    const stale = [];
+    for (const [name, contents] of Object.entries(guide.skill)) {
+      let committed = '';
+      try { committed = await readFile(path.join(skillsDir(ROOT), 'skills', 'design', name), 'utf8'); } catch {}
+      if (committed.replace(/\r\n/g, '\n') !== contents) stale.push(name);
+    }
+    if (stale.length) throw new Error(`The skill references in ${skillsDir(ROOT)} are out of date (${stale.join(', ')}). Run npm run build and commit them in the skills repo.`);
+    console.log(`Validated ${guide.pages.length} guide pages, ${guide.rules.length} tells rules, and ${Object.keys(guide.skill).length} skill reference files.`);
+  } else {
+    console.log(`Validated ${guide.pages.length} guide pages and ${guide.rules.length} tells rules. No skills checkout at ${skillsDir(ROOT)}, so the skill references were not compared.`);
   }
-  if (stale.length) throw new Error(`skills/sj-design is out of date (${stale.join(', ')}). Run npm run build and commit the result.`);
-  console.log(`Validated ${guide.pages.length} guide pages, ${guide.rules.length} tells rules, and the committed sj-design skill.`);
 
   // The directory must pass its own checker.
   const rules = compileRules(guide.rules);
   const scanned = [];
-  for (const dir of ['src', 'guide', 'data', 'docs', 'scripts', 'bin', 'skills', 'mcp/src']) {
+  for (const dir of ['src', 'guide', 'data', 'docs', 'scripts', 'bin', 'mcp/src']) {
     for (const file of await filesUnder(path.join(ROOT, dir)).catch(() => [])) {
       const ext = (file.toLowerCase().match(/\.([a-z0-9]+)$/) || [])[1];
       if (ext && TEXT_EXTENSIONS.has(ext)) scanned.push(file);

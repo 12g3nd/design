@@ -1,7 +1,7 @@
 ---
 title: Working with agents
 summary: The rules I use for Claude Code, Codex, and other agents on real projects.
-order: 4
+order: 5
 ---
 
 These rules come from running several agents across long projects. Their purpose is fewer surprises, less re-explaining, and no lost work.

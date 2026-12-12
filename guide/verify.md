@@ -1,7 +1,7 @@
 ---
 title: Verify
 summary: What has to be true before a design change counts as done.
-order: 5
+order: 6
 ---
 
 Done means I could open it right now and not find the problem myself.

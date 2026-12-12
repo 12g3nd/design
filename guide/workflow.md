@@ -1,7 +1,7 @@
 ---
 title: Workflow
 summary: How a design job moves from a vague idea to a shipped page, and who decides at each step.
-order: 3
+order: 4
 ---
 
 This is the loop I keep coming back to for anything visual. Skip a step only when I say so.
@@ -36,7 +36,7 @@ Only after I approve a direction does it go into the real route ("build it into 
 
 ## 5. Audit, then verify
 
-Run the critique and audit passes (Impeccable critique and audit, Hallmark audit when useful) and the tells checker. Fix what they find. Then verify the real behaviour, as described in [Verify](verify.html).
+Run the critique and detell passes (`/srihith:critique` and `/srihith:detell`, with Impeccable or Hallmark audits as a second opinion when useful) and the tells checker. Fix what they find. Then verify the real behaviour, as described in [Verify](verify.html).
 
 ## 6. Ship
 

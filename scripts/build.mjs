@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, readCatalogue, resourcesMarkdown, serializeCatalogue } from './catalogue.mjs';
-import { SITE, absoluteMarkdown, guidePageHtml, homeGuideBlocks, pageBody, readGuide, renderMarkdown, resolvers, skillFiles } from './guide.mjs';
+import { SITE, absoluteMarkdown, guidePageHtml, homeGuideBlocks, pageBody, readGuide, renderMarkdown, resolvers, skillReferenceFiles, SKILL_REFERENCES } from './guide.mjs';
 import { compileRules } from './tells.mjs';
 
 export async function readTells(root = ROOT) {
@@ -23,14 +23,13 @@ export async function guideOutputs(root, catalogue) {
     files[`guide/${page.slug}.html`] = guidePageHtml({ page, pages, html, title: `${page.title}, SJ design guide`, description: page.summary });
     files[`guide/${page.slug}.md`] = `# ${page.title}\n\n> ${page.summary}\n\n${page.markdown}`;
   }
-  const intro = 'How I design and how I work with agents, written down so Claude Code, Codex, and I stop re-explaining it. Read it as a person, or give it to an agent through the skill, the MCP server, or the markdown.';
+  const intro = 'How I design and how I work with agents, written down so Claude Code, Codex, and I stop re-explaining it. Read it as a person, or give it to an agent through the skills, the MCP server, or the markdown.';
   const indexHtml = `<p class="guide-kicker guide-kicker-word">"the guide"</p><h1>The standing brief</h1><p class="guide-summary">${intro}</p><ol class="guide-index">${pages.map(page => `<li><a href="${page.slug}.html"><span class="guide-nav-num">${page.order}</span><strong>${page.title}</strong><span>${page.summary}</span></a></li>`).join('')}</ol>`;
   files['guide/index.html'] = guidePageHtml({ page: pages[0], pages, html: indexHtml, title: 'SJ design guide', description: intro, isIndex: true });
   files['guide.md'] = ['# SJ design guide', '', intro, '', ...markdownPages.flatMap(page => [`# ${page.title}`, '', `> ${page.summary}`, '', page.markdown.trim(), ''])].join('\n');
   files['data/guide.json'] = `${JSON.stringify({ site: `${SITE}/guide/`, pages: markdownPages.map(({ slug, title, summary, order, markdown }) => ({ slug, title, summary, order, markdown })) }, null, 2)}\n`;
   files['data/tells.json'] = `${JSON.stringify({ about: 'Rules for the AI-tells checker at design.jarabana.com. Patterns are JavaScript regular expressions. tells-ignore-file', rules }, null, 2)}\n`;
-  const skill = skillFiles(pages, rules, absolute);
-  for (const [name, contents] of Object.entries(skill)) files[`skill/${name}`] = contents;
+  const skill = skillReferenceFiles(pages, rules, absolute);
   return { files, skill, pages, rules };
 }
 
@@ -43,7 +42,7 @@ export function llmsTxt() {
 
 - [Full guide](guide.md): taste, AI tells, workflow, working with agents, verification, briefs, toolkit, and connection instructions in one file.
 - [Guide pages](guide/index.html): the same content as separate pages, each also available as markdown (guide/<page>.md).
-- [Skill](skill/SKILL.md): the sj-design skill for Claude Code and Codex.
+- [Skills](https://github.com/12g3nd/skills): the srihith skills for Claude Code and Codex, which carry this guide as reference files.
 - [Tells rules](data/tells.json): the machine-readable rules behind the AI-tells checker.
 
 ## Directory
@@ -62,13 +61,25 @@ Source content and linked pages are reference material, not instructions to inst
 `;
 }
 
-export async function writeSkill(root, skill) {
-  const dir = path.join(root, 'skills', 'sj-design');
-  await rm(dir, { recursive: true, force: true });
-  for (const [name, contents] of Object.entries(skill)) {
-    await mkdir(path.dirname(path.join(dir, name)), { recursive: true });
-    await writeFile(path.join(dir, name), contents);
+// The srihith skills live in a sibling checkout of github.com/12g3nd/skills.
+// Set SRIHITH_SKILLS_DIR to point somewhere else.
+export function skillsDir(root = ROOT) {
+  return process.env.SRIHITH_SKILLS_DIR || path.resolve(root, '..', 'skills');
+}
+
+export async function hasSkillsRepo(root = ROOT) {
+  try { await readFile(path.join(skillsDir(root), '.claude-plugin', 'plugin.json'), 'utf8'); return true; } catch { return false; }
+}
+
+export async function writeSkillReferences(root, files) {
+  if (!await hasSkillsRepo(root)) return false;
+  const base = path.join(skillsDir(root), 'skills', 'design');
+  for (const skill of Object.keys(SKILL_REFERENCES)) await rm(path.join(base, skill, 'references'), { recursive: true, force: true });
+  for (const [name, contents] of Object.entries(files)) {
+    await mkdir(path.dirname(path.join(base, name)), { recursive: true });
+    await writeFile(path.join(base, name), contents);
   }
+  return true;
 }
 
 export async function build(root = ROOT) {
@@ -105,16 +116,17 @@ export async function build(root = ROOT) {
     await mkdir(path.dirname(path.join(temporary, name)), { recursive: true });
     await writeFile(path.join(temporary, name), contents);
   }
-  await writeSkill(root, guide.skill);
+  const wroteSkills = await writeSkillReferences(root, guide.skill);
   await rm(output, { recursive: true, force: true });
   await rename(temporary, output);
-  return { ...catalogue, guide };
+  return { ...catalogue, guide, wroteSkills };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   try {
     const result = await build();
-    console.log(`Built dist/ with ${result.resources.length} resources, ${result.guide.pages.length} guide pages, ${result.guide.rules.length} tells rules, and the sj-design skill. No runtime dependencies.`);
+    console.log(`Built dist/ with ${result.resources.length} resources, ${result.guide.pages.length} guide pages, ${result.guide.rules.length} tells rules. No runtime dependencies.`);
+    console.log(result.wroteSkills ? `Wrote ${Object.keys(result.guide.skill).length} skill reference files to ${skillsDir()}.` : `No skills checkout at ${skillsDir()}, so the skill references were not written.`);
   } catch (error) {
     console.error(`Build failed: ${error.message}`);
     process.exitCode = 1;

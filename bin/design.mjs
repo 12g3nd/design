@@ -2,10 +2,8 @@
 // design: the command-line side of design.jarabana.com.
 //   design tells [paths…]   scan files for AI tells
 //   design guide [topic]    print a guide page
-//   design skill install    install the sj-design skill for Claude Code and Codex
 
-import { cp, readFile, readdir, rm, stat } from 'node:fs/promises';
-import os from 'node:os';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TEXT_EXTENSIONS, compileRules, scanText, summarize } from '../scripts/tells.mjs';
@@ -24,8 +22,6 @@ function usage() {
 Usage
   design tells [paths…] [--json] [--errors-only] [--ignore <text>]
   design guide [topic]
-  design skill install
-  design skill print
 
 Examples
   npx github:12g3nd/design tells .
@@ -106,24 +102,8 @@ async function guide(args) {
   return 0;
 }
 
-async function skill(args) {
-  const source = path.join(ROOT, 'skills', 'sj-design', 'SKILL.md');
-  const contents = await readFile(source, 'utf8');
-  if (args[0] === 'print') { console.log(contents); return 0; }
-  if (args[0] !== 'install') { usage(); return 1; }
-  const homes = [path.join(os.homedir(), '.claude', 'skills', 'sj-design'), path.join(os.homedir(), '.agents', 'skills', 'sj-design')];
-  const sourceDir = path.dirname(source);
-  for (const home of homes) {
-    // Replace only this skill's own folder, so a reinstall drops stale reference files.
-    await rm(home, { recursive: true, force: true });
-    await cp(sourceDir, home, { recursive: true });
-    console.log(`Installed ${home}`);
-  }
-  return 0;
-}
-
 const [command, ...rest] = process.argv.slice(2);
-const commands = { tells, guide, skill };
+const commands = { tells, guide };
 try {
   if (!commands[command]) { usage(); process.exitCode = command && !['help', '--help', '-h'].includes(command) ? 1 : 0; }
   else process.exitCode = await commands[command](rest);

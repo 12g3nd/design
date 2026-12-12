@@ -5,7 +5,7 @@ SJ's design reference directory and standing design brief for coding agents, pub
 - **Directory.** Websites, UI patterns, skills, MCP servers, tools, type, visual references, and learning material, each with a note on what to study.
 - **Guide.** How SJ designs and works with agents: taste, AI tells, workflow, verification, briefs, toolkit. Source in `guide/`.
 - **MCP server.** `https://mcp.jarabana.com/mcp`, read-only Streamable HTTP. Search the directory, read the guide, get briefs, check text for AI tells.
-- **Skill.** `sj-design`, generated from the guide. Install with `npx github:12g3nd/design skill install`.
+- **Skills.** The `srihith` plugin at [12g3nd/skills](https://github.com/12g3nd/skills). Its reference files are generated from this guide by `npm run build`.
 - **Tells checker.** `npx github:12g3nd/design tells <path>` scans a project for AI tells.
 
 Connection instructions: [guide/connect.md](guide/connect.md).

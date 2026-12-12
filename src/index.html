@@ -22,7 +22,7 @@
       <a class="logo draws" href="./"><span data-mark="logo"></span><span>jarabana’s design directory</span></a>
       <a class="sec draws" href="#directory"><span data-mark="directory"></span><span>Directory</span></a>
       <a class="sec draws" href="guide/"><span data-mark="guide"></span><span>Guide</span></a>
-      <a class="sec draws" href="skill/SKILL.md"><span data-mark="skill"></span><span>Skill</span></a>
+      <a class="sec draws" href="https://github.com/12g3nd/skills"><span data-mark="skill"></span><span>Skills</span></a>
       <a class="sec draws" href="guide/connect.html"><span data-mark="connect"></span><span>Connect</span></a>
       <button class="pack-trigger draws" id="pack-open"><span data-mark="pack"></span><span class="pack-label">Reference pack</span><span class="pack-count" id="pack-count">0</span></button>
       <div class="views" role="group" aria-label="Layout of the featured references"><button data-view="wave" aria-pressed="true">Wave</button><button data-view="shelf" aria-pressed="false">Shelf</button></div>
@@ -71,7 +71,7 @@
 
     <section class="guide" id="guide" aria-labelledby="guide-title">
       <div class="g-top">
-        <p>Below is the brief I give every agent that touches my interfaces. It started as answers to the same corrections I kept typing. It is public, it is the same text the skill and the MCP serve, and it is meant to be copied. If a page you made fails it, the page looks generated: fix the page, not the rule.</p>
+        <p>Below is the brief I give every agent that touches my interfaces. It started as answers to the same corrections I kept typing. It is public, it is the same text the skills and the MCP serve, and it is meant to be copied. If a page you made fails it, the page looks generated: fix the page, not the rule.</p>
         <div class="toc"><h3>From A to Z (table of contents)</h3><ol><!-- build:guide-toc --></ol></div>
       </div>
       <h2 class="brush" id="guide-title"><a href="guide/">"the guide"</a></h2>
@@ -80,7 +80,7 @@
       <ol class="steps"><!-- build:workflow-steps --></ol>
       <div class="win w1" id="connect"><div class="bar"><span>connect.txt</span><span aria-hidden="true"><i></i><i></i><i></i></span></div><div class="body">
         <p>Give your agent the directory and the guide:</p><code>claude mcp add --transport http --scope user design https://mcp.jarabana.com/mcp</code>
-        <p>Install the skill:</p><code>npx github:12g3nd/design skill install</code>
+        <p>Install the skills, in Claude Code:</p><code>/plugin marketplace add 12g3nd/skills</code>
         <p>Or read it all flat at <a href="llms.txt">llms.txt</a>. More in <a href="guide/connect.html">Connect</a>.</p></div></div>
       <div class="win red w2"><div class="bar"><span>"tells"</span><span aria-hidden="true"><i></i><i></i><i></i></span></div><div class="body">
         <p><!-- build:tells-count --> marks that give a page away</p>

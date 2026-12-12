@@ -1,10 +1,10 @@
 ---
 title: Briefs
 summary: Prompts I reuse to start design work with an agent. Fill in the brackets.
-order: 6
+order: 7
 ---
 
-Each brief assumes the agent can read this guide, through the skill, the MCP server, or the URL. Paste one, fill in the brackets, and attach screenshots or references.
+Each brief assumes the agent can read this guide, through the skills, the MCP server, or the URL. Paste one, fill in the brackets, and attach screenshots or references.
 
 ## Redesign a page into its own world
 

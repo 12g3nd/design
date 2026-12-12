@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { compileRules, scanText, classify } from './tells.mjs';
-import { parsePage, renderMarkdown, resolvers, skillFiles } from './guide.mjs';
+import { parsePage, renderMarkdown, resolvers, skillReferenceFiles, SKILL_REFERENCES } from './guide.mjs';
 
 const { rules } = JSON.parse(await readFile(new URL('../data/tells.json', import.meta.url), 'utf8'));
 const compiled = compileRules(rules);
@@ -79,13 +79,14 @@ test('guide markdown renders safely and resolves directory references', () => {
   assert.doesNotMatch(renderMarkdown('<script>alert(1)</script>'), /<script>/);
 });
 
-test('guide pages need frontmatter and the skill carries the core pages', () => {
+test('guide pages need frontmatter and each skill gets its reference pages', () => {
   assert.throws(() => parsePage('no frontmatter', 'x'), /frontmatter/);
-  const page = slug => parsePage(`---\ntitle: ${slug}\nsummary: About ${slug}.\norder: ${['taste', 'tells', 'workflow', 'verify', 'agents'].indexOf(slug) + 1}\n---\n\n## Part\n\nText.\n`, slug);
-  const pages = ['taste', 'tells', 'workflow', 'verify', 'agents'].map(page);
-  const files = skillFiles(pages, rules, resolvers([]).absolute);
-  assert.match(files['SKILL.md'], /^---\nname: sj-design\ndescription: /);
-  assert.match(files['SKILL.md'], /### Part/);
-  assert.match(files['SKILL.md'], /Checked automatically/);
-  assert.ok(files['references/agents.md']);
+  const slugs = [...new Set(Object.values(SKILL_REFERENCES).flat())];
+  const pages = slugs.map((slug, index) => parsePage(`---\ntitle: ${slug}\nsummary: About ${slug}.\norder: ${index + 1}\n---\n\n## Part\n\nText.\n`, slug));
+  const files = skillReferenceFiles(pages, rules, resolvers([]).absolute);
+  assert.match(files['detell/references/tells.md'], /^<!-- tells-ignore-file/);
+  assert.match(files['detell/references/tells.md'], /Checked automatically/);
+  assert.match(files['critique/references/floor.md'], /Checked rules/);
+  assert.ok(files['ask-srihith/references/agents.md']);
+  assert.throws(() => skillReferenceFiles(pages.filter(page => page.slug !== 'floor'), rules, resolvers([]).absolute), /needs guide\/floor\.md/);
 });

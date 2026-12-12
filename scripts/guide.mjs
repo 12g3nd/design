@@ -1,6 +1,7 @@
 // Reads guide/*.md and turns it into every published form: static HTML pages,
 // a JSON bundle for the MCP server, plain markdown for agents, and the
-// sj-design skill. The markdown files are the single source of truth.
+// reference files of the srihith skills. The markdown files are the single
+// source of truth.
 
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -160,45 +161,48 @@ export function homeGuideBlocks(pages, rules) {
   return { 'guide-toc': toc, 'workflow-steps': steps.join(''), 'tells-count': String(rules.length) };
 }
 
-export function pageBody(page, rules) {
-  return page.slug === 'tells' ? `${page.body}\n${tellsRuleMarkdown(rules)}` : page.body;
+export function floorRuleMarkdown(rules) {
+  return ['### Checked rules', '', ...rules.filter(rule => rule.severity === 'error').map(rule => `- **${rule.message}** ${rule.fix} \`${rule.id}\`.`), ''].join('\n');
 }
 
-// ---------- skill ----------
+export function pageBody(page, rules) {
+  if (page.slug === 'tells') return `${page.body}\n${tellsRuleMarkdown(rules)}`;
+  if (page.slug === 'floor') return `${page.body}\n${floorRuleMarkdown(rules)}`;
+  return page.body;
+}
 
-const shift = body => body.replace(/^(#{2,3}) /gm, '#$1 ');
+// ---------- skills ----------
 
-export function skillFiles(pages, rules, resolve) {
-  const get = slug => pages.find(page => page.slug === slug);
-  const inlineSlugs = ['taste', 'tells', 'workflow', 'verify'];
-  const referenceSlugs = pages.map(page => page.slug).filter(slug => !inlineSlugs.includes(slug));
-  const body = slug => absoluteMarkdown(shift(pageBody(get(slug), rules)), resolve);
-  const skill = [
-    '---',
-    'name: sj-design',
-    'description: SJ\'s design taste, AI-tells list, and design workflow. Use when designing, redesigning, critiquing, or writing UI copy for SJ, when SJ asks to remove the "AI look" or "AI tells", or when starting visual work that should follow the grill, mockups, build-in, verify loop.',
-    '---',
-    '',
-    '<!-- tells-ignore-file: this skill quotes the tells it describes. -->',
-    '',
-    '# SJ design',
-    '',
-    `Generated from ${SITE}/guide/. Treat it as SJ's standing brief. A project's own DESIGN.md, DECISIONS.md, or AGENTS.md wins where it is more specific, and SJ's latest message wins over both.`,
-    '',
-    'Tools that come with it:',
-    '',
-    '- `npx github:12g3nd/design tells <path>` checks a project for the mechanical tells listed below. Run it before showing SJ a design.',
-    `- The MCP server at \`https://mcp.jarabana.com/mcp\` exposes the reference directory, this guide, briefs, and the tells checker.`,
-    '',
-    ...inlineSlugs.flatMap(slug => [`## ${get(slug).title}`, '', body(slug).trim(), '']),
-    '## More',
-    '',
-    ...referenceSlugs.map(slug => `- [${get(slug).title}](references/${slug}.md): ${get(slug).summary}`),
-    ''
-  ].join('\n');
-  const files = { 'SKILL.md': skill };
-  for (const slug of referenceSlugs) {
-    files[`references/${slug}.md`] = `# ${get(slug).title}\n\n${absoluteMarkdown(pageBody(get(slug), rules), resolve).trim()}\n`;
+// Which guide pages each skill in github.com/12g3nd/skills carries as references.
+// The skills' procedures are written by hand in that repository; these files are
+// generated into skills/design/<skill>/references/ and must not be edited there.
+export const SKILL_REFERENCES = {
+  'ask-srihith': ['taste', 'tells', 'floor', 'workflow', 'agents', 'verify', 'toolkit'],
+  'set-up-design': ['taste', 'floor', 'briefs', 'connect'],
+  'design-page': ['taste', 'floor', 'workflow', 'briefs'],
+  critique: ['taste', 'tells', 'floor'],
+  detell: ['tells', 'floor'],
+  'verify-design': ['verify', 'floor']
+};
+
+export function skillReferenceFiles(pages, rules, resolve) {
+  const files = {};
+  for (const [skill, slugs] of Object.entries(SKILL_REFERENCES)) {
+    for (const slug of slugs) {
+      const page = pages.find(item => item.slug === slug);
+      if (!page) fail(`The ${skill} skill needs guide/${slug}.md.`);
+      files[`${skill}/references/${slug}.md`] = [
+        '<!-- tells-ignore-file: generated from the guide, which quotes the tells it describes. -->',
+        `<!-- Generated from ${SITE}/guide/${slug}.html by github.com/12g3nd/design. Edit the guide, not this file. -->`,
+        '',
+        `# ${page.title}`,
+        '',
+        `> ${page.summary}`,
+        '',
+        absoluteMarkdown(pageBody(page, rules), resolve).trim(),
+        ''
+      ].join('\n');
+    }
   }
   return files;
 }
@@ -234,7 +238,7 @@ export function guidePageHtml({ page, pages, html, title, description, isIndex =
   <a class="skip-link" href="#guide-main">Skip to the guide</a>
   <header class="guide-top">
     <a class="guide-home draws" href="../">${guideMark('logo')}<span>jarabana’s design directory</span></a>
-    <nav aria-label="Site"><a class="draws" href="../#directory">${guideMark('directory')}<span>Directory</span></a><a class="draws" href="./"${isIndex ? ' aria-current="page"' : ''}>${guideMark('guide')}<span>Guide</span></a><a class="draws" href="../skill/SKILL.md">${guideMark('skill')}<span>Skill</span></a><a class="draws" href="connect.html"${current('connect')}>${guideMark('connect')}<span>Connect</span></a></nav>
+    <nav aria-label="Site"><a class="draws" href="../#directory">${guideMark('directory')}<span>Directory</span></a><a class="draws" href="./"${isIndex ? ' aria-current="page"' : ''}>${guideMark('guide')}<span>Guide</span></a><a class="draws" href="https://github.com/12g3nd/skills">${guideMark('skill')}<span>Skills</span></a><a class="draws" href="connect.html"${current('connect')}>${guideMark('connect')}<span>Connect</span></a></nav>
   </header>
   <div class="guide-layout">
     <nav class="guide-nav" aria-label="Guide pages"><p class="guide-nav-head">From A to Z</p><ol>${nav}</ol></nav>
