@@ -2,7 +2,7 @@ import { cp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT, readCatalogue, resourcesMarkdown, serializeCatalogue } from './catalogue.mjs';
-import { SITE, absoluteMarkdown, guidePageHtml, pageBody, readGuide, renderMarkdown, resolvers, skillFiles } from './guide.mjs';
+import { SITE, absoluteMarkdown, guidePageHtml, homeGuideBlocks, pageBody, readGuide, renderMarkdown, resolvers, skillFiles } from './guide.mjs';
 import { compileRules } from './tells.mjs';
 
 export async function readTells(root = ROOT) {
@@ -19,12 +19,12 @@ export async function guideOutputs(root, catalogue) {
   const files = {};
   const markdownPages = pages.map(page => ({ ...page, markdown: absoluteMarkdown(pageBody(page, rules), absolute) }));
   for (const page of markdownPages) {
-    const html = `<p class="guide-kicker">${String(page.order).padStart(2, '0')}</p><h1>${page.title}</h1><p class="guide-summary">${page.summary}</p>\n${renderMarkdown(pageBody(page, rules), site)}`;
+    const html = `<p class="guide-kicker">${page.order}</p><h1>${page.title}</h1><p class="guide-summary">${page.summary}</p>\n${renderMarkdown(pageBody(page, rules), site)}`;
     files[`guide/${page.slug}.html`] = guidePageHtml({ page, pages, html, title: `${page.title}, SJ design guide`, description: page.summary });
     files[`guide/${page.slug}.md`] = `# ${page.title}\n\n> ${page.summary}\n\n${page.markdown}`;
   }
   const intro = 'How I design and how I work with agents, written down so Claude Code, Codex, and I stop re-explaining it. Read it as a person, or give it to an agent through the skill, the MCP server, or the markdown.';
-  const indexHtml = `<p class="guide-kicker">Guide</p><h1>The standing brief</h1><p class="guide-summary">${intro}</p><ol class="guide-index">${pages.map(page => `<li><a href="${page.slug}.html"><span class="guide-nav-num">${String(page.order).padStart(2, '0')}</span><strong>${page.title}</strong><span>${page.summary}</span></a></li>`).join('')}</ol>`;
+  const indexHtml = `<p class="guide-kicker guide-kicker-word">"the guide"</p><h1>The standing brief</h1><p class="guide-summary">${intro}</p><ol class="guide-index">${pages.map(page => `<li><a href="${page.slug}.html"><span class="guide-nav-num">${page.order}</span><strong>${page.title}</strong><span>${page.summary}</span></a></li>`).join('')}</ol>`;
   files['guide/index.html'] = guidePageHtml({ page: pages[0], pages, html: indexHtml, title: 'SJ design guide', description: intro, isIndex: true });
   files['guide.md'] = ['# SJ design guide', '', intro, '', ...markdownPages.flatMap(page => [`# ${page.title}`, '', `> ${page.summary}`, '', page.markdown.trim(), ''])].join('\n');
   files['data/guide.json'] = `${JSON.stringify({ site: `${SITE}/guide/`, pages: markdownPages.map(({ slug, title, summary, order, markdown }) => ({ slug, title, summary, order, markdown })) }, null, 2)}\n`;
@@ -81,6 +81,14 @@ export async function build(root = ROOT) {
   await mkdir(temporary, { recursive: true });
   await cp(path.join(root, 'src'), temporary, { recursive: true, filter: source => !source.endsWith('guide.css') });
   await cp(path.join(root, 'public'), temporary, { recursive: true });
+  const home = path.join(temporary, 'index.html');
+  const blocks = homeGuideBlocks(guide.pages, guide.rules);
+  let homeHtml = await readFile(home, 'utf8');
+  for (const [name, html] of Object.entries(blocks)) {
+    if (!homeHtml.includes(`<!-- build:${name} -->`)) throw new Error(`src/index.html is missing the build:${name} marker.`);
+    homeHtml = homeHtml.replace(`<!-- build:${name} -->`, html);
+  }
+  await writeFile(home, homeHtml);
   await mkdir(path.join(temporary, 'data'), { recursive: true });
   const json = value => `${JSON.stringify(value, null, 2)}\n`;
   const exports = {

@@ -1,27 +1,9 @@
 [
-  {
-    "file": "newsreader-roman.woff2",
-    "bytes": 58084,
-    "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9VfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBAbNJYQ.woff2"
-  },
-  {
-    "file": "newsreader-italic.woff2",
-    "bytes": 64520,
-    "url": "https://fonts.gstatic.com/s/newsreader/v26/cY9XfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLFYYzbA.woff2"
-  },
-  {
-    "file": "public-sans.woff2",
-    "bytes": 26832,
-    "url": "https://fonts.gstatic.com/s/publicsans/v21/ijwRs572Xtc6ZYQws9YVwnNGfJ4.woff2"
-  },
-  {
-    "file": "Newsreader-OFL.txt",
-    "bytes": 4394,
-    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/newsreader/OFL.txt"
-  },
-  {
-    "file": "PublicSans-OFL.txt",
-    "bytes": 4390,
-    "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/publicsans/OFL.txt"
-  }
+  { "file": "switzer-300.woff2", "bytes": 17932, "license": "ITF Free Font License, https://www.fontshare.com/licenses/itf-ffl", "url": "https://cdn.fontshare.com/wf/EW5HJEX6O4L64XUWQA2XU7Q6BZ3B4JA4/ZWUP4SQYHHMMSS5LFHFFBX6DXL7C3DTU/H5EOHLIZH5K7IZK6SGYJI75L4KV6FUO7.woff2" },
+  { "file": "switzer-400.woff2", "bytes": 16728, "license": "ITF Free Font License, https://www.fontshare.com/licenses/itf-ffl", "url": "https://cdn.fontshare.com/wf/BLNB4FAQFNK56DWWNF7PMGTCOTZHOEII/ST3WKSSDMBK2MIQQO3MAVYWLF4FTOLFV/6IN5WOLRCYP4G4MOCOHOMXNON6Q7MDAR.woff2" },
+  { "file": "switzer-500.woff2", "bytes": 19564, "license": "ITF Free Font License, https://www.fontshare.com/licenses/itf-ffl", "url": "https://cdn.fontshare.com/wf/OYB4CXKJQXKTNSLJMTDQOIVUL2V5EL7S/WYO2P7DQVV5RNXGMCUO2HL4RJP4VFUAS/6XPIMU23OJVRY676OG5YVJMWEHWICATX.woff2" },
+  { "file": "geist-mono.woff2", "bytes": 23156, "license": "SIL Open Font License 1.1, GeistMono-OFL.txt", "url": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmhHijks9bA.woff2" },
+  { "file": "permanent-marker.woff2", "bytes": 29564, "license": "Apache License 2.0, PermanentMarker-LICENSE.txt", "url": "https://fonts.gstatic.com/s/permanentmarker/v16/Fh4uPib9Iyv2ucM6pGQMWimMp004La2Cfw.woff2" },
+  { "file": "GeistMono-OFL.txt", "bytes": 4387, "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/geistmono/OFL.txt" },
+  { "file": "PermanentMarker-LICENSE.txt", "bytes": 11358, "url": "https://raw.githubusercontent.com/google/fonts/main/apache/permanentmarker/LICENSE.txt" }
 ]

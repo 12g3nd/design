@@ -10,4 +10,8 @@ Only the initial viewport is retained; these files are not full-page archives. P
 
 ## Fonts
 
-Newsreader (normal and italic, weight range 200–800) and Public Sans (normal, 100–900) are hosted locally as Latin-subset variable WOFF2 files. Sources are official Google Fonts binaries. The exact source URLs and file sizes are listed in `fonts/sources.json`. Both font license files are included beside the binaries.
+Hosted locally as Latin WOFF2 files, with exact source URLs and sizes in `fonts/sources.json`:
+
+- Switzer (300, 400, 500) by the Indian Type Foundry, from Fontshare, under the ITF Free Font License.
+- Geist Mono (variable, Latin subset) from Google Fonts, under the SIL Open Font License; license file beside it.
+- Permanent Marker from Google Fonts, under the Apache License 2.0; license file beside it.

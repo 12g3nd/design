@@ -141,6 +141,25 @@ export function tellsRuleMarkdown(rules) {
 }
 
 // The tells page gains the generated rule list everywhere it is published.
+// The guide's table of contents, the workflow steps, and the tells count, for the home page.
+export function homeGuideBlocks(pages, rules) {
+  const toLocal = target => {
+    if (/^[a-z0-9-]+\.html$/.test(target)) return `guide/${target}`;
+    if (target.startsWith('ref:')) return `./?entry=${encodeURIComponent(target.slice(4))}`;
+    return /^https?:\/\//.test(target) ? target : null;
+  };
+  const toc = pages.map(page => `<li><a href="guide/${page.slug}.html">${escapeHtml(page.title)}</a></li>`).join('');
+  const workflow = pages.find(page => page.slug === 'workflow');
+  const steps = [];
+  if (workflow) {
+    for (const [, num, title, rest] of workflow.body.matchAll(/^## (\d+)\. (.+)\n+([\s\S]*?)(?=\n## |$)/gm)) {
+      const first = rest.split(/\n\s*\n/).find(block => block.trim() && !/^[-*\d]/.test(block.trim())) || '';
+      steps.push(`<li><span class="num" aria-hidden="true">${num}</span><div><h3><a href="guide/workflow.html">${inline(title, toLocal)}</a></h3><p>${inline(first.replace(/\n/g, ' ').trim(), toLocal)}</p></div></li>`);
+    }
+  }
+  return { 'guide-toc': toc, 'workflow-steps': steps.join(''), 'tells-count': String(rules.length) };
+}
+
 export function pageBody(page, rules) {
   return page.slug === 'tells' ? `${page.body}\n${tellsRuleMarkdown(rules)}` : page.body;
 }
@@ -186,34 +205,46 @@ export function skillFiles(pages, rules, resolve) {
 
 // ---------- static pages ----------
 
+const guideMarks = {
+  logo: '<circle cx="12" cy="12" r="5.5"/><path d="M12 2v20M2 12h20"/>',
+  directory: '<path d="M7 2v5H2M17 2v5h5M7 22v-5H2M17 22v-5h5"/><rect x="9.5" y="9.5" width="5" height="5"/>',
+  guide: '<path d="M19 4h-9a4 4 0 0 0 0 8h4"/><path d="M14 4v16M18 4v16"/>',
+  skill: '<path d="M2 20h5l5-8 5 8h5"/><path d="M12 3v5M9.5 5.5h5"/>',
+  connect: '<path d="M3 10c3-6 15-6 18 0"/><path d="M3 14c3 6 15 6 18 0"/><path d="M12 9v6"/>'
+};
+const guideMark = name => `<svg class="pm" viewBox="0 0 24 24" aria-hidden="true">${guideMarks[name].replace(/<(path|circle|rect)/g, '<$1 pathLength="1"')}</svg>`;
+
 export function guidePageHtml({ page, pages, html, title, description, isIndex = false }) {
-  const nav = pages.map(item => `<li><a href="${item.slug}.html"${!isIndex && item.slug === page.slug ? ' aria-current="page"' : ''}><span class="guide-nav-num">${String(item.order).padStart(2, '0')}</span>${escapeHtml(item.title)}</a></li>`).join('');
+  const nav = pages.map(item => `<li><a href="${item.slug}.html"${!isIndex && item.slug === page.slug ? ' aria-current="page"' : ''}><span class="guide-nav-num">${item.order}.</span>${escapeHtml(item.title)}</a></li>`).join('');
+  const current = slug => !isIndex && page.slug === slug ? ' aria-current="page"' : '';
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4efe4">
+  <meta name="theme-color" content="#0d0d0e">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="text/markdown" href="${isIndex ? '../guide.md' : `${page.slug}.md`}">
+  <link rel="preload" href="../assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="guide.css">
 </head>
 <body>
   <a class="skip-link" href="#guide-main">Skip to the guide</a>
   <header class="guide-top">
-    <a class="guide-home" href="../">design.jarabana</a>
-    <nav aria-label="Site"><a href="../">Directory</a><a href="./" ${isIndex ? 'aria-current="page"' : ''}>Guide</a><a href="../skill/SKILL.md">Skill</a><a href="connect.html">Connect</a></nav>
+    <a class="guide-home draws" href="../">${guideMark('logo')}<span>design.jarabana</span></a>
+    <nav aria-label="Site"><a class="draws" href="../#directory">${guideMark('directory')}<span>Directory</span></a><a class="draws" href="./"${isIndex ? ' aria-current="page"' : ''}>${guideMark('guide')}<span>Guide</span></a><a class="draws" href="../skill/SKILL.md">${guideMark('skill')}<span>Skill</span></a><a class="draws" href="connect.html"${current('connect')}>${guideMark('connect')}<span>Connect</span></a></nav>
   </header>
   <div class="guide-layout">
-    <nav class="guide-nav" aria-label="Guide pages"><ol>${nav}</ol></nav>
+    <nav class="guide-nav" aria-label="Guide pages"><p class="guide-nav-head">From A to Z</p><ol>${nav}</ol></nav>
     <main id="guide-main" class="guide-main">
       ${html}
-      <footer class="guide-foot"><a href="${isIndex ? '../guide.md' : `${page.slug}.md`}">Markdown</a><a href="https://github.com/12g3nd/design/tree/main/guide">Source</a></footer>
+      <footer class="guide-foot"><a href="${isIndex ? '../guide.md' : `${page.slug}.md`}">Markdown</a><a href="https://github.com/12g3nd/design/tree/main/guide">Source</a><a href="../llms.txt">llms.txt</a></footer>
     </main>
   </div>
 </body>
 </html>
 `;
 }
+

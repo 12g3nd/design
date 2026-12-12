@@ -3,59 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f5">
-  <meta name="description" content="A personal collection of thoughtful websites, useful design tools, UI references, and resources for building better things.">
-  <title>Design directory, design.jarabana</title>
+  <meta name="theme-color" content="#0d0d0e">
+  <meta name="description" content="SJ's design directory, standing design brief, and the tools to hand both to a coding agent: an MCP server, a skill, and an AI-tells checker.">
+  <title>design.jarabana, a design directory and guide for agentic work</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <script>try{if(localStorage.getItem('design-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
   <script src="data/catalogue.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to the collection</a>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar" aria-label="Directory navigation">
-      <a class="wordmark" href="#" aria-label="Design directory home"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>design<span class="wordmark-dot">.</span><small>jarabana</small></span></a>
-      <p class="sidebar-label">Browse</p>
-      <nav id="category-nav" aria-label="Resource categories"></nav>
-      <div class="sidebar-bottom">
-        <a class="sidebar-utility" href="guide/"><span data-icon="layers"></span>The guide</a>
-        <button class="sidebar-utility" id="agent-help"><span data-icon="layers"></span>Use with an agent</button>
-        <button class="sidebar-utility" id="about-button"><span data-icon="info"></span>About the directory</button>
-        <div class="sidebar-credit"><span>Collected by SJ</span><button id="theme-toggle" class="icon-button" aria-label="Switch to dark appearance" title="Switch to dark appearance"><span data-icon="moon"></span></button></div>
-      </div>
-    </aside>
-    <div class="mobile-scrim" id="mobile-scrim" hidden></div>
-    <div class="workspace">
-      <header class="topbar">
-        <div class="breadcrumb"><button class="icon-button mobile-menu" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button><span class="breadcrumb-root">The directory</span><span class="breadcrumb-slash" aria-hidden="true">/</span><span id="breadcrumb-current">Everything</span></div>
-        <button class="pack-trigger" id="pack-open"><span data-icon="layers"></span><span>Reference pack</span><span class="pack-count" id="pack-count">0</span></button>
-      </header>
-      <main id="main" tabindex="-1">
-        <div class="page-heading">
-          <div>
-            <p class="eyebrow" id="page-eyebrow">Jarabana / Reference library</p>
-            <h1 id="page-title">Design<br><em>directory.</em></h1>
-            <p class="page-description" id="page-description">Websites worth studying, tools worth keeping, and references to build with AI.</p>
-          </div>
-          <div class="hero-art" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <a class="skip-link" href="#directory">Skip to the directory</a>
+  <h1 class="sr-only">design.jarabana: a design directory, a standing design brief, and agent tools</h1>
+
+  <section class="stage" id="stage" aria-label="Featured references">
+    <nav class="nav" aria-label="Site">
+      <a class="logo draws" href="./"><span data-mark="logo"></span><span>design.jarabana</span></a>
+      <a class="sec draws" href="#directory"><span data-mark="directory"></span><span>Directory</span></a>
+      <a class="sec draws" href="guide/"><span data-mark="guide"></span><span>Guide</span></a>
+      <a class="sec draws" href="skill/SKILL.md"><span data-mark="skill"></span><span>Skill</span></a>
+      <a class="sec draws" href="guide/connect.html"><span data-mark="connect"></span><span>Connect</span></a>
+      <button class="pack-trigger draws" id="pack-open"><span data-mark="pack"></span><span class="pack-label">Reference pack</span><span class="pack-count" id="pack-count">0</span></button>
+      <div class="views" role="group" aria-label="Layout of the featured references"><button data-view="wave" aria-pressed="true">Wave</button><button data-view="shelf" aria-pressed="false">Shelf</button></div>
+    </nav>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="rig" id="rig" aria-hidden="true"></div>
+    <div class="callout" id="callout" aria-hidden="true"><svg viewBox="0 0 64 46"><path d="M2 44L40 8h22"/><rect x="0" y="40" width="6" height="6"/></svg><span class="tag" id="callout-tag"></span><span class="sub" id="callout-sub"></span></div>
+    <div class="ruler" aria-hidden="true"><div class="track" id="ruler-track"></div></div>
+    <div class="info">
+      <div><p class="meta" id="wave-meta"></p><p class="wave-title" id="wave-title">&nbsp;</p></div>
+      <div>
+        <p class="wave-desc" id="wave-desc"></p>
+        <div class="ctrl">
+          <button id="wave-prev" aria-label="Previous featured reference"><span data-icon="arrow-left"></span></button>
+          <button id="wave-next" aria-label="Next featured reference"><span data-icon="arrow-right"></span></button>
+          <button class="wide" id="wave-details">Details</button>
+          <a class="wide" id="wave-visit" href="#" target="_blank" rel="noopener noreferrer">Visit<span data-icon="out"></span><span class="sr-only"> (opens in a new tab)</span></a>
         </div>
-        <form class="search-form" id="search-form" role="search"><label class="sr-only" for="search">Search the collection</label><span data-icon="search"></span><input id="search" type="search" autocomplete="off" placeholder="Search references, tools, ideas…"><button type="button" class="search-clear" id="clear-search" hidden aria-label="Clear search"><span data-icon="close"></span></button><kbd id="search-shortcut">Ctrl K</kbd></form>
-        <nav id="quick-categories" aria-label="Browse categories"></nav>
-        <div class="browse-toolbar"><div class="result-summary" id="result-summary" aria-live="polite"></div><div class="toolbar-controls"><button type="button" id="category-images" class="free-filter" hidden><span data-icon="image"></span>Reference images</button><button type="button" class="free-filter" id="free-filter" aria-pressed="false">Free only</button><label class="sort-control"><span class="sr-only">Sort resources</span><select id="sort"><option value="curated">Collection order</option><option value="az">A–Z</option><option value="recent">Recently added</option></select><span data-icon="chevron-down"></span></label><div class="view-switch" role="group" aria-label="Resource layout"><button class="icon-button active" id="view-grid" aria-label="Visual view" aria-pressed="true" title="Visual view"><span data-icon="grid"></span></button><button class="icon-button" id="view-list" aria-label="List view" aria-pressed="false" title="List view"><span data-icon="list"></span></button></div></div></div>
-        <div class="filter-bar" id="filter-bar" aria-label="Filter resources"></div>
-        <div id="results" class="results"></div>
-        <footer class="main-footer"><a href="guide/">Guide</a><a href="guide/connect.html">MCP, skill, CLI</a><a href="llms.txt">AI index</a><a href="resources.md" download>Download the index</a></footer>
-      </main>
+      </div>
     </div>
-  </div>
-  <div class="selection-bar" id="selection-bar" hidden><span class="selection-symbol" data-icon="layers"></span><div><strong id="selection-label">1 reference selected</strong><span>Ready for your next project</span></div><button class="button button-dark" id="copy-selection"><span data-icon="copy"></span>Copy for an agent</button><button class="icon-button" id="clear-selection" aria-label="Clear selected references" title="Clear selection"><span data-icon="close"></span></button></div>
-  <dialog id="entry-dialog" class="entry-dialog" aria-labelledby="entry-title"><div id="entry-content"></div></dialog>
-  <dialog id="pack-dialog" class="pack-dialog" aria-labelledby="pack-title"><div class="dialog-top"><p class="eyebrow">Take a few good references with you</p><button class="icon-button" data-close="pack-dialog" aria-label="Close reference pack"><span data-icon="close"></span></button></div><h2 id="pack-title">Your reference pack</h2><p class="dialog-description">Choose a few references, then copy their links and notes into Claude Code, Codex, or a project brief.</p><div id="pack-items"></div><div class="pack-actions" id="pack-actions"><button class="button button-dark" id="pack-copy"><span data-icon="copy"></span>Copy as Markdown</button><button class="button button-light" id="pack-download"><span data-icon="download"></span>Download pack</button></div><p class="dialog-footnote">Selections stay in this browser. The collection itself is maintained in GitHub.</p></dialog>
-  <dialog id="help-dialog" class="help-dialog" aria-labelledby="help-title"><div class="dialog-top"><p class="eyebrow">From reference to project</p><button class="icon-button" data-close="help-dialog" aria-label="Close agent guide"><span data-icon="close"></span></button></div><h2 id="help-title">A little context goes a long way.</h2><p class="dialog-description">Use this collection with Claude Code, Codex, or whichever agent you build with.</p><div class="help-steps"><section><span class="help-icon" data-icon="search"></span><div><h3>Find a useful starting point</h3><p>Browse by category, or search for the thing you’re working on: onboarding, typography, tables, motion.</p></div></section><section><span class="help-icon" data-icon="plus"></span><div><h3>Collect a few references</h3><p>Use the small plus on any entry. Open the reference pack to review your choices and copy their notes.</p></div></section><section><span class="help-icon" data-icon="copy"></span><div><h3>Tell the agent what to learn</h3><p>Explain which qualities matter (spacing, hierarchy, a particular interaction) and what your own project needs.</p></div></section></div><div class="agent-example"><p class="eyebrow">A useful starting prompt</p><p>“Use these references to propose a direction for my project. Explain which ideas fit, then design something suited to my content and users.”</p><button class="text-button" id="copy-prompt"><span data-icon="copy"></span>Copy prompt</button></div><div class="export-links"><a href="agent-context.md">Agent guide</a><a href="resources.md">Markdown catalogue</a><a href="data/resources.json">JSON catalogue</a></div></dialog>
-  <dialog id="about-dialog" class="help-dialog" aria-labelledby="about-title"><div class="dialog-top"><p class="eyebrow">design.jarabana</p><button class="icon-button" data-close="about-dialog" aria-label="Close about this collection"><span data-icon="close"></span></button></div><h2 id="about-title">For the next thing<br>you want to make.</h2><p class="dialog-description">A personal shelf of websites, interfaces, tools, and ideas to return to. Collected for curiosity, usefulness, and the care in the details.</p><div class="about-copy"><p>Some entries are places to find inspiration. Others help turn a good idea into a working interface. The notes point to what is worth studying.</p><p>This is an open, evolving directory maintained by SJ through its repository. The short notes explain what each reference can help with. Screenshots are dated references; the original sites may have changed.</p><p>Most resources have something available for free. Where access is mixed or paid, the entry says so. Follow the original source for current terms and availability.</p></div><div class="export-links"><a href="resources.md">Browse the plain-text index</a><a href="agent-context.md">Use with an agent</a></div></dialog>
+  </section>
+
+  <main id="main">
+    <section class="dir" id="directory" aria-labelledby="page-title">
+      <div class="dir-head">
+        <div>
+          <h2 id="page-title" tabindex="-1">The directory</h2>
+          <p class="dir-sub" id="page-description"></p>
+        </div>
+        <form class="find" id="search-form" role="search"><label class="sr-only" for="search">Search the directory</label><span data-icon="search"></span><input id="search" type="search" autocomplete="off" placeholder="Search everything"><button type="button" class="find-clear" id="clear-search" hidden aria-label="Clear search"><span data-icon="close"></span></button><kbd id="search-shortcut">Ctrl K</kbd></form>
+      </div>
+      <nav class="drawer" id="category-nav" aria-label="Categories"></nav>
+      <div class="toolbar">
+        <div class="result-summary" id="result-summary" aria-live="polite"></div>
+        <div class="toolbar-controls">
+          <button type="button" class="toggle" id="show-all" hidden>Show everything</button>
+          <button type="button" class="toggle" id="category-images" hidden>Reference images</button>
+          <button type="button" class="toggle" id="free-filter" aria-pressed="false">Free only</button>
+          <label class="sort"><span class="sr-only">Sort the directory</span><select id="sort"><option value="curated">Collection order</option><option value="az">A to Z</option><option value="recent">Recently added</option></select></label>
+          <div class="view-switch" role="group" aria-label="Layout of the results"><button id="view-grid" aria-label="Cards" aria-pressed="true" title="Cards"><span data-icon="grid"></span></button><button id="view-list" aria-label="List" aria-pressed="false" title="List"><span data-icon="list"></span></button></div>
+        </div>
+      </div>
+      <div class="filter-bar" id="filter-bar" aria-label="Narrow the category" hidden></div>
+      <div class="results" id="results"></div>
+    </section>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <div class="g-top">
+        <p>Below is the brief I give every agent that touches my interfaces. It started as answers to the same corrections I kept typing. It is public, it is the same text the skill and the MCP serve, and it is meant to be copied. If a page you made fails it, the page looks generated: fix the page, not the rule.</p>
+        <div class="toc"><h3>From A to Z (table of contents)</h3><ol><!-- build:guide-toc --></ol></div>
+      </div>
+      <h2 class="brush" id="guide-title"><a href="guide/">"the guide"</a></h2>
+      <p class="g-intro">How I like work done</p>
+      <p class="g-lede">Six steps, in order. Each one is in the <a href="guide/workflow.html">workflow page</a>, and every page can be handed to an agent.</p>
+      <ol class="steps"><!-- build:workflow-steps --></ol>
+      <div class="win w1" id="connect"><div class="bar"><span>connect.txt</span><span aria-hidden="true"><i></i><i></i><i></i></span></div><div class="body">
+        <p>Give your agent the directory and the guide:</p><code>claude mcp add --transport http --scope user design https://mcp.jarabana.com/mcp</code>
+        <p>Install the skill:</p><code>npx github:12g3nd/design skill install</code>
+        <p>Or read it all flat at <a href="llms.txt">llms.txt</a>. More in <a href="guide/connect.html">Connect</a>.</p></div></div>
+      <div class="win red w2"><div class="bar"><span>"tells"</span><span aria-hidden="true"><i></i><i></i><i></i></span></div><div class="body">
+        <p><!-- build:tells-count --> marks that give a page away</p>
+        <a class="big" href="guide/tells.html">"CHECK IT"</a>
+        <code>npx github:12g3nd/design tells .</code></div></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Collected by SJ. Screenshots are dated references; the original sites may have changed.</span>
+    <nav aria-label="More"><button id="agent-help">Use with an agent</button><button id="about-button">About</button><a href="llms.txt">llms.txt</a><a href="resources.md" download>Markdown index</a><a href="data/resources.json">JSON</a><a href="https://github.com/12g3nd/design">Source</a></nav>
+  </footer>
+
+  <div class="selection-bar" id="selection-bar" hidden><span data-mark="pack"></span><div><strong id="selection-label">1 reference selected</strong><span>Ready to hand to an agent</span></div><button class="button dark" id="copy-selection"><span data-icon="copy"></span>Copy for an agent</button><button class="icon-button" id="clear-selection" aria-label="Clear selected references" title="Clear selection"><span data-icon="close"></span></button></div>
+  <dialog id="entry-dialog" class="sheet entry-dialog" aria-labelledby="entry-title"><div id="entry-content"></div></dialog>
+  <dialog id="pack-dialog" class="sheet" aria-labelledby="pack-title"><div class="sheet-top"><p class="sheet-meta">Take a few good references with you</p><button class="icon-button" data-close="pack-dialog" aria-label="Close reference pack"><span data-icon="close"></span></button></div><h2 id="pack-title">Your reference pack</h2><p class="sheet-desc">Choose a few references, then copy their links and notes into Claude Code, Codex, or a project brief.</p><div id="pack-items"></div><div class="pack-actions" id="pack-actions"><button class="button dark" id="pack-copy"><span data-icon="copy"></span>Copy as Markdown</button><button class="button" id="pack-download"><span data-icon="download"></span>Download pack</button></div><p class="sheet-foot">Selections stay in this browser.</p></dialog>
+  <dialog id="help-dialog" class="sheet" aria-labelledby="help-title"><div class="sheet-top"><p class="sheet-meta">From reference to project</p><button class="icon-button" data-close="help-dialog" aria-label="Close"><span data-icon="close"></span></button></div><h2 id="help-title">A little context goes a long way.</h2><p class="sheet-desc">Use the directory with Claude Code, Codex, or whichever agent you build with.</p><ol class="help-steps"><li><h3>Find a starting point</h3><p>Open a compartment, or search for what you are working on: onboarding, typography, tables, motion.</p></li><li><h3>Collect a few references</h3><p>Use the plus on any entry. Open the reference pack to review them and copy their notes.</p></li><li><h3>Tell the agent what to learn</h3><p>Say which qualities matter (spacing, hierarchy, one interaction) and what your own project needs.</p></li></ol><div class="agent-example"><p class="sheet-meta">A starting prompt</p><p id="starter-prompt">“Use these references to propose a direction for my project. Explain which ideas fit, then design something suited to my content and users.”</p><button class="text-button" id="copy-prompt"><span data-icon="copy"></span>Copy prompt</button></div><div class="sheet-links"><a href="guide/connect.html">MCP, skill, and CLI</a><a href="agent-context.md">Agent guide</a><a href="resources.md">Markdown catalogue</a><a href="data/resources.json">JSON catalogue</a></div></dialog>
+  <dialog id="about-dialog" class="sheet" aria-labelledby="about-title"><div class="sheet-top"><p class="sheet-meta">design.jarabana</p><button class="icon-button" data-close="about-dialog" aria-label="Close"><span data-icon="close"></span></button></div><h2 id="about-title">For the next thing you want to make.</h2><p class="sheet-desc">A personal shelf of websites, interfaces, tools, and ideas to return to, with the brief I hand to agents.</p><div class="about-copy"><p>Some entries are places to find inspiration. Others help turn an idea into a working interface. The notes say what is worth studying.</p><p>The directory is maintained by SJ in its repository. Screenshots are dated references; the original sites may have changed.</p><p>Most resources have something free. Where access is mixed or paid, the entry says so. Follow the original source for current terms.</p></div><div class="sheet-links"><a href="resources.md">Plain-text index</a><a href="guide/">The guide</a></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <noscript><div class="noscript-message">This interactive directory uses JavaScript. You can still read the complete <a href="resources.md">plain-text catalogue</a>.</div></noscript>
+  <noscript><div class="noscript">This directory needs JavaScript. Read the <a href="resources.md">plain-text catalogue</a> or <a href="guide/">the guide</a> instead.</div></noscript>
 </body>
 </html>

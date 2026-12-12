@@ -1,72 +1,96 @@
-/* Guide pages. Deliberately plain until the site redesign picks a direction. */
-@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader-roman.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: "Newsreader"; src: url("../assets/fonts/newsreader-italic.woff2") format("woff2"); font-style: italic; font-weight: 200 800; font-display: swap; }
-@font-face { font-family: "Public Sans"; src: url("../assets/fonts/public-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Guide pages: the same world as the home page's guide section. A dark proof-mark header over a plain, numbered reading page. */
+@font-face { font-family: 'Switzer'; src: url('../assets/fonts/switzer-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Switzer'; src: url('../assets/fonts/switzer-500.woff2') format('woff2'); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('../assets/fonts/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Permanent Marker'; src: url('../assets/fonts/permanent-marker.woff2') format('woff2'); font-weight: 400; font-display: swap; }
 
 :root {
-  --paper: #f4efe4;
-  --paper-deep: #e9e1d0;
-  --ink: #1d1a16;
-  --ink-soft: #5b544a;
-  --rule: #cfc5b2;
-  --red: #b8321a;
-  --code: #ebe4d4;
-  --measure: 40rem;
+  --night: #0d0d0e;
+  --chalk: #ecebe7;
+  --mark: #ff4b35;
+  --page: #f6f6f2;
+  --ink: #161616;
+  --ink-2: #47474a;
+  --ink-3: #5c5c60;
+  --rule: #d6d6d0;
+  --code: #e6e6e1;
+  --blue: #2330d6;
+  --red: #d8322a;
+  --measure: 42rem;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --paper: #1b1a17; --paper-deep: #24221e; --ink: #ece5d6; --ink-soft: #aaa293; --rule: #3c3831; --red: #e2694d; --code: #26241f; color-scheme: dark; }
-}
-
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 "Public Sans", system-ui, sans-serif; }
-a { color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+html { -webkit-text-size-adjust: 100%; background: var(--page); }
+body { margin: 0; color: var(--ink); font: 400 1.0625rem/1.62 'Switzer', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--blue); color: var(--page); }
+a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-.skip-link { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--paper); padding: .5rem .75rem; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--ink); color: var(--page); padding: .5rem .75rem; z-index: 10; }
 .skip-link:focus { left: 1rem; }
 
-.guide-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 1.25rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid var(--rule); }
-.guide-home { font: italic 600 1.35rem/1 "Newsreader", Georgia, serif; color: var(--ink); text-decoration: none; }
-.guide-top nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: .9375rem; }
-.guide-top nav a { color: var(--ink-soft); text-decoration: none; }
-.guide-top nav a[aria-current], .guide-top nav a:hover { color: var(--ink); text-decoration: underline; }
+.pm { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--mark); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pm * { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.draws:hover .pm *, .draws:focus-visible .pm * { animation: draw .7s cubic-bezier(.65, 0, .35, 1) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-.guide-layout { display: grid; grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); padding: 0 clamp(1rem, 4vw, 3rem) 4rem; max-width: 78rem; margin: 0 auto; }
-.guide-nav ol { list-style: none; margin: 0; padding: 2.5rem 0 0; position: sticky; top: 0; }
-.guide-nav a { display: flex; gap: .75rem; align-items: baseline; padding: .35rem 0; color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; }
-.guide-nav a:hover { color: var(--ink); }
-.guide-nav a[aria-current] { color: var(--ink); font-weight: 600; }
-.guide-nav-num { font-variant-numeric: tabular-nums; font-size: .8125rem; color: var(--red); min-width: 1.5rem; }
+.guide-top { display: flex; align-items: center; gap: 2rem; padding: 1.25rem 2.5rem; background: var(--night); color: var(--chalk); }
+.guide-home { display: flex; align-items: center; gap: .6rem; color: var(--chalk); text-decoration: none; font: 500 1.2rem/1 'Switzer', sans-serif; letter-spacing: -0.01em; margin-right: 1rem; }
+.guide-home .pm { width: 26px; height: 26px; }
+.guide-top nav { display: flex; gap: 2rem; flex-wrap: wrap; }
+.guide-top nav a { display: inline-flex; align-items: center; gap: .55rem; color: #d6d5d1; text-decoration: none; }
+.guide-top nav a:hover, .guide-top nav a[aria-current] { color: var(--chalk); }
+.guide-top nav a[aria-current] span { text-decoration: underline; text-decoration-color: var(--mark); text-underline-offset: .35em; }
 
-.guide-main { max-width: var(--measure); padding-top: 2.5rem; }
-.guide-kicker { margin: 0; font-variant-numeric: tabular-nums; color: var(--red); font-weight: 600; }
-.guide-main h1 { font: 500 clamp(2.5rem, 6vw, 4.25rem)/1 "Newsreader", Georgia, serif; letter-spacing: -0.02em; margin: .25rem 0 1rem; }
-.guide-summary { font: italic 400 1.3rem/1.45 "Newsreader", Georgia, serif; color: var(--ink-soft); margin: 0 0 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
-.guide-main h2 { font: 600 1.6rem/1.2 "Newsreader", Georgia, serif; margin: 2.75rem 0 .75rem; }
-.guide-main h3 { font-size: 1.0625rem; margin: 2rem 0 .5rem; }
+.guide-layout { display: grid; grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 5rem); padding: 0 clamp(1rem, 4vw, 2.5rem) 5rem; max-width: 80rem; margin: 0 auto; }
+.guide-nav { padding-top: 2.75rem; }
+.guide-nav-head { margin: 0 0 .75rem; font: 700 .875rem/1.2 Arial, Helvetica, sans-serif; text-transform: uppercase; }
+.guide-nav ol { list-style: none; margin: 0; padding: 0; position: sticky; top: 1.5rem; }
+.guide-nav a { display: flex; gap: .4rem; align-items: baseline; padding: .2rem 0; color: var(--blue); text-decoration: none; font: 700 1rem/1.35 Arial, Helvetica, sans-serif; text-transform: uppercase; }
+.guide-nav a:hover { text-decoration: underline; }
+.guide-nav a[aria-current] { color: var(--ink); }
+.guide-nav a[aria-current]::after { content: ''; width: .5rem; height: .5rem; background: var(--mark); align-self: center; margin-left: .2rem; }
+.guide-nav-num { font-variant-numeric: tabular-nums; min-width: 1.4rem; }
+
+.guide-main { max-width: var(--measure); padding-top: 2.25rem; }
+.guide-kicker { margin: 0; font: 400 7rem/0.85 'Permanent Marker', cursive; transform: rotate(-2deg); transform-origin: left bottom; width: max-content; }
+.guide-kicker-word { font-size: clamp(3.5rem, 9vw, 6rem); }
+.guide-main h1 { font: 500 clamp(2.5rem, 5.5vw, 4.25rem)/1 'Switzer', sans-serif; letter-spacing: -0.035em; margin: 1rem 0 1rem; text-wrap: balance; }
+.guide-summary { font: 400 .9375rem/1.45 'Courier New', monospace; color: var(--ink); margin: 0 0 2.5rem; padding-bottom: 2rem; border-bottom: 1.5px solid var(--ink); }
+.guide-main h2 { font: 700 1.4rem/1.2 Arial, Helvetica, sans-serif; text-transform: uppercase; margin: 3rem 0 .75rem; }
+.guide-main h3 { font: 600 1.0625rem/1.3 'Switzer', sans-serif; margin: 2rem 0 .5rem; }
 .guide-main p, .guide-main li { max-width: var(--measure); }
 .guide-main ul, .guide-main ol:not(.guide-index) { padding-left: 1.2rem; }
 .guide-main li { margin: .4rem 0; }
 .guide-main li::marker { color: var(--red); }
-code { font: .9em/1.4 ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--code); padding: .08em .3em; }
-pre { background: var(--code); border-left: 3px solid var(--red); padding: 1rem 1.15rem; overflow-x: auto; margin: 1.25rem 0; }
-pre code { background: none; padding: 0; font-size: .875rem; line-height: 1.55; white-space: pre; }
+.guide-main strong { font-weight: 600; }
+code { font: .875em/1.4 'Geist Mono', ui-monospace, Consolas, monospace; background: var(--code); padding: .08em .3em; }
+pre { background: var(--ink); color: var(--chalk); padding: 1rem 1.15rem; overflow-x: auto; margin: 1.25rem 0; }
+pre code { background: none; padding: 0; font-size: .8125rem; line-height: 1.6; white-space: pre; color: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 1.25rem 0; font-size: .9375rem; }
+th, td { text-align: left; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 700 .8125rem/1.3 Arial, sans-serif; text-transform: uppercase; }
 
-.guide-index { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
-.guide-index a { display: grid; grid-template-columns: 2.25rem 11rem 1fr; gap: 1rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
-.guide-index a:hover strong { color: var(--red); }
-.guide-index strong { font: 600 1.3rem/1.2 "Newsreader", Georgia, serif; }
-.guide-index a > span:last-child { color: var(--ink-soft); }
+.guide-index { list-style: none; padding: 0; margin: 0; }
+.guide-index a { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 1.25rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.guide-index .guide-nav-num { grid-row: span 2; font: 400 4rem/0.8 'Permanent Marker', cursive; text-align: center; }
+.guide-index strong { font: 700 1.2rem/1.2 Arial, Helvetica, sans-serif; text-transform: uppercase; color: var(--blue); }
+.guide-index a:hover strong { text-decoration: underline; }
+.guide-index a > span:last-child { color: var(--ink-2); margin-top: .25rem; }
 
-.guide-foot { display: flex; gap: 1.25rem; margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .9375rem; }
+.guide-foot { display: flex; gap: 1.25rem; margin-top: 4rem; padding-top: 1rem; border-top: 1.5px solid var(--ink); font: 400 .8125rem 'Geist Mono', monospace; }
 
-@media (max-width: 820px) {
+@media (max-width: 860px) {
+  .guide-top { padding: 1rem; gap: 1rem; }
+  .guide-home span, .guide-top nav span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .guide-home { margin-right: 0; }
+  .guide-top nav { gap: 1.1rem; }
   .guide-layout { grid-template-columns: 1fr; }
-  .guide-nav ol { position: static; display: flex; gap: .25rem 1.25rem; flex-wrap: wrap; padding-top: 1.25rem; }
-  .guide-nav a { padding: .2rem 0; }
-  .guide-main { padding-top: 1.5rem; }
-  .guide-index a { grid-template-columns: 2rem 1fr; }
-  .guide-index a > span:last-child { grid-column: 2; }
+  .guide-nav { padding-top: 1.5rem; }
+  .guide-nav ol { position: static; display: flex; gap: .1rem 1.25rem; flex-wrap: wrap; }
+  .guide-main { padding-top: .5rem; }
+  .guide-kicker { font-size: 5rem; }
+  .guide-index a { grid-template-columns: 3rem minmax(0, 1fr); }
+  .guide-index .guide-nav-num { font-size: 3rem; }
 }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
