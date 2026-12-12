@@ -1,0 +1,166 @@
+{
+  "about": "Rules for the AI-tells checker. Patterns are JavaScript regular expressions. This file quotes the tells it describes, so the checker skips it: tells-ignore-file",
+  "rules": [
+    {
+      "id": "em-dash",
+      "severity": "error",
+      "pattern": "—",
+      "message": "Em dash.",
+      "fix": "Rewrite with a comma, colon, period, or parentheses. This includes tab titles and feeds."
+    },
+    {
+      "id": "spaced-en-dash",
+      "severity": "warn",
+      "pattern": "\\S – \\S",
+      "message": "Spaced en dash standing in for an em dash.",
+      "fix": "Rewrite the sentence. Keep en dashes only for ranges such as 2019–2024."
+    },
+    {
+      "id": "middot",
+      "severity": "error",
+      "pattern": "·|&middot;|&#183;|\\\\u00b7",
+      "message": "Middot used as a separator.",
+      "fix": "Use real structure (separate elements, a comma, a line break) or a custom mark drawn for the project."
+    },
+    {
+      "id": "bullet-separator",
+      "severity": "warn",
+      "pattern": "\\S • \\S",
+      "message": "Inline bullet used as a separator.",
+      "fix": "Separate the items with layout or punctuation instead."
+    },
+    {
+      "id": "slash-label",
+      "severity": "warn",
+      "pattern": ">\\s*//\\s*[A-Za-z]",
+      "files": "markup",
+      "message": "Label prefixed with //.",
+      "fix": "Drop the code-comment costume and let the label stand on its own."
+    },
+    {
+      "id": "underscore-label",
+      "severity": "warn",
+      "pattern": "\\b[A-Z]{3,}_(?=[\\s<\"'`]|$)",
+      "message": "Uppercase label with a trailing underscore, like GUESTBOOK_.",
+      "fix": "Remove the underscore."
+    },
+    {
+      "id": "bracket-button",
+      "severity": "warn",
+      "pattern": "\\[ ?[A-Z][A-Z0-9'&]+(?: [A-Z0-9'&→←>-]+)+ ?\\](?!\\()",
+      "message": "Bracketed uppercase button text, like [ VIEW PROJECTS → ].",
+      "fix": "Make it a real button or a plain link with designed styling."
+    },
+    {
+      "id": "triangle-glyph",
+      "severity": "warn",
+      "pattern": "[▸▶►▹▾▼▲△◀◂]",
+      "message": "Unicode triangle used as an icon or bullet.",
+      "fix": "Draw a custom SVG mark that matches the page, or use words."
+    },
+    {
+      "id": "sparkle",
+      "severity": "warn",
+      "pattern": "✨|✦|✧|⚡|🚀|🎉",
+      "message": "Sparkle, lightning, rocket, or party emoji in UI or copy.",
+      "fix": "Remove it. If the moment needs emphasis, design it."
+    },
+    {
+      "id": "shouting-greeting",
+      "severity": "warn",
+      "pattern": "\\bGOOD (?:MORNING|AFTERNOON|EVENING)\\b|\\bWELCOME BACK\\b",
+      "message": "All-caps greeting.",
+      "fix": "Use sentence case, the person's name, and the real time of day: \"Good afternoon, Sam\"."
+    },
+    {
+      "id": "marketing-register",
+      "severity": "warn",
+      "pattern": "\\b(?:delve|seamless(?:ly)?|elevates? (?:your|the|our)|unleash(?:es|ed)?|supercharge[sd]?|effortless(?:ly)?|cutting[- ]edge|game[- ]chang(?:er|ing)|revolutioni[sz]e[sd]?|harness the power|unlock (?:the|your)|empower(?:s|ing)?|next[- ]level|world[- ]class|best[- ]in[- ]class)\\b",
+      "flags": "i",
+      "files": "prose",
+      "message": "Marketing register.",
+      "fix": "Say the specific thing it does, in plain words."
+    },
+    {
+      "id": "narrated-ui",
+      "severity": "warn",
+      "pattern": "\\b(?:changes save (?:on their own|automatically)|saved in (?:this|your) browser|click (?:a|any) (?:cell|card|row) to (?:edit|open)|no account(?: needed| required)?[.,]|point at (?:a|any|one)\\b|hover over (?:a|any) \\w+ to|scroll (?:down )?to (?:see|explore))",
+      "flags": "i",
+      "files": "prose",
+      "message": "Copy that narrates the interface.",
+      "fix": "Delete it. If the interaction needs explaining, redesign the interaction."
+    },
+    {
+      "id": "fake-proof",
+      "severity": "warn",
+      "pattern": "\\b(?:trusted by|loved by) (?:\\d|thousands|millions|teams)|\\b\\d{1,3}(?:,\\d{3})*\\+ (?:users|customers|teams|developers)\\b",
+      "flags": "i",
+      "files": "prose",
+      "message": "Social proof that may be invented.",
+      "fix": "Remove it unless it is real and sourced."
+    },
+    {
+      "id": "lorem-ipsum",
+      "severity": "error",
+      "pattern": "\\blorem ipsum\\b",
+      "flags": "i",
+      "message": "Placeholder text.",
+      "fix": "Use real content at real length."
+    },
+    {
+      "id": "space-mono",
+      "severity": "warn",
+      "pattern": "Space[ +]Mono",
+      "files": "code",
+      "message": "Space Mono, one of the fonts most associated with generated sites.",
+      "fix": "Pick a mono with less baggage (IBM Plex Mono, Recursive) or an expressive face used once."
+    },
+    {
+      "id": "pure-black-white-surface",
+      "severity": "warn",
+      "pattern": "background(?:-color)?\\s*:\\s*(?:#fff(?:fff)?|#000(?:000)?|white|black|rgb\\(\\s*255\\s*,\\s*255\\s*,\\s*255\\s*\\)|rgb\\(\\s*0\\s*,\\s*0\\s*,\\s*0\\s*\\))\\s*[;}!]",
+      "flags": "i",
+      "files": "code",
+      "message": "Pure white or pure black surface.",
+      "fix": "Use a paper or cream white and a warm or lifted black. Pure contrast reads as grating."
+    },
+    {
+      "id": "grid-paper",
+      "severity": "warn",
+      "pattern": "1px,\\s*transparent 1px|bg-grid\\b|grid-pattern",
+      "flags": "i",
+      "files": "code",
+      "message": "Grid-paper backdrop.",
+      "fix": "Remove it, or replace it with a texture that means something on this page."
+    },
+    {
+      "id": "pulse-dot",
+      "severity": "warn",
+      "pattern": "animate-pulse|animation(?:-name)?\\s*:\\s*[^;]*\\bpulse\\b",
+      "flags": "i",
+      "files": "code",
+      "message": "Pulsing dot or element.",
+      "fix": "Show the state in words or with a designed mark that does not pulse."
+    },
+    {
+      "id": "pill-overuse",
+      "severity": "warn",
+      "pattern": "rounded-full|border-radius\\s*:\\s*(?:9{3,}px|50vh|100vmax|100vh)",
+      "flags": "i",
+      "files": "code",
+      "threshold": 6,
+      "message": "Pills everywhere.",
+      "fix": "Keep the capsule for one kind of control. Use rectangles, tabs, tags, or plain text for the rest."
+    },
+    {
+      "id": "glow-shadow",
+      "severity": "warn",
+      "pattern": "box-shadow\\s*:\\s*0 0 \\d{2,}px",
+      "flags": "i",
+      "files": "code",
+      "threshold": 3,
+      "message": "Neon glow shadows.",
+      "fix": "Use a hard offset shadow with weight, or no shadow."
+    }
+  ]
+}

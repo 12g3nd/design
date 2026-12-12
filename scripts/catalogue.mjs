@@ -168,7 +168,7 @@ export function resourcesMarkdown(catalogue) {
     lines.push(`## ${md(category.label)}`, '', md(category.description), '');
     if (category.id === 'visual-library') {
       for (const resource of catalogue.resources.filter(item => item.category !== category.id && item.preview && item.previewSourceUrl)) {
-        lines.push(`- [${md(resource.title)}](${resource.preview}) · ${md(resource.previewCredit)} · [Original source](${resource.previewSourceUrl})`);
+        lines.push(`- [${md(resource.title)}](${resource.preview}): ${md(resource.previewCredit)}. [Original source](${resource.previewSourceUrl})`);
       }
       lines.push('');
     }
@@ -196,7 +196,7 @@ export function resourcesMarkdown(catalogue) {
         lines.push('', '**Related references**');
         for (const id of resource.relatedIds) {
           const related = byId.get(id);
-          lines.push(`- ${md(related.title)}${related.url ? ` — <${related.url}>` : ''}`);
+          lines.push(`- ${md(related.title)}${related.url ? `: <${related.url}>` : ''}`);
         }
       }
       lines.push('');

@@ -1,0 +1,9 @@
+{
+  "name": "design-mcp",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "mcp.jarabana.com", "custom_domain": true }],
+  "vars": { "SITE": "https://design.jarabana.com" },
+  "observability": { "enabled": true }
+}

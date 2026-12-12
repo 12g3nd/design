@@ -420,7 +420,7 @@
   },
   {
     "id": "librarynth",
-    "title": "Librarynth — Emilie Müller",
+    "title": "Librarynth by Emilie Müller",
     "url": "https://ecal.ch/en/feed/projects/8418/librarynth/",
     "category": "learning",
     "subcategory": "Student work",
@@ -439,7 +439,7 @@
   },
   {
     "id": "magnetic-fragments",
-    "title": "Magnetic Fragments — Elena Biasi",
+    "title": "Magnetic Fragments by Elena Biasi",
     "url": "https://ecal.ch/en/feed/projects/8258/magnetic-fragments/",
     "category": "learning",
     "subcategory": "Student work",
@@ -482,7 +482,7 @@
     "category": "learning",
     "subcategory": "Design process",
     "description": "A Parsons assignment for designing a collection of links with real content.",
-    "note": "The staged brief connects curation, sketches, data, and interaction—a useful process for personal directories.",
+    "note": "The staged brief connects curation, sketches, data, and interaction: a useful process for personal directories.",
     "tags": [
       "Parsons",
       "Student",
@@ -534,7 +534,7 @@
   },
   {
     "id": "this-is-for-you",
-    "title": "This Is For You — Gabriel Drozdov",
+    "title": "This Is For You by Gabriel Drozdov",
     "url": "https://thisisforyou.gabrieldrozdov.com/",
     "category": "learning",
     "subcategory": "Design process",
@@ -712,7 +712,7 @@
     "category": "ui",
     "subcategory": "Motion & details",
     "description": "A collection of small interactions and interface details from real products.",
-    "note": "Isolate the purpose of an effect—feedback, orientation, or delight—before adapting its timing and motion.",
+    "note": "Isolate the purpose of an effect (feedback, orientation, or delight) before adapting its timing and motion.",
     "tags": [
       "Motion",
       "Microinteractions",
@@ -726,7 +726,7 @@
   },
   {
     "id": "emil-great-animations",
-    "title": "Great Animations — Emil Kowalski",
+    "title": "Great Animations by Emil Kowalski",
     "url": "https://emilkowal.ski/ui/great-animations",
     "category": "learning",
     "subcategory": "Motion",
@@ -745,7 +745,7 @@
   },
   {
     "id": "rauno-interaction",
-    "title": "Invisible Details of Interaction Design — Rauno Freiberg",
+    "title": "Invisible Details of Interaction Design by Rauno Freiberg",
     "url": "https://rauno.me/craft/interaction-design",
     "category": "learning",
     "subcategory": "Interaction",
@@ -994,7 +994,7 @@
   },
   {
     "id": "anshika-photobooth",
-    "title": "Anshika Vijay — Photobooth",
+    "title": "Anshika Vijay: Photobooth",
     "url": "https://www.anshikavijay.com/photobooth",
     "category": "websites",
     "subcategory": "Portfolio",
@@ -1176,7 +1176,7 @@
   },
   {
     "id": "carbon-data-table",
-    "title": "Carbon — Data tables",
+    "title": "Carbon: Data tables",
     "url": "https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines",
     "category": "ui",
     "subcategory": "Tables & data",
@@ -1201,7 +1201,7 @@
   },
   {
     "id": "carbon-empty-states",
-    "title": "Carbon — Empty states",
+    "title": "Carbon: Empty states",
     "url": "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states",
     "category": "ui",
     "subcategory": "States & feedback",
@@ -1221,7 +1221,7 @@
   },
   {
     "id": "govuk-error-summary",
-    "title": "GOV.UK — Error summary",
+    "title": "GOV.UK: Error summary",
     "url": "https://design-system.service.gov.uk/components/error-summary/",
     "category": "ui",
     "subcategory": "Forms",
@@ -1241,7 +1241,7 @@
   },
   {
     "id": "govuk-check-answers",
-    "title": "GOV.UK — Check answers",
+    "title": "GOV.UK: Check answers",
     "url": "https://design-system.service.gov.uk/patterns/check-answers/",
     "category": "ui",
     "subcategory": "Flows",
@@ -1261,7 +1261,7 @@
   },
   {
     "id": "govuk-task-list",
-    "title": "GOV.UK — Task list",
+    "title": "GOV.UK: Task list",
     "url": "https://design-system.service.gov.uk/components/task-list/",
     "category": "ui",
     "subcategory": "Flows",
@@ -1280,7 +1280,7 @@
   },
   {
     "id": "primer-dialog",
-    "title": "Primer — Dialog",
+    "title": "Primer: Dialog",
     "url": "https://primer.style/product/components/dialog/",
     "category": "ui",
     "subcategory": "Overlays",
@@ -1303,7 +1303,7 @@
   },
   {
     "id": "primer-onboarding",
-    "title": "Primer — Feature onboarding",
+    "title": "Primer: Feature onboarding",
     "url": "https://primer.style/product/ui-patterns/feature-onboarding/",
     "category": "ui",
     "subcategory": "Flows",
@@ -1322,7 +1322,7 @@
   },
   {
     "id": "radix-dialog",
-    "title": "Radix — Dialog",
+    "title": "Radix: Dialog",
     "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
     "category": "ui",
     "subcategory": "Overlays",
@@ -1341,7 +1341,7 @@
   },
   {
     "id": "wai-combobox",
-    "title": "WAI — Combobox",
+    "title": "WAI: Combobox",
     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
     "category": "ui",
     "subcategory": "Search & selection",
@@ -1364,7 +1364,7 @@
   },
   {
     "id": "material-navigation",
-    "title": "Material — Navigation drawer",
+    "title": "Material: Navigation drawer",
     "url": "https://m3.material.io/components/navigation-drawer/overview",
     "category": "ui",
     "subcategory": "Navigation",
@@ -1801,7 +1801,7 @@
   },
   {
     "id": "frontend-design",
-    "title": "Frontend Design — Anthropic",
+    "title": "Frontend Design by Anthropic",
     "url": "https://github.com/anthropics/skills/tree/main/skills/frontend-design",
     "category": "skills",
     "subcategory": "Art direction",
@@ -1824,7 +1824,7 @@
   },
   {
     "id": "grilling",
-    "title": "Grilling — Matt Pocock",
+    "title": "Grilling by Matt Pocock",
     "url": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling",
     "category": "skills",
     "subcategory": "Planning",
@@ -1847,7 +1847,7 @@
   },
   {
     "id": "opengym-flows",
-    "title": "openGym — App screens",
+    "title": "openGym: App screens",
     "url": "https://opengym.ch/",
     "category": "ui",
     "subcategory": "Flows",
@@ -2366,7 +2366,7 @@
   },
   {
     "id": "loonyrocket-ascii-cup",
-    "title": "ASCII – Not My Cup of Tea",
+    "title": "ASCII: Not My Cup of Tea",
     "url": "https://www.redbubble.com/shop/ap/43335322",
     "subcategory": "Digital illustration",
     "description": "A monochrome coffee mug drawn from ASCII characters, published by LoonyRocket.",
@@ -3173,7 +3173,7 @@
   },
   {
     "id": "pinterest-upload-080",
-    "title": "Tokyo rooftops · animation still",
+    "title": "Tokyo rooftops, animation still",
     "category": "visual-library",
     "subcategory": "Digital illustration",
     "description": "A still from the animated upload shows a cat, tiled roofs, and dusk light over a narrow street.",
@@ -3212,7 +3212,7 @@
   },
   {
     "id": "pinterest-upload-083",
-    "title": "Creative Ecstasy · widescreen variant",
+    "title": "Creative Ecstasy, widescreen variant",
     "category": "visual-library",
     "subcategory": "Poster design",
     "description": "Rows of text form a winged figure above a short definition on a charcoal field.",
@@ -3251,7 +3251,7 @@
   },
   {
     "id": "pinterest-upload-085",
-    "title": "Seiko Retro · widescreen variant",
+    "title": "Seiko Retro, widescreen variant",
     "category": "visual-library",
     "subcategory": "Poster design",
     "description": "A diagonal digital watch sits in a cream layout with black pixel marks and orange display type.",
@@ -3272,7 +3272,7 @@
   },
   {
     "id": "pinterest-upload-086",
-    "title": "Are We Alone? · widescreen variant",
+    "title": "Are We Alone?, widescreen variant",
     "category": "visual-library",
     "subcategory": "Poster design",
     "description": "A large Earth sits behind a stacked headline and a small OMNI magazine cover.",
@@ -3617,5 +3617,602 @@
     "sourceUrl": null,
     "origin": "contributed",
     "provenance": "Found on Pinterest, per the contributor. The supplied version may have been edited with AI for a widescreen format."
+  },
+  {
+    "id": "rubik-glitch",
+    "title": "Rubik Glitch",
+    "url": "https://fonts.google.com/specimen/Rubik+Glitch",
+    "category": "assets",
+    "subcategory": "Display type",
+    "description": "Rubik letterforms cut with horizontal glitch slices.",
+    "note": "Works as a single wordmark or title with a periodic glitch animation; unreadable as body text.",
+    "tags": [
+      "Display",
+      "Glitch",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Rubik+Glitch",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "doto",
+    "title": "Doto",
+    "url": "https://fonts.google.com/specimen/Doto",
+    "category": "assets",
+    "subcategory": "Display type",
+    "description": "A dot-matrix display face with variable weight and roundness.",
+    "note": "Reads as an LED or receipt-printer readout; good for numbers and short labels.",
+    "tags": [
+      "Display",
+      "Dot matrix",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Doto",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "jacquard-24",
+    "title": "Jacquard 24",
+    "url": "https://fonts.google.com/specimen/Jacquard+24",
+    "category": "assets",
+    "subcategory": "Display type",
+    "description": "A pixel blackletter inspired by woven jacquard patterns.",
+    "note": "Blackletter with a digital grain; strong for a masthead, too dense for paragraphs.",
+    "tags": [
+      "Display",
+      "Blackletter",
+      "Pixel",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Jacquard+24",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "micro-5",
+    "title": "Micro 5",
+    "url": "https://fonts.google.com/specimen/Micro+5",
+    "category": "assets",
+    "subcategory": "Display type",
+    "description": "A tiny five-pixel bitmap face.",
+    "note": "Use at an exact multiple of its pixel grid so the bitmap stays crisp.",
+    "tags": [
+      "Display",
+      "Pixel",
+      "Bitmap",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Micro+5",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "jersey-25",
+    "title": "Jersey 25",
+    "url": "https://fonts.google.com/specimen/Jersey+25",
+    "category": "assets",
+    "subcategory": "Display type",
+    "description": "A blocky pixel face modelled on sports-jersey lettering.",
+    "note": "Good for scoreboard-style numerals and short tags.",
+    "tags": [
+      "Display",
+      "Pixel",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Jersey+25",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "danfo",
+    "title": "Danfo",
+    "url": "https://fonts.google.com/specimen/Danfo",
+    "category": "assets",
+    "subcategory": "Display type",
+    "description": "A high-contrast display face inspired by Lagos danfo bus lettering.",
+    "note": "Expressive, warm, and unusual; one headline per page.",
+    "tags": [
+      "Display",
+      "Vernacular",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Danfo",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "nabla",
+    "title": "Nabla",
+    "url": "https://fonts.google.com/specimen/Nabla",
+    "category": "assets",
+    "subcategory": "Display type",
+    "description": "A colour font with isometric, extruded, shaded letterforms.",
+    "note": "Its built-in palette can be overridden with font-palette; tune the colours to the page instead of using the default.",
+    "tags": [
+      "Display",
+      "Color font",
+      "3D",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Nabla",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "monofett",
+    "title": "Monofett",
+    "url": "https://fonts.google.com/specimen/Monofett",
+    "category": "assets",
+    "subcategory": "Display type",
+    "description": "A heavy monospaced display face with horizontal stripes cut through it.",
+    "note": "Fits short wordmarks and course or product codes.",
+    "tags": [
+      "Display",
+      "Monospace",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Monofett",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "rampart-one",
+    "title": "Rampart One",
+    "url": "https://fonts.google.com/specimen/Rampart+One",
+    "category": "assets",
+    "subcategory": "Display type",
+    "description": "An outlined, three-dimensional display face with a playful extrusion.",
+    "note": "Reads as a sticker or stamp; strong for a single section title.",
+    "tags": [
+      "Display",
+      "Outline",
+      "3D",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Rampart+One",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "bricolage-grotesque",
+    "title": "Bricolage Grotesque",
+    "url": "https://fonts.google.com/specimen/Bricolage+Grotesque",
+    "category": "assets",
+    "subcategory": "Type family",
+    "description": "A variable grotesque with width and optical-size axes and ink-trap details.",
+    "note": "The condensed widths make a useful replacement for overused blocky headline faces.",
+    "tags": [
+      "Grotesque",
+      "Variable",
+      "Headings",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Bricolage+Grotesque",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "recursive",
+    "title": "Recursive",
+    "url": "https://fonts.google.com/specimen/Recursive",
+    "category": "assets",
+    "subcategory": "Type family",
+    "description": "A variable family that moves between sans and mono, and linear and casual.",
+    "note": "One family can cover prose, code, and data while sounding like one voice; the Casual axis softens it.",
+    "tags": [
+      "Variable",
+      "Monospace",
+      "Sans serif",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Recursive",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "space-grotesk",
+    "title": "Space Grotesk",
+    "url": "https://fonts.google.com/specimen/Space+Grotesk",
+    "category": "assets",
+    "subcategory": "Type family",
+    "description": "A proportional grotesque derived from Space Mono.",
+    "note": "Keeps a technical flavour without the monospaced look most associated with generated sites.",
+    "tags": [
+      "Grotesque",
+      "Headings",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/Space+Grotesk",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "ibm-plex-mono",
+    "title": "IBM Plex Mono",
+    "url": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+    "category": "assets",
+    "subcategory": "Type family",
+    "description": "The monospaced member of IBM Plex.",
+    "note": "A calm mono for data, captions, and code alongside a more expressive display face.",
+    "tags": [
+      "Monospace",
+      "Data",
+      "Google Fonts"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+    "origin": "research",
+    "cost": "Free",
+    "license": "SIL Open Font License 1.1"
+  },
+  {
+    "id": "taag",
+    "title": "Text to ASCII Art Generator (TAAG)",
+    "url": "https://patorjk.com/software/taag/",
+    "category": "assets",
+    "subcategory": "ASCII type",
+    "description": "Renders text in hundreds of FIGlet ASCII fonts.",
+    "note": "Shadow, Delta Corps Priest, Elite, and Bloody are distinctive starting points for ASCII headings or animated frames.",
+    "tags": [
+      "ASCII",
+      "FIGlet",
+      "Display"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://patorjk.com/software/taag/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "teenage-engineering",
+    "title": "Teenage Engineering",
+    "url": "https://teenage.engineering/",
+    "category": "websites",
+    "subcategory": "Product",
+    "description": "Hardware company site with instrument-like product pages and strict, playful typography.",
+    "note": "Study how function and character are pushed together: labels, numerals, product shots, and grid discipline. Balance it with usability rather than copying the extremity.",
+    "tags": [
+      "Industrial design",
+      "Typography",
+      "Product"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://teenage.engineering/",
+    "origin": "research"
+  },
+  {
+    "id": "gaze-varsity",
+    "title": "Gaze, The Varsity",
+    "url": "https://gaze.thevarsity.ca/",
+    "category": "websites",
+    "subcategory": "Editorial",
+    "description": "A student newspaper's visual and interactive features site.",
+    "note": "A reference for treating editorial stories as art-directed pieces rather than templated articles.",
+    "tags": [
+      "Editorial",
+      "Art direction",
+      "Student work"
+    ],
+    "added": "2026-12-11",
+    "sourceUrl": "https://gaze.thevarsity.ca/",
+    "origin": "research"
+  },
+  {
+    "id": "kagi-small-web",
+    "title": "Kagi Small Web",
+    "url": "https://kagi.com/smallweb",
+    "category": "websites",
+    "subcategory": "Discovery",
+    "description": "A random walk through recently updated personal websites.",
+    "note": "Good for remembering what personal sites look like when nobody follows a template.",
+    "tags": [
+      "Personal sites",
+      "Discovery",
+      "Indie web"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://kagi.com/smallweb",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "bored-button",
+    "title": "Bored Button",
+    "url": "https://www.boredbutton.com/",
+    "category": "websites",
+    "subcategory": "Toys",
+    "description": "One button that sends you to a random small web toy or game.",
+    "note": "Shows how much character a single interaction can carry.",
+    "tags": [
+      "Web toys",
+      "Interaction"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://www.boredbutton.com/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "wayback-machine",
+    "title": "Wayback Machine",
+    "url": "https://web.archive.org/",
+    "category": "tools",
+    "subcategory": "Archiving",
+    "description": "The Internet Archive's snapshot service for web pages.",
+    "note": "Save external links before publishing and link the archived copy so writing outlives link rot.",
+    "tags": [
+      "Archive",
+      "Links",
+      "Writing"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://web.archive.org/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "mattpocock-skills",
+    "title": "Matt Pocock's skills",
+    "url": "https://github.com/mattpocock/skills",
+    "category": "skills",
+    "subcategory": "Process",
+    "description": "A collection of agent skills for grilling, specs, tickets, implementation, handoffs, and debugging.",
+    "note": "Grilling, to-spec, to-tickets, implement, handoff, and diagnosing-bugs form a complete loop for work that spans sessions.",
+    "tags": [
+      "Planning",
+      "Specs",
+      "Handoff"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://github.com/mattpocock/skills",
+    "origin": "research",
+    "cost": "Free",
+    "license": "MIT",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "stop-slop",
+    "title": "Stop Slop",
+    "url": "https://github.com/hardikpandya/stop-slop",
+    "category": "skills",
+    "subcategory": "Writing",
+    "description": "A skill for removing AI writing patterns from prose.",
+    "note": "Use on UI copy and prose; pair it with a real writing sample when the text must sound like a specific person.",
+    "tags": [
+      "Writing",
+      "Copy",
+      "AI tells"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://github.com/hardikpandya/stop-slop",
+    "origin": "research",
+    "cost": "Free",
+    "license": "MIT",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "taste-skill",
+    "title": "Taste Skill",
+    "url": "https://github.com/Leonxlnx/taste-skill",
+    "category": "skills",
+    "subcategory": "Critique",
+    "description": "Agent skills that push coding agents toward art direction, reference images, and browser checks.",
+    "note": "A useful second opinion against generic frontend defaults.",
+    "tags": [
+      "Anti-slop",
+      "Art direction",
+      "Critique"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://github.com/Leonxlnx/taste-skill",
+    "origin": "research",
+    "cost": "Free",
+    "license": "MIT",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "firefox-devtools-mcp",
+    "title": "Firefox DevTools MCP",
+    "url": "https://github.com/mozilla/firefox-mcp",
+    "category": "mcp",
+    "subcategory": "Browser inspection",
+    "description": "Mozilla's MCP server for browsing and debugging pages with Firefox.",
+    "note": "Headless console, network, screenshots, and script evaluation; useful for checking computed styles instead of judging by eye.",
+    "tags": [
+      "Firefox",
+      "Debugging",
+      "Screenshots"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://github.com/mozilla/firefox-mcp",
+    "origin": "research",
+    "cost": "Free",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "serena",
+    "title": "Serena",
+    "url": "https://github.com/oraios/serena",
+    "category": "mcp",
+    "subcategory": "Code navigation",
+    "description": "An MCP toolkit for semantic code retrieval and symbol-level editing.",
+    "note": "Helps an agent move around a large codebase by symbol rather than by text search.",
+    "tags": [
+      "Code",
+      "Language server",
+      "Editing"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://github.com/oraios/serena",
+    "origin": "research",
+    "cost": "Free",
+    "compatibility": [
+      "Claude Code",
+      "Codex"
+    ]
+  },
+  {
+    "id": "anthropic-skills",
+    "title": "Anthropic skills",
+    "url": "https://github.com/anthropics/skills",
+    "category": "skills",
+    "subcategory": "Reference",
+    "description": "Anthropic's public repository of example agent skills.",
+    "note": "The reference for how a SKILL.md is structured and scoped.",
+    "tags": [
+      "Skills",
+      "Reference"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://github.com/anthropics/skills",
+    "origin": "research",
+    "cost": "Free",
+    "compatibility": [
+      "Claude Code"
+    ]
+  },
+  {
+    "id": "agents-md",
+    "title": "AGENTS.md",
+    "url": "https://agents.md/",
+    "category": "learning",
+    "subcategory": "Agent instructions",
+    "description": "An open format for repository instructions read by coding agents.",
+    "note": "Keep repository commands and constraints here, and point CLAUDE.md at the same guidance.",
+    "tags": [
+      "Instructions",
+      "Repository"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://agents.md/",
+    "origin": "research",
+    "cost": "Free",
+    "compatibility": [
+      "Codex",
+      "Claude Code"
+    ]
+  },
+  {
+    "id": "mcp-spec",
+    "title": "Model Context Protocol",
+    "url": "https://modelcontextprotocol.io/",
+    "category": "learning",
+    "subcategory": "Protocol",
+    "description": "The specification and documentation for the Model Context Protocol.",
+    "note": "Read the transport and tools sections before writing a server; most clients now speak Streamable HTTP.",
+    "tags": [
+      "MCP",
+      "Specification"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://modelcontextprotocol.io/",
+    "origin": "research",
+    "cost": "Free"
+  },
+  {
+    "id": "claude-code-skills-docs",
+    "title": "Claude Code skills documentation",
+    "url": "https://docs.claude.com/en/docs/claude-code/skills",
+    "category": "learning",
+    "subcategory": "Agent instructions",
+    "description": "How Claude Code discovers, loads, and scopes skills.",
+    "note": "Check where personal versus project skills live before installing one.",
+    "tags": [
+      "Skills",
+      "Claude Code"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://docs.claude.com/en/docs/claude-code/skills",
+    "origin": "research",
+    "cost": "Free",
+    "compatibility": [
+      "Claude Code"
+    ]
+  },
+  {
+    "id": "codex-skills-docs",
+    "title": "Codex skills documentation",
+    "url": "https://developers.openai.com/codex/skills",
+    "category": "learning",
+    "subcategory": "Agent instructions",
+    "description": "How Codex discovers and uses skills.",
+    "note": "The same SKILL.md format works across agents when it avoids tool-specific instructions.",
+    "tags": [
+      "Skills",
+      "Codex"
+    ],
+    "added": "2026-12-11",
+    "verified": "2026-12-11",
+    "sourceUrl": "https://developers.openai.com/codex/skills",
+    "origin": "research",
+    "cost": "Free",
+    "compatibility": [
+      "Codex"
+    ]
   }
 ]

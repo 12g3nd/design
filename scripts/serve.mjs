@@ -52,7 +52,7 @@ async function rebuild() {
     if (pending) { pending = false; void rebuild(); }
   }
 }
-const watchers = ['src', 'data', 'public', 'docs'].map(name => watch(path.join(ROOT, name), { recursive: true }, () => {
+const watchers = ['src', 'data', 'public', 'docs', 'guide'].map(name => watch(path.join(ROOT, name), { recursive: true }, () => {
   clearTimeout(timer);
   timer = setTimeout(rebuild, 120);
 }));

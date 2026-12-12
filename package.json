@@ -2,12 +2,20 @@
   "name": "design-directory",
   "version": "1.0.0",
   "private": true,
-  "description": "SJ's personal collection of useful design references and tools.",
+  "description": "SJ's design directory, standing design brief, AI-tells checker, and MCP server.",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs && node --test scripts/validation.test.mjs",
-    "dev": "node scripts/serve.mjs"
+    "check": "node scripts/check.mjs && node --test scripts/validation.test.mjs scripts/guide.test.mjs",
+    "dev": "node scripts/serve.mjs",
+    "tells": "node bin/design.mjs tells",
+    "test:mcp": "node --test scripts/mcp.test.mjs",
+    "deploy:mcp": "npm run build && cd mcp && npx -y wrangler@4 deploy"
+  },
+  "bin": {
+    "design": "bin/design.mjs"
   }
 }

@@ -40,7 +40,7 @@ test('local playbooks can point to catalogue references without an external URL'
   const markdown = resourcesMarkdown({ resources, categories, updated: reference.added });
   assert.match(markdown, /Starter brief:\*\* Build a portfolio\./);
   assert.match(markdown, /1\. Check mobile\./);
-  assert.match(markdown, /A reference — <https:\/\/example\.com\/>/);
+  assert.match(markdown, /A reference: <https:\/\/example\.com\/>/);
   assert.doesNotMatch(markdown, /<undefined>/);
   assert.throws(() => validateCatalogue([reference, { ...playbook, relatedIds: ['missing'] }], categories), /invalid related resource/);
   assert.throws(() => validateCatalogue([base], categories), /url must be nonempty/);

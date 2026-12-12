@@ -1,4 +1,18 @@
-import { readCatalogue } from './catalogue.mjs';
+import { readFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import { ROOT, readCatalogue } from './catalogue.mjs';
+import { guideOutputs } from './build.mjs';
+import { compileRules, scanText, TEXT_EXTENSIONS } from './tells.mjs';
+
+async function filesUnder(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...await filesUnder(full));
+    else out.push(full);
+  }
+  return out;
+}
 
 try {
   const catalogue = await readCatalogue();
@@ -10,7 +24,37 @@ try {
   });
   console.log(`Validated ${catalogue.resources.length} resources, ${catalogue.categories.length} categories, and ${catalogue.resources.filter(resource => resource.preview).length} preview files.`);
   console.log(counts.join(' | '));
+
+  // The guide renders, its links resolve, and the committed skill is current.
+  const guide = await guideOutputs(ROOT, catalogue);
+  const stale = [];
+  for (const [name, contents] of Object.entries(guide.skill)) {
+    let committed = '';
+    try { committed = await readFile(path.join(ROOT, 'skills', 'sj-design', name), 'utf8'); } catch {}
+    if (committed.replace(/\r\n/g, '\n') !== contents) stale.push(name);
+  }
+  if (stale.length) throw new Error(`skills/sj-design is out of date (${stale.join(', ')}). Run npm run build and commit the result.`);
+  console.log(`Validated ${guide.pages.length} guide pages, ${guide.rules.length} tells rules, and the committed sj-design skill.`);
+
+  // The directory must pass its own checker.
+  const rules = compileRules(guide.rules);
+  const scanned = [];
+  for (const dir of ['src', 'guide', 'data', 'docs', 'scripts', 'bin', 'skills', 'mcp/src']) {
+    for (const file of await filesUnder(path.join(ROOT, dir)).catch(() => [])) {
+      const ext = (file.toLowerCase().match(/\.([a-z0-9]+)$/) || [])[1];
+      if (ext && TEXT_EXTENSIONS.has(ext)) scanned.push(file);
+    }
+  }
+  scanned.push(path.join(ROOT, 'README.md'));
+  const errors = [];
+  for (const file of scanned) {
+    for (const finding of scanText(await readFile(file, 'utf8'), { filename: file, rules })) {
+      if (finding.severity === 'error') errors.push(`${path.relative(ROOT, file)}:${finding.line} ${finding.message}`);
+    }
+  }
+  if (errors.length) throw new Error(`The directory fails its own tells check:\n  ${errors.join('\n  ')}`);
+  console.log(`Tells check passed on ${scanned.length} source files.`);
 } catch (error) {
-  console.error(`Catalogue check failed: ${error.message}`);
+  console.error(`Check failed: ${error.message}`);
   process.exitCode = 1;
 }

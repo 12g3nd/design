@@ -69,7 +69,7 @@ Add an entry in `data/preview-manifest.json` keyed by the resource ID:
   "example-reference": {
     "preview": "assets/previews/example-reference.webp",
     "previewAlt": "The example website's main page, showing its navigation and article layout.",
-    "previewCredit": "Example website — screenshot of its public interface.",
+    "previewCredit": "Example website, screenshot of its public interface.",
     "sourceUrl": "https://example.com/",
     "captured": "2026-12-07"
   }

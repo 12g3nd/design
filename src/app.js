@@ -130,7 +130,7 @@
     const categoryImages = $('#category-images');
     categoryImages.hidden = !cat || cat.id === visualLibrary || !gallery.some(item => item.category === cat.id);
     categoryImages.dataset.imageCategory = cat?.id || '';
-    document.title = `${cat?.label || 'Design directory'} · Jarabana`;
+    document.title = `${cat?.label || 'Design directory'}, design.jarabana`;
   }
   function renderFilters(baseItems) {
     if (state.category === 'all') { $('#filter-bar').innerHTML = ''; $('#filter-bar').hidden = true; return; }
@@ -157,11 +157,11 @@
   function resourceCard(item, category = item.category) {
     const visual = visualCategory(category);
     if (state.view === 'list') {
-      return `<article class="entry-card list-entry"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}">${visual ? preview(item,true) : `<span class="resource-emblem">${icon(item.category)}</span>`}<div class="resource-main"><h3 class="card-title">${escape(item.title)}</h3><p class="resource-description">${escape(item.description)}</p></div></button><div class="resource-meta">${escape(item.subcategory)}${item.sourceUrl === null ? ' · Original source unknown' : ''}</div>${selectButton(item)}</article>`;
+      return `<article class="entry-card list-entry"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}">${visual ? preview(item,true) : `<span class="resource-emblem">${icon(item.category)}</span>`}<div class="resource-main"><h3 class="card-title">${escape(item.title)}</h3><p class="resource-description">${escape(item.description)}</p></div></button><div class="resource-meta">${escape(item.subcategory)}${item.sourceUrl === null ? ', original source unknown' : ''}</div>${selectButton(item)}</article>`;
     }
     if (visual) {
       const source = item.sourceUrl === null ? 'Original source unknown' : domain(item.url) || item.previewCredit;
-      const caption = [item.subcategory, source].filter(Boolean).join(' · ');
+      const caption = [item.subcategory, source].filter(Boolean).join(', ');
       return `<article class="entry-card visual-card"><button class="entry-open" data-open="${escape(item.id)}" aria-label="Details for ${escape(item.title)}">${preview(item)}<div class="card-meta"><h3 class="card-title">${escape(item.title)}</h3><p class="card-subtitle">${escape(caption)}</p></div></button>${selectButton(item)}</article>`;
     }
     const meta = [item.subcategory, item.cost, item.license].filter(Boolean).map(value => `<span>${escape(value)}</span>`).join('<span class="meta-separator" aria-hidden="true"></span>');
@@ -244,7 +244,7 @@
       escape(item.previewCredit),
       item.previewCaptured && `Captured ${escape(item.previewCaptured)}`,
       item.previewSourceUrl && sourceLink(item.previewSourceUrl, 'Image source')
-    ].filter(Boolean).join(' · ');
+    ].filter(Boolean).join(', ');
     const steps = item.steps?.map(step => `<li>${escape(step)}</li>`).join('');
     $('#entry-content').innerHTML = `
       <div class="entry-dialog-header">
@@ -311,7 +311,7 @@
   function renderPack() {
     $('#pack-items').innerHTML = selected.size ? [...selected].map(id => {
       const item = byId.get(id);
-      return `<div class="pack-item"><span class="resource-emblem">${icon(item.category)}</span><div><strong>${escape(item.title)}</strong><p>${escape(item.subcategory)}${item.url ? ` · ${escape(domain(item.url))}` : ''}</p></div><button class="icon-button" data-remove="${escape(id)}" aria-label="Remove ${escape(item.title)} from reference pack">${icon('close')}</button></div>`;
+      return `<div class="pack-item"><span class="resource-emblem">${icon(item.category)}</span><div><strong>${escape(item.title)}</strong><p>${escape(item.subcategory)}${item.url ? `, ${escape(domain(item.url))}` : ''}</p></div><button class="icon-button" data-remove="${escape(id)}" aria-label="Remove ${escape(item.title)} from reference pack">${icon('close')}</button></div>`;
     }).join('') : `<div class="pack-empty">${icon('layers')}<h3>A few references make a useful brief.</h3><p>Use the plus beside an entry to add it here. Then copy its source and notes into your project.</p></div>`;
     $('#pack-actions').hidden = !selected.size;
     $$('.clipboard-fallback,.clipboard-hint', $('#pack-dialog')).forEach(el => el.remove());

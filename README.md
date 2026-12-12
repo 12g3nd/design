@@ -1,12 +1,18 @@
 # Design directory
 
-A personal collection of websites, interfaces, skills, MCPs, tools, assets, and learning material. Built for browsing a reference, remembering what matters about it, and passing selected references to Claude Code or Codex.
+SJ's design reference directory and standing design brief for coding agents, published at **[design.jarabana.com](https://design.jarabana.com)**.
 
-Intended home: **design.jarabana.com**. Intended repository: **12g3nd/design**. The source and deployment configuration do not, by themselves, confirm that the repository or domain is live.
+- **Directory.** Websites, UI patterns, skills, MCP servers, tools, type, visual references, and learning material, each with a note on what to study.
+- **Guide.** How SJ designs and works with agents: taste, AI tells, workflow, verification, briefs, toolkit. Source in `guide/`.
+- **MCP server.** `https://mcp.jarabana.com/mcp`, read-only Streamable HTTP. Search the directory, read the guide, get briefs, check text for AI tells.
+- **Skill.** `sj-design`, generated from the guide. Install with `npx github:12g3nd/design skill install`.
+- **Tells checker.** `npx github:12g3nd/design tells <path>` scans a project for AI tells.
+
+Connection instructions: [guide/connect.md](guide/connect.md).
 
 ## Run locally
 
-Use Node.js 22 or newer. There are no package dependencies to install. These commands work in PowerShell, Command Prompt, macOS, and Linux shells:
+Use Node.js 22 or newer. Repository conventions are in [AGENTS.md](AGENTS.md). There are no package dependencies to install. These commands work in PowerShell, Command Prompt, macOS, and Linux shells:
 
 ```sh
 npm run check
@@ -45,10 +51,10 @@ For repository work, give the agent access to this checkout. `AGENTS.md` contain
 
 The build also publishes:
 
-- `resources.md` — the full catalogue in readable Markdown.
-- `data/resources.json` — the same catalogue as structured data.
-- `agent-context.md` — a brief guide to using the references.
-- `llms.txt` — an index of these files for discovery.
+- `resources.md`: the full catalogue in readable Markdown.
+- `data/resources.json`: the same catalogue as structured data.
+- `agent-context.md`: a brief guide to using the references.
+- `llms.txt`: an index of these files for discovery.
 
 These exports are ordinary public files, not an installed MCP server or a guarantee that a tool will discover them automatically. Give an agent the relevant file or URL when you want it to use the collection.
 
