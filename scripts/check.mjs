@@ -3,6 +3,7 @@ import path from 'node:path';
 import { ROOT, readCatalogue } from './catalogue.mjs';
 import { guideOutputs, hasSkillsRepo, skillsDir } from './build.mjs';
 import { compileRules, scanText, TEXT_EXTENSIONS } from './tells.mjs';
+import { hasThumb } from './thumbs.mjs';
 
 async function filesUnder(dir) {
   const out = [];
@@ -24,6 +25,9 @@ try {
   });
   console.log(`Validated ${catalogue.resources.length} resources, ${catalogue.categories.length} categories, and ${catalogue.resources.filter(resource => resource.preview).length} preview files.`);
   console.log(counts.join(' | '));
+  const bare = [];
+  for (const { id, preview } of catalogue.resources) if (preview && !await hasThumb(ROOT, preview)) bare.push(id);
+  if (bare.length) throw new Error(`These previews have no thumbnail (${bare.join(', ')}). Run npm run thumbs, which needs ffmpeg, and commit the result.`);
 
   // The guide renders, its links resolve, and the skill references in the skills checkout are current.
   const guide = await guideOutputs(ROOT, catalogue);

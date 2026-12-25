@@ -1,3 +1,5 @@
+import { createSearch, normalize } from './search.js';
+
 (() => {
   'use strict';
   const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -43,7 +45,6 @@
     $$('[data-icon]', scope).forEach(el => { el.innerHTML = icon(el.dataset.icon); });
   }
   const escape = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-  const normalize = value => String(value || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
   function safeUrl(value) { try { const url = new URL(value); return ['https:', 'http:'].includes(url.protocol) ? url.href : '#'; } catch { return '#'; } }
   function safePreview(value) { return typeof value === 'string' && /^assets\/previews\/[a-zA-Z0-9_./-]+$/.test(value) && !value.includes('..') ? value : ''; }
   function domain(value) { try { return new URL(value).hostname.replace(/^www\./, ''); } catch { return ''; } }
@@ -67,11 +68,13 @@
   const categoryItems = id => id === visualLibrary ? gallery : resources.filter(item => item.category === id);
   const filterType = item => state.category === visualLibrary && item.category !== visualLibrary ? item.category : item.subcategory;
   const visualCategory = id => ['websites', 'ui', visualLibrary].includes(id);
-  const searchIndex = new Map(resources.map(item => [item.id, normalize([
-    item.title, item.description, item.note, item.subcategory, byCategory.get(item.category)?.label,
-    ...(item.tags || []), ...(item.aesthetics || []), ...(item.aliases || []), ...(item.compatibility || []), item.usage?.bestFor, ...(item.usage?.does || []),
-    item.cost, item.license, item.previewAlt, item.previewCredit, item.provenance, domain(item.url)
-  ].join(' '))]));
+  const thumbnail = item => safePreview(item?.thumb) || safePreview(item?.preview);
+  const findMatches = createSearch(resources, categories);
+  let found = { query: '', close: false, scores: new Map() };
+  function matches() {
+    if (found.query !== state.query) found = { query: state.query, ...findMatches(state.query) };
+    return found;
+  }
   const saved = storageRead('design-reference-pack', []);
   const selected = new Set((Array.isArray(saved) ? saved : []).filter(id => byId.has(id)));
   let state = readState();
@@ -92,7 +95,8 @@
       entry: byId.has(params.get('entry')) ? params.get('entry') : ''
     };
   }
-  function updateUrl(push = false) {
+  // depth counts the entries opened on top of a page, so closing one steps back past them and leaves no duplicate.
+  function updateUrl(push = false, depth = 0) {
     const params = new URLSearchParams();
     if (state.category !== 'all') params.set('category', state.category);
     if (state.free) params.set('free', '1');
@@ -103,18 +107,12 @@
     if (state.view !== 'grid') params.set('view', state.view);
     if (state.entry) params.set('entry', state.entry);
     const target = location.pathname + (params.size ? `?${params}` : '') + location.hash;
-    if (target !== location.pathname + location.search + location.hash) history[push ? 'pushState' : 'replaceState']({}, '', target);
+    if (target !== location.pathname + location.search + location.hash) history[push ? 'pushState' : 'replaceState']({ depth }, '', target);
   }
-  function itemMatches(item) {
-    const terms = normalize(state.query).trim().split(/\s+/).filter(Boolean);
-    return terms.every(term => searchIndex.get(item.id).includes(term));
-  }
-  function score(item) {
-    if (!state.query.trim()) return 0;
-    const q = normalize(state.query.trim());
-    const title = normalize(item.title);
-    return title === q ? 30 : title.startsWith(q) ? 20 : title.includes(q) ? 12 : normalize((item.tags || []).join(' ')).includes(q) ? 6 : 1;
-  }
+  const searching = () => Boolean(state.query.trim());
+  const itemMatches = item => !searching() || matches().scores.has(item.id);
+  const score = item => searching() ? matches().scores.get(item.id) || 0 : 0;
+  const passes = item => (!state.free || item.cost === 'Free' || !item.url) && itemMatches(item);
   function sorted(items) {
     return [...items].sort((a, b) => {
       if (state.sort === 'az') return a.title.localeCompare(b.title, undefined, { sensitivity: 'base' });
@@ -136,7 +134,7 @@
   let running = false;
   const live = new Set();
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
-  rig.innerHTML = cases.map((item, index) => `<div class="case" data-case="${index}"><div class="spine">${escape(item.title)}</div><div class="face"><img src="${escape(safePreview(item.preview))}" alt="" loading="${Math.abs(index - target) < 7 ? 'eager' : 'lazy'}" decoding="async" draggable="false"></div></div>`).join('');
+  rig.innerHTML = cases.map((item, index) => `<div class="case" data-case="${index}"><div class="spine">${escape(item.title)}</div><div class="face"><img alt="" decoding="async" draggable="false"></div></div>`).join('');
   const caseEls = [...rig.children];
   const groupSize = id => cases.filter(item => item.category === id).length;
   track.innerHTML = cases.map((item, index) => index === 0 || item.category !== cases[index - 1].category
@@ -153,6 +151,15 @@
     }
   };
   const RANGE = { wave: 9, shelf: 14 };
+  /* Every case sits inside the stage, so lazy loading would fetch them all. Load only the cases on screen and the next few. */
+  function loadNear() {
+    const left = view === 'shelf' ? 3 : Math.min(RANGE.wave, Math.ceil(innerWidth / 260) + 2);
+    const right = view === 'shelf' ? 3 : 8;
+    for (let i = Math.max(0, Math.floor(pos) - left); i <= Math.min(cases.length - 1, Math.ceil(pos) + right); i++) {
+      const image = caseEls[i].querySelector('img');
+      if (!image.hasAttribute('src')) image.src = thumbnail(cases[i]);
+    }
+  }
   function paint() {
     const layout = layouts[view], range = RANGE[view];
     const low = Math.max(0, Math.floor(pos - range)), high = Math.min(caseEls.length - 1, Math.ceil(pos + range));
@@ -165,6 +172,7 @@
       el.classList.toggle('edge', view === 'shelf' && Math.abs(d) >= 0.5);
       if (!live.has(i)) { el.style.visibility = 'visible'; live.add(i); }
     }
+    loadNear();
     track.style.transform = `translateX(${-pos * 14}px)`;
     const active = Math.round(pos);
     if (active !== shown) showCase(active);
@@ -199,7 +207,7 @@
   $('#wave-details').addEventListener('click', () => openEntry(cases[Math.round(target)].id));
   let wheelTotal = 0;
   stage.addEventListener('wheel', event => {
-    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey || event.target.closest('.rig')) {
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey) {
       event.preventDefault();
       wheelTotal += event.deltaX || event.deltaY;
       if (Math.abs(wheelTotal) > 50) { goTo(target + Math.sign(wheelTotal)); wheelTotal = 0; }
@@ -241,7 +249,7 @@
   /* The directory */
   const span = { 'visual-library': [6, 2], learning: [3, 2], tools: [3, 2], assets: [4, 1], websites: [3, 1], ui: [3, 1], mcp: [2, 1], skills: [3, 1], 'free-tools': [3, 1], playbooks: [2, 1], principles: [2, 1], provenance: [2, 1] };
   const drawerOrder = [...categories].sort((a, b) => categoryItems(b.id).length - categoryItems(a.id).length);
-  /* Each compartment holds a few faint images that slowly cross-fade: its own previews where it has them, otherwise picks from the visual library that suit it */
+  /* Each compartment holds a faint image, and a second that fades in on hover or focus: its own previews where it has them, otherwise picks from the visual library that suit it */
   const drawerArt = {
     'visual-library': ['pin-crt-cloud-grid', 'pinterest-upload-078', 'pinimg-prismatic-burst'],
     learning: ['durer-praying-hands', 'voyager-golden-record-cover', 'jarabana-campus-lawn'],
@@ -255,8 +263,8 @@
     provenance: ['jarabana-whats-a-god-poster', 'jarabana-computer-accountability', 'pinterest-upload-088']
   };
   function cellArt(id) {
-    const picks = (drawerArt[id] || gallery.filter(item => item.category === id).map(item => item.id)).map(pick => byId.get(pick)).filter(item => safePreview(item?.preview)).slice(0, 3);
-    return picks.length ? `<span class="cell-art" aria-hidden="true">${picks.map((item, index) => `<img src="${escape(safePreview(item.preview))}" alt="" loading="lazy" decoding="async" style="--i: ${index}; --n: ${picks.length}">`).join('')}</span>` : '';
+    const picks = (drawerArt[id] || gallery.filter(item => item.category === id).map(item => item.id)).map(pick => byId.get(pick)).filter(item => safePreview(item?.preview)).slice(0, 2);
+    return picks.length ? `<span class="cell-art" aria-hidden="true">${picks.map((item, index) => `<img ${index ? 'data-src' : 'src'}="${escape(thumbnail(item))}" alt="" loading="lazy" decoding="async">`).join('')}</span>` : '';
   }
   function renderNav() {
     const nav = $('#category-nav');
@@ -265,10 +273,21 @@
         const [columns, rows] = span[category.id] || [2, 1];
         return `<button class="cell draws${rows > 1 ? ' big' : ''}" style="grid-column: span ${columns}; grid-row: span ${rows}" data-cell="${category.id}">${cellArt(category.id)}<span class="no">${String(index + 1).padStart(2, '0')}</span>${mark(category.id)}<span class="lbl"><span>${escape(category.label)}</span><span>${categoryItems(category.id).length}</span></span></button>`;
       }).join('');
-      if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => nav.classList.toggle('live', entry.isIntersecting)).observe(nav);
-      else nav.classList.add('live');
+      const wake = event => { const image = event.target.closest('.cell')?.querySelector('img[data-src]'); if (image) { image.src = image.dataset.src; image.removeAttribute('data-src'); } };
+      nav.addEventListener('pointerover', wake);
+      nav.addEventListener('focusin', wake);
     }
-    $$('.cell', nav).forEach(cell => { if (cell.dataset.cell === state.category) cell.setAttribute('aria-current', 'page'); else cell.removeAttribute('aria-current'); });
+    /* Once someone searches or opens a compartment, the drawer folds to one row so the answers are on screen */
+    const folded = searching() || state.category !== 'all';
+    nav.classList.toggle('folded', folded);
+    $$('.cell', nav).forEach(cell => {
+      const items = categoryItems(cell.dataset.cell), count = searching() ? items.filter(passes).length : items.length;
+      cell.querySelector('.lbl span:last-child').textContent = count;
+      cell.classList.toggle('none', !count);
+      if (cell.dataset.cell === state.category) cell.setAttribute('aria-current', 'page'); else cell.removeAttribute('aria-current');
+    });
+    const current = $('[aria-current]', nav);
+    nav.scrollLeft = folded && current ? current.offsetLeft - 12 : 0;
   }
   function renderHeading() {
     const category = byCategory.get(state.category);
@@ -312,7 +331,7 @@
     return `<button class="select${active ? ' selected' : ''}" data-select="${escape(item.id)}" aria-pressed="${active}" aria-label="${active ? 'Remove' : 'Add'} ${escape(item.title)} ${active ? 'from' : 'to'} the reference pack" title="${active ? 'Remove from' : 'Add to'} the reference pack">${icon(active ? 'check' : 'plus')}</button>`;
   }
   const previewImg = (item, width, height) => {
-    const path = safePreview(item.preview);
+    const path = thumbnail(item);
     return path ? `<img src="${escape(path)}" alt="${escape(item.previewAlt || `${item.title} preview`)}" loading="lazy" decoding="async" width="${width}" height="${height}">` : '';
   };
   function card(item, category = item.category) {
@@ -341,20 +360,23 @@
     $('#view-list').setAttribute('aria-pressed', String(state.view === 'list'));
     $('#free-filter').setAttribute('aria-pressed', String(state.free));
     const inCategory = state.category === 'all' ? resources : categoryItems(state.category);
-    const baseItems = inCategory.filter(item => (!state.free || item.cost === 'Free' || !item.url) && itemMatches(item));
+    const baseItems = inCategory.filter(passes);
     renderFilters(baseItems);
-    const matches = sorted(baseItems.filter(item => (!state.subtype || filterType(item) === state.subtype) && (!state.look || item.aesthetics?.includes(state.look))));
-    const count = matches.length;
+    const shown = sorted(baseItems.filter(item => (!state.subtype || filterType(item) === state.subtype) && (!state.look || item.aesthetics?.includes(state.look))));
+    const count = shown.length;
+    const close = searching() && matches().close ? 'close ' : '';
     const noun = state.category === visualLibrary ? 'image' : 'reference';
-    $('#result-summary').innerHTML = `${count} ${noun}${count === 1 ? '' : 's'}${state.query ? `<span>for “${escape(state.query)}”</span>` : ''}`;
+    $('#result-summary').innerHTML = `${count} ${close}${noun}${count === 1 ? '' : 's'}${state.query ? `<span>for “${escape(state.query)}”</span>` : ''}`;
     const results = $('#results');
     if (!count) {
       results.innerHTML = `<div class="empty-state"><h3>Nothing matches${state.query ? ` “${escape(state.query)}”` : ' these filters'}.</h3><p>${state.query ? 'Try a broader word, like motion, forms, or typography.' : 'Try another compartment, or clear the filters.'}</p><button class="button" id="reset-filters">Reset filters</button></div>`;
     } else if (state.category === 'all') {
-      results.innerHTML = categories.map(category => {
+      const best = category => Math.max(0, ...shown.filter(item => item.category === category.id).map(score));
+      const groups = searching() && state.sort === 'curated' ? [...categories].sort((a, b) => best(b) - best(a)) : categories;
+      results.innerHTML = groups.map(category => {
         const entries = category.id === visualLibrary
-          ? matches.filter(item => item.category === visualLibrary || (!state.query && hasGalleryPreview(item)))
-          : matches.filter(item => item.category === category.id);
+          ? shown.filter(item => item.category === visualLibrary || (!state.query && hasGalleryPreview(item)))
+          : shown.filter(item => item.category === category.id);
         if (!entries.length) return '';
         const visual = visualCategory(category.id);
         const limit = state.query || state.sort !== 'curated' ? entries.length : (visual ? 4 : 6);
@@ -362,7 +384,7 @@
         return `<section class="section-block" aria-labelledby="heading-${category.id}"><div class="section-head"><h3 id="heading-${category.id}">${escape(category.label)}<span>${entries.length}</span></h3>${entries.length > limit ? `<button class="section-more" data-category="${category.id}">See all ${entries.length}</button>` : ''}</div>${container(category.id, showcase.slice(0, limit).map(item => card(item, category.id)).join(''))}</section>`;
       }).join('');
     } else {
-      results.innerHTML = container(state.category, matches.map(item => card(item, state.category)).join(''));
+      results.innerHTML = container(state.category, shown.map(item => card(item, state.category)).join(''));
     }
     updateSelections();
     updateUrl();
@@ -436,7 +458,7 @@
     if (!dialog.open) dialog.showModal();
     else $('[data-close="entry-dialog"]', dialog).focus({ preventScroll: true });
     dialog.scrollTop = 0;
-    if (push) updateUrl(true);
+    if (push) updateUrl(true, (history.state?.depth || 0) + 1);
   }
 
   function updateSelections() {
@@ -569,7 +591,14 @@
     } else if (button.id === 'reset-filters') { state.query = ''; state.free = false; state.subtype = ''; state.look = ''; state.category = 'all'; render(); $('#search').focus(); }
     else if (button.id === 'show-all') navigateCategory('all');
   });
-  $('#search-form').addEventListener('submit', event => { event.preventDefault(); clearTimeout(searchTimer); state.query = $('#search').value; render(); });
+  /* Enter and the down arrow run the search now and move to the first answer */
+  function goToResults() {
+    clearTimeout(searchTimer); state.query = $('#search').value; render();
+    $('#directory').scrollIntoView({ behavior: 'auto', block: 'start' });
+    $('#results .entry-open')?.focus({ preventScroll: true });
+  }
+  $('#search-form').addEventListener('submit', event => { event.preventDefault(); goToResults(); });
+  $('#search').addEventListener('keydown', event => { if (event.key === 'ArrowDown') { event.preventDefault(); goToResults(); } });
   $('#search').addEventListener('input', event => {
     const query = event.target.value;
     clearTimeout(searchTimer);
@@ -582,7 +611,7 @@
   $('#pack-open').addEventListener('click', openPack);
   $('#copy-selection').addEventListener('click', copyPack); $('#pack-copy').addEventListener('click', copyPack);
   $('#pack-download').addEventListener('click', downloadPack);
-  $('#clear-selection').addEventListener('click', () => { selected.clear(); storageWrite('design-reference-pack', []); updateSelections(); toast('Reference pack cleared.'); });
+  $('#clear-selection').addEventListener('click', () => { selected.clear(); storageWrite('design-reference-pack', []); updateSelections(); $('#pack-open').focus({ preventScroll: true }); toast('Reference pack cleared.'); });
   $('#agent-help').addEventListener('click', () => $('#help-dialog').showModal());
   $('#about-button').addEventListener('click', () => $('#about-dialog').showModal());
   $('#copy-prompt').addEventListener('click', async () => {
@@ -592,19 +621,24 @@
   });
   $$('dialog').forEach(dialog => {
     dialog.addEventListener('click', event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } });
-    dialog.addEventListener('close', () => { if (dialog.id === 'entry-dialog' && state.entry) { state.entry = ''; updateUrl(); } if (dialog.contains($('#toast'))) { $('#toast').hidden = true; document.body.append($('#toast')); } });
+    dialog.addEventListener('close', () => { if (dialog.id === 'entry-dialog' && state.entry) { state.entry = ''; if (history.state?.depth) history.go(-history.state.depth); else updateUrl(); } if (dialog.contains($('#toast'))) { $('#toast').hidden = true; document.body.append($('#toast')); } });
   });
   document.addEventListener('keydown', event => {
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault(); $$('dialog[open]').forEach(dialog => dialog.close());
-      $('#directory').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); $('#search').focus({ preventScroll: true }); $('#search').select();
+      event.preventDefault();
+      const focusSearch = () => { $('#directory').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); $('#search').focus({ preventScroll: true }); $('#search').select(); };
+      // Closing an entry steps back in history, which restores the old scroll position first.
+      if ($('#entry-dialog').open && history.state?.depth) addEventListener('popstate', () => requestAnimationFrame(focusSearch), { once: true });
+      else focusSearch();
+      $$('dialog[open]').forEach(dialog => dialog.close());
       return;
     }
     if ($('dialog[open]') || event.target.closest('input, select, textarea') || !stageVisible) return;
     if (event.key === 'ArrowRight') { event.preventDefault(); goTo(target + 1); }
     else if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(target - 1); }
   });
-  window.addEventListener('popstate', () => { state = readState(); render(); if (state.entry) openEntry(state.entry, false); else if ($('#entry-dialog').open) $('#entry-dialog').close(); });
+  const page = value => JSON.stringify({ ...value, entry: '' });
+  window.addEventListener('popstate', () => { const before = page(state); state = readState(); if (page(state) !== before) render(); if (state.entry) openEntry(state.entry, false); else if ($('#entry-dialog').open) $('#entry-dialog').close(); });
   document.addEventListener('error', event => {
     const image = event.target;
     if (!(image instanceof HTMLImageElement)) return;

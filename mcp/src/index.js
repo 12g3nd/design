@@ -4,6 +4,7 @@
 // site updates the server without a redeploy.
 
 import { compileRules, scanText } from '../../scripts/tells.mjs';
+import { createSearch, normalize } from '../../src/search.js';
 // Snapshot from the last build, used when the live site is unreachable or
 // does not have a file yet. Deploy with npm run deploy:mcp so it is fresh.
 import bundledResources from '../../dist/data/resources.json' with { type: 'json' };
@@ -38,11 +39,9 @@ async function content(env) {
     return BUNDLED[file];
   };
   const [resources, categories, guide, tells] = await Promise.all(['resources.json', 'categories.json', 'guide.json', 'tells.json'].map(get));
-  cache = { at: Date.now(), data: { resources, categories, guide, rules: compileRules(tells.rules) } };
+  cache = { at: Date.now(), data: { resources, categories, guide, rules: compileRules(tells.rules), search: createSearch(resources, categories) } };
   return cache.data;
 }
-
-const normalize = value => String(value || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
 
 function entryText(item, full = false) {
   const lines = [`### ${item.title}`, `id: ${item.id}`, `category: ${item.category} / ${item.subcategory}`];
@@ -92,7 +91,7 @@ const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Words to match against titles, descriptions, notes, and tags. Leave empty to browse a category.' },
+        query: { type: 'string', description: 'What you are looking for, in words or a short phrase. Returns the closest entries when nothing matches every word. Leave empty to browse a category.' },
         category: { type: 'string', description: 'Optional category id from list_categories, e.g. skills, mcp, ui, assets, websites.' },
         free_only: { type: 'boolean', description: 'Only entries marked Free.' },
         limit: { type: 'integer', minimum: 1, maximum: 50, default: 10 }
@@ -100,23 +99,23 @@ const TOOLS = [
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
     async run({ query = '', category, free_only = false, limit = 10 }, env) {
-      const { resources, categories } = await content(env);
+      const { resources, categories, search } = await content(env);
       if (category && !categories.some(c => c.id === category)) return failure(`Unknown category "${category}". Categories: ${categories.map(c => c.id).join(', ')}.`);
-      const terms = normalize(query).split(/\s+/).filter(Boolean);
-      const scored = resources
-        .filter(item => (!category || item.category === category) && (!free_only || item.cost === 'Free'))
-        .map(item => {
-          const title = normalize(item.title);
-          const hay = normalize([item.title, item.description, item.note, item.subcategory, ...(item.tags || []), ...(item.aesthetics || []), ...(item.aliases || []), ...(item.compatibility || []), item.usage?.bestFor].join(' '));
-          if (!terms.every(term => hay.includes(term))) return null;
-          const score = terms.reduce((sum, term) => sum + (title.includes(term) ? 3 : 0) + (normalize(item.tags?.join(' ')).includes(term) ? 1 : 0), 0) + (item.featured ? 0.5 : 0);
-          return { item, score };
-        })
-        .filter(Boolean)
-        .sort((a, b) => b.score - a.score);
-      const shown = scored.slice(0, Math.min(Math.max(1, limit | 0), 50));
-      if (!shown.length) return text(`No entries match${query ? ` "${query}"` : ''}${category ? ` in ${category}` : ''}.`);
-      return text(`${scored.length} match${scored.length === 1 ? '' : 'es'}${scored.length > shown.length ? `, showing ${shown.length}` : ''}.\n\n${shown.map(({ item }) => entryText(item)).join('\n\n')}`);
+      const asked = String(query).trim();
+      const allowed = resources.filter(item => (!category || item.category === category) && (!free_only || item.cost === 'Free'));
+      const { close, scores } = search(asked);
+      const found = asked
+        ? allowed.filter(item => scores.has(item.id)).sort((a, b) => scores.get(b.id) - scores.get(a.id))
+        : [...allowed].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+      const shown = found.slice(0, Math.min(Math.max(1, limit | 0), 50));
+      if (!shown.length) {
+        const elsewhere = asked && scores.size && (category || free_only) ? ` Without the category and cost filters there are ${scores.size}.` : '';
+        return text(`No entries match${asked ? ` "${asked}"` : ''}${category ? ` in ${category}` : ''}.${elsewhere}\n\nCategories to browse:\n${categories.map(c => `- ${c.id}: ${c.label}`).join('\n')}`);
+      }
+      const heading = close
+        ? `Nothing matches every word of "${asked}". Closest ${shown.length}:`
+        : `${found.length} match${found.length === 1 ? '' : 'es'}${found.length > shown.length ? `, showing ${shown.length}` : ''}.`;
+      return text(`${heading}\n\n${shown.map(item => entryText(item)).join('\n\n')}`);
     }
   },
   {

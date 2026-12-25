@@ -9,8 +9,9 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/check.mjs && node --test scripts/validation.test.mjs scripts/guide.test.mjs",
+    "check": "node scripts/check.mjs && node --test scripts/validation.test.mjs scripts/guide.test.mjs scripts/search.test.mjs",
     "dev": "node scripts/serve.mjs",
+    "thumbs": "node scripts/thumbs.mjs",
     "tells": "node bin/design.mjs tells",
     "test:mcp": "node --test scripts/mcp.test.mjs",
     "deploy:mcp": "npm run build && cd mcp && npx -y wrangler@4 deploy"

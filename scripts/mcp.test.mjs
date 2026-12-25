@@ -58,6 +58,18 @@ test('search, entry, and pack return directory content', async () => {
   assert.equal(bad.isError, true);
 });
 
+test('search answers the way an agent asks', async () => {
+  const find = async args => (await call('search_references', args)).content[0].text;
+  assert.match(await find({ query: 'dense data table for an analytics dashboard' }), /^Nothing matches every word[^]*?\n### Carbon: Data tables/);
+  for (const query of ['analytics', 'charts', 'admin panel']) assert.match(await find({ query }), /\nid: /, query);
+  assert.ok(Number((await find({ query: 'free font' })).match(/^(\d+) matches/)[1]) > 5);
+  const none = await find({ query: 'zzzz' });
+  assert.match(none, /^No entries match "zzzz"/);
+  assert.match(none, /- ui: UI references/);
+  assert.match(await find({ query: 'carbon', category: 'skills' }), /Without the category and cost filters there are 2/);
+  assert.match(await find({ category: 'mcp', limit: 3 }), /matches, showing 3/);
+});
+
 test('guide, briefs, resources, and prompts come from the guide source', async () => {
   assert.match((await call('get_guide', {})).content[0].text, /taste: Taste/);
   assert.match((await call('get_guide', { topic: 'tells' })).content[0].text, /Checked automatically/);

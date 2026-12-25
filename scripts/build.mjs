@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { ROOT, readCatalogue, resourcesMarkdown, serializeCatalogue } from './catalogue.mjs';
 import { SITE, absoluteMarkdown, guidePageHtml, homeGuideBlocks, pageBody, readGuide, renderMarkdown, resolvers, skillReferenceFiles, SKILL_REFERENCES } from './guide.mjs';
 import { compileRules } from './tells.mjs';
+import { hasThumb, thumbPath } from './thumbs.mjs';
 
 export async function readTells(root = ROOT) {
   const { rules } = JSON.parse(await readFile(path.join(root, 'data', 'tells.json'), 'utf8'));
@@ -82,12 +83,17 @@ export async function writeSkillReferences(root, files) {
   return true;
 }
 
+// The page draws small copies on the stage, cards, and drawer, and the full preview in an entry.
+export async function withThumbs(root, resources) {
+  return Promise.all(resources.map(async item => item.preview && await hasThumb(root, item.preview) ? { ...item, thumb: thumbPath(item.preview) } : item));
+}
+
 export async function build(root = ROOT) {
   const catalogue = await readCatalogue(root);
   const guide = await guideOutputs(root, catalogue);
   const temporary = path.join(root, '.dist-build');
   const output = path.join(root, 'dist');
-  await Promise.all(['index.html', 'styles.css', 'app.js'].map(file => readFile(path.join(root, 'src', file), 'utf8')));
+  await Promise.all(['index.html', 'styles.css', 'app.js', 'search.js'].map(file => readFile(path.join(root, 'src', file), 'utf8')));
   await rm(temporary, { recursive: true, force: true });
   await mkdir(temporary, { recursive: true });
   await cp(path.join(root, 'src'), temporary, { recursive: true, filter: source => !source.endsWith('guide.css') });
@@ -105,7 +111,7 @@ export async function build(root = ROOT) {
   const exports = {
     'data/resources.json': json(catalogue.resources),
     'data/categories.json': json(catalogue.categories),
-    'data/catalogue.js': serializeCatalogue(catalogue),
+    'data/catalogue.js': serializeCatalogue({ ...catalogue, resources: await withThumbs(root, catalogue.resources) }),
     'resources.md': resourcesMarkdown(catalogue),
     'llms.txt': llmsTxt(),
     'agent-context.md': await readFile(path.join(root, 'docs', 'agent-context.md'), 'utf8'),
